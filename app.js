@@ -185,12 +185,12 @@
 
   // ---- opening and closing --------------------------------------------------------
   function enter(id) {
-    const from = here; here = id; genre = null; ticket++; hush(); dress(id); lit(id); document.title = country(id).name + " – Local Gems"; world.classList.add("docked"); cancelAnimationFrame(loop);
+    const from = here; here = id; genre = null; ticket++; hush(); dress(id); lit(id); document.title = country(id).name + " – Other Countries"; world.classList.add("docked"); cancelAnimationFrame(loop);
     const rise = () => { if (here !== id) return; deck.hidden = false; const d = rect(), p = spot || { x: d.x, y: d.y + d.h / 2 }; deck.style.setProperty("--ox", p.x - d.x + "px"); deck.style.setProperty("--oy", p.y - d.y + "px"); void deck.offsetWidth; deck.classList.add("open"); if (!from) station.focus({ preventScroll: true }); };
     if (globe) globe.dock(id, from ? null : rise); if (from || !globe) rise(); loop = requestAnimationFrame(run);
   }
   function leave() {
-    const was = here; here = null; genre = null; ticket++; hush(); cancelAnimationFrame(loop); document.title = "Local Gems"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null; if (globe) globe.home();
+    const was = here; here = null; genre = null; ticket++; hush(); cancelAnimationFrame(loop); document.title = "Other Countries"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null; if (globe) globe.home();
     setTimeout(() => { if (!here) deck.hidden = true; }, calm ? 0 : 460); if (deck.contains(document.activeElement)) document.activeElement.blur(); return was;
   }
   function route() {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Local Gems</title>
+<title>Other Countries</title>
 <script>
 // Opened as a file, the page can't play YouTube. If the site is already on at its address, go there at once, same station.
 if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode: "no-cors" }).then(() => location.replace("http://localhost:8123/" + location.hash), () => {});
@@ -20,7 +20,7 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
   <canvas id="globe" aria-hidden="true"></canvas>
   <div id="tags" aria-hidden="true"></div>
   <header>
-    <p class="brand">Local Gems</p>
+    <p class="brand">Other Countries</p>
     <button class="plain" id="how-open" type="button">How we choose</button>
   </header>
   <div class="intro">
