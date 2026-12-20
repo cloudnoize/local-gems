@@ -1,12 +1,14 @@
 // The countries and the genres. The music is in one file per country (israel.js, japan.js and so on): see the top of israel.js for the form.
-// A station is one genre in one country: CONTENT.stations["greece-rock"] = [ ...up to 10 artists, number 1 first ]
+// A station is one genre in one country: CONTENT.stations["greece-rock"] = [ ...up to 10 artists, number 1 first ]. A country shows only the genres it has a station for.
 const CONTENT = {
   genres: [
     { id: "rock", name: "Rock" },
+    { id: "songwriters", name: "Songwriters & indie" },
     { id: "pop", name: "Pop" },
     { id: "electronic", name: "Electronic" },
     { id: "house-trance", name: "House & trance" },
-    { id: "local", name: "Local" }
+    { id: "local", name: "Local" },
+    { id: "instrumental", name: "Instrumental" }
   ],
   // lon/lat: where the globe turns to. lift: how far the country rises on hover. size: [resting, hovered].
   // grab: how close the pointer must be, in degrees. reach: the country's own radius, in degrees.

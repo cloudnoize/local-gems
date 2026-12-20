@@ -2,7 +2,9 @@
 {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const { countries, genres, stations } = CONTENT, country = id => countries.find(c => c.id === id), G = genres.length;
+  const { countries, stations } = CONTENT, country = id => countries.find(c => c.id === id);
+  const has = id => CONTENT.genres.filter(g => stations[id + "-" + g.id]); // the genres this country has a station for
+  let genres = CONTENT.genres, G = genres.length;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const world = $("#world"), deck = $("#deck"), tags = $("#tags"), ray = $("#beam polygon"), fade = $("#ray");
   const ICON = {
@@ -58,7 +60,7 @@
       <button class="pill" id="station" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu"><i></i><span>Stations</span>${ICON.down}</button>
       <button class="pill" id="close" type="button" aria-label="Close the radio">${ICON.shut}</button></div>
     <ul id="menu" class="glass" role="listbox" aria-label="Station" tabindex="-1" hidden></ul>
-    <div class="view"><canvas id="stage" aria-hidden="true"></canvas><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true">${genres.map((g, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(g.name)}</button>`).join("")}</div>
+    <div class="view"><canvas id="stage" aria-hidden="true"></canvas><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true"></div>
       <div class="glass sheet" id="story" role="region" aria-label="Story" tabindex="0"></div><div class="glass sheet" id="list" role="region" aria-label="Playlist"></div></div>
     <div class="foot"><div class="now" aria-live="polite"></div>
       <div class="after" role="group" aria-label="What plays next" hidden><span>Up next</span><button type="button" data-stay="0"></button><button type="button" data-stay="1"></button><a class="pill" id="channel" target="_blank" rel="noopener"></a></div>
@@ -66,7 +68,7 @@
     <div class="keys"><label class="vol">${ICON.loud}<input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></label>
       <div class="move"><button id="back" type="button" aria-label="Previous">${ICON.back}</button><button id="play" type="button" aria-label="Play">${ICON.play}</button><button id="next" type="button" aria-label="Next">${ICON.next}</button></div>
       <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story">Story</button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list">Playlist</button></div></div>`;
-  const names = [...deck.querySelectorAll(".dial button")], list = () => stations[here + "-" + genre] || [];
+  const ring = deck.querySelector(".dial"), list = () => stations[here + "-" + genre] || [];
   try { stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
 
   const tab = id => { for (const b of deck.querySelectorAll("[data-tab]")) { const on = b.dataset.tab === id && b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); $("#" + b.dataset.tab).classList.toggle("on", on); } };
@@ -95,7 +97,7 @@
   menu.onpointermove = e => { const li = e.target.closest("li"); if (li) point([...menu.children].indexOf(li)); };
   menu.onclick = e => { const li = e.target.closest("li"); if (li) choose([...menu.children].indexOf(li)); };
   menu.onblur = e => { if (e.relatedTarget !== station) open(false); };
-  for (const b of names) b.onclick = () => pick(+b.dataset.i);
+  ring.onclick = e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); };
   const st = $("#stage");
   st.onpointerdown = e => { turning = { x: e.clientX, from: aim, moved: 0 }; st.setPointerCapture(e.pointerId); st.classList.add("turning"); };
   st.onpointermove = e => { if (!turning) return; const d = e.clientX - turning.x; turning.moved = Math.max(turning.moved, Math.abs(d)); aim = Math.max(-.35, Math.min(G - .65, turning.from - d / (stage ? stage.gap : 120))); };
@@ -114,7 +116,8 @@
   }
 
   function dress(id) {
-    const c = country(id); deck.style.setProperty("--c", c.color); $("#beam").style.color = c.color; deck.setAttribute("aria-label", c.name + " radio");
+    const c = country(id); genres = has(id); G = genres.length; deck.style.setProperty("--c", c.color);
+    ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(g.name)}</button>`).join(""); $("#beam").style.color = c.color; deck.setAttribute("aria-label", c.name + " radio");
     $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; station.querySelector("span").textContent = "Stations";
     menu.innerHTML = genres.map(g => `<li role="option" id="o-${g.id}" aria-selected="false"><span>${esc(g.name)}${g.id === "local" ? `<small>${esc(c.local)}</small>` : ""}</span>${ICON.eq}</li>`).join(""); menu.hidden = true; station.setAttribute("aria-expanded", "false");
     $(".now").className = "now"; $(".now").innerHTML = `<p class="n"></p><div><p class="a">Turn the ring</p><p class="b">or pick a station to start the music</p></div>`;
@@ -179,7 +182,7 @@
   const run = now => {
     if (!here) return; loop = requestAnimationFrame(run); const l = S.level(); shown += (l - shown) * (l > shown ? .5 : .14); S.bands(bands);
     dial += (aim - dial) * (calm ? 1 : .13);
-    if (stage) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = names[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
+    if (stage) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = ring.children[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
     drawWave(shown);
   };
 
@@ -194,7 +197,7 @@
     setTimeout(() => { if (!here) deck.hidden = true; }, calm ? 0 : 460); if (deck.contains(document.activeElement)) document.activeElement.blur(); return was;
   }
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1)), c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && genres.find(g => h === c.id + "-" + g.id);
+    const h = decodeURIComponent(location.hash.slice(1)), c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && has(c.id).find(g => h === c.id + "-" + g.id);
     if (!c) { if (here) leave(); return; }
     if (here !== c.id) enter(c.id);
     if (g && genre !== g.id) tune(g.id); else if (!g && genre) { genre = null; ticket++; hush(); dress(c.id); }
