@@ -10,7 +10,7 @@ const TUBE = (() => {
       yt = new YT.Player(box, { width: "100%", height: "100%", playerVars: { playsinline: 1, rel: 0, origin: location.origin }, events: {
         onReady: () => { clearTimeout(late); yt.setVolume(volume * 100); ok(); },
         onStateChange: e => { state = e.data; (onChange || idle)(); if (state === 0 && id) (onEnd || idle)(); },
-        onError: e => (onFail || idle)(e.data) } });
+        onError: e => { (onFail || idle)(e.data); dispatchEvent(new CustomEvent("refused", { detail: id })); } } });
     };
     s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { clearTimeout(late); no("offline"); }; document.head.append(s);
   }).catch(e => { boot = null; throw e; });
