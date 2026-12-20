@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Local Gems</title>
+<script>
+// Opened as a file, the page can't play YouTube. If the site is already on at its address, go there at once, same station.
+if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode: "no-cors" }).then(() => location.replace("http://localhost:8123/" + location.hash), () => {});
+</script>
+<meta name="claude:search" content="A music discovery site shown as a turning globe. Countries with music light up and rise under the pointer; clicking one raises a glass touchscreen radio out of the globe with a living 3D scene of that country, where you choose a genre station and step through a ranked playlist of hard-to-find local artists. Fourteen countries, from Argentina to Japan, hold real artists and songs, played from YouTube.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Spin the globe, pick a country, and hear the music its locals keep to themselves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d6870'/%3E%3Ccircle cx='19' cy='13' r='5' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700&family=Dela+Gothic+One&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="world">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <header>
+    <p class="brand">Local Gems</p>
+    <button class="plain" id="how-open" type="button">How we choose</button>
+  </header>
+  <div class="intro">
+    <h1>Music the locals keep to themselves</h1>
+    <p>Spin the globe and pick a country. Its radio plays the artists your feed never will.</p>
+  </div>
+  <nav id="places" aria-label="Countries with music"></nav>
+  <p class="small">Fourteen countries, real music, played from YouTube.</p>
+  <svg id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ray)"/></svg>
+</main>
+<section id="deck" role="dialog" aria-label="Radio" hidden></section>
+<dialog id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How we choose</h2>
+  <p>An artist gets in by passing two tests.</p>
+  <ol>
+    <li><strong>People at home treasure them.</strong> Someone who knows the scene would be shocked you've never heard of them.</li>
+    <li><strong>You'd have to go looking.</strong> They may be stars at home or inside a niche, but if you live elsewhere your feed won't bring them to you by itself.</li>
+  </ol>
+  <p>Each station holds ten at most, number one first.</p>
+  <p class="credit">Globe made with NASA's Blue Marble and city lights images, and Natural Earth borders.</p>
+  <form method="dialog"><button class="solid">Back to the globe</button></form>
+</dialog>
+<script src="lib/three.min.js"></script>
+<script src="lib/earth.js"></script>
+<script src="lib/shapes.js"></script>
+<script src="content.js"></script>
+<script src="israel.js"></script>
+<script src="argentina.js"></script>
+<script src="poland.js"></script>
+<script src="greece.js"></script>
+<script src="japan.js"></script>
+<script src="germany.js"></script>
+<script src="sweden.js"></script>
+<script src="brazil.js"></script>
+<script src="korea.js"></script>
+<script src="ukraine.js"></script>
+<script src="norway.js"></script>
+<script src="turkey.js"></script>
+<script src="italy.js"></script>
+<script src="france.js"></script>
+<script src="globe.js"></script>
+<script src="scenes.js"></script>
+<script src="stage.js"></script>
+<script src="sound.js"></script>
+<script src="tube.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
