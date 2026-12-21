@@ -128,10 +128,16 @@ dialog::backdrop { background: #06222acc; } dialog h2 { font: 400 28px/1.1 var(-
 @media (max-width: 859px) and (max-height: 700px) { #deck { top: 15vh; } }
 @media (max-width: 420px) { .bar h2 { font-size: 21px; flex: 1 0 auto; } .bar h2 span + span, #station i { display: none; } #station { font-size: 15px; padding: 0 12px; gap: 7px; } }
 @media (max-height: 520px) { #deck { inset: 8px; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr) minmax(0, 1.150fr); } .bar { grid-column: 2; } .view { grid-row: 1 / 5; grid-column: 1; margin-top: 0; } .sheet { top: 8px; } .foot { grid-column: 2; grid-row: 2; align-content: center; } .keys { grid-column: 2; grid-row: 4; } #menu { top: 8px; max-height: calc(100% - 16px); overflow: auto; } .bar h2 span + span { display: none; } }
-@media (min-width: 860px) and (max-height: 820px) { .intro { top: 76px; } .intro p { display: none; } }
+@media (min-width: 860px) and (max-height: 820px) { .intro { top: 76px; } .intro p { display: none; } #shuffle { margin-top: 16px; } }
+@media (max-width: 859px) { #shuffle { margin-top: 14px; min-height: 46px; font-size: 16px; } }
 @media (max-width: 859px) and (max-height: 660px) { .intro p { display: none; } .intro h1 { font-size: 26px; } }
 @media (max-width: 420px) and (max-height: 700px) { #deck { top: 56px; } .vol { display: none; } .keys { flex-wrap: nowrap; padding: 6px 12px 12px; } .move { width: auto; order: 0; gap: 4px; } .move button { width: 46px; height: 46px; } .move #play { width: 56px; height: 56px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* the list of countries under the title is gone (the user, 2026-12-21: "no need for the list"); countries are picked on the globe */
 #places { display: none !important; }
+
+/* ---- mixes (2026-12-21, from the branch drive-and-mix): the world mix on the landing page, the genre tag in a mix ---- */
+#shuffle { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; margin-top: 24px; padding: 0 24px 0 18px; border-radius: 26px; background: var(--cream); color: #11262b; font-size: 18px; font-weight: 700; text-decoration: none; pointer-events: auto; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1), background .2s; } #shuffle:hover { background: #fff; transform: scale(1.04); }
+#shuffle svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; } .docked #shuffle { pointer-events: none; }
+.kind { font-style: normal; font-size: 14px; font-weight: 600; padding: 2px 10px; margin-right: 10px; border-radius: 10px; background: color-mix(in srgb, var(--c) 24%, transparent); color: #f2fbfb; }

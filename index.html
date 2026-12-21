@@ -26,6 +26,7 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
   <div class="intro">
     <h1>Find pieces for your heart in other countries</h1>
     <p>Spin the globe and pick a country. Its radio plays the artists your feed never will.</p>
+    <a id="shuffle" href="#mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H20M3 17h3.500c1.800 0 3-1.300 4-3M13.500 10c1-1.700 2.200-3 4-3H20M17.500 4l3 3-3 3M17.500 14l3 3-3 3"/></svg>World mix</a>
   </div>
   <nav id="places" aria-label="Countries with music"></nav>
   <p class="small">Twenty-six countries, real music, played from YouTube.</p>
@@ -39,7 +40,7 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
     <li><strong>People at home treasure them.</strong> Someone who knows the scene would be shocked you've never heard of them.</li>
     <li><strong>You'd have to go looking.</strong> They may be stars at home or inside a niche, but if you live elsewhere your feed won't bring them to you by itself.</li>
   </ol>
-  <p>Each station holds ten at most, number one first.</p>
+  <p>Each station holds ten at most, number one first. A mix draws at random: a genre, then an artist, then a song. The world mix draws a country first.</p>
   <p class="credit">Globe made with NASA's Blue Marble and city lights images, and Natural Earth borders.</p>
   <form method="dialog"><button class="solid">Back to the globe</button></form>
 </dialog>

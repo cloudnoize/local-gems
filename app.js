@@ -1,9 +1,11 @@
-// Addresses: "#" is the globe, "#greece" opens Greece's radio over it, "#greece-rock" opens it with that station on.
+// Addresses: "#" is the globe, "#greece" opens Greece's radio over it, "#greece-rock" opens it with that station on,
+// "#greece-mix" plays from all of Greece's stations at random, "#mix" from every country (the world mix).
 {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const { countries, stations } = CONTENT, country = id => countries.find(c => c.id === id);
-  const has = id => CONTENT.genres.filter(g => stations[id + "-" + g.id]); // the genres this country has a station for
+  const kinds = CONTENT.genres, has = id => kinds.filter(g => stations[id + "-" + g.id]); // the genres this country has a station for
+  const MIX = { id: "mix", name: "Mix" }, offer = id => [MIX, ...has(id)]; // the ring: the mix first, then the stations
   let genres = CONTENT.genres, G = genres.length;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const world = $("#world"), deck = $("#deck"), tags = $("#tags"), ray = $("#beam polygon"), fade = $("#ray");
@@ -15,6 +17,7 @@
   };
   let globe = null, stage = null, here = null, genre = null, index = 0, volume = .8, ticket = 0, loop = 0, shape = null;
   let S = SOUND, song = 0, stay = false; // S: what is playing, the placeholder tunes or YouTube. stay: go on with this artist
+  let tour = false, queue = [], fails = 0; // tour: the world mix is on. queue: what a mix has played, and the next one
   let dial = 0, aim = 0, turning = null, spot = null, shown = 0; const bands = new Float32Array(48);
 
   // ---- globe ------------------------------------------------------------------
@@ -68,15 +71,16 @@
     <div class="keys"><label class="vol">${ICON.loud}<input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></label>
       <div class="move"><button id="back" type="button" aria-label="Previous">${ICON.back}</button><button id="play" type="button" aria-label="Play">${ICON.play}</button><button id="next" type="button" aria-label="Next">${ICON.next}</button></div>
       <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story">Story</button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list">Playlist</button></div></div>`;
-  const ring = deck.querySelector(".dial"), list = () => stations[here + "-" + genre] || [];
+  const ring = deck.querySelector(".dial"), list = () => genre === "mix" ? queue : stations[here + "-" + genre] || [];
   try { stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
 
   const tab = id => { for (const b of deck.querySelectorAll("[data-tab]")) { const on = b.dataset.tab === id && b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); $("#" + b.dataset.tab).classList.toggle("on", on); } };
   for (const b of deck.querySelectorAll("[data-tab]")) b.onclick = () => tab(b.dataset.tab);
   $("#close").onclick = () => { location.hash = ""; };
   // next and previous follow the choice: the next artist in the station, or more from this one until the songs run out
-  const songs = () => (list()[index] || {}).songs || [], more = () => stay && song + 1 < songs().length;
-  const next = () => more() ? sing(song + 1) : go(index + 1), back = () => stay && song > 0 ? sing(song - 1) : go(index - 1);
+  // a mix can begin in the middle of an artist's songs: from there it goes round until all of them have been on
+  const songs = () => (list()[index] || {}).songs || [], first = () => (list()[index] || {}).first || 0, after = () => { const n = (song + 1) % (songs().length || 1); return n === first() ? -1 : n; };
+  const next = () => stay && after() >= 0 ? sing(after()) : go(index + 1), back = () => stay && song !== first() ? sing((song - 1 + songs().length) % songs().length, "-40px") : go(index - 1);
   $("#back").onclick = back; $("#next").onclick = next; for (const b of deck.querySelectorAll("[data-stay]")) b.onclick = () => { stay = b.dataset.stay === "1"; choice(); };
   $("#play").onclick = () => genre ? toggle() : pick(Math.round(aim));
   const loud = v => { volume = v; SOUND.volume = TUBE.volume = v; $("#volume").style.setProperty("--v", v * 100 + "%"); }; $("#volume").oninput = e => loud(e.target.value / 100); loud(.8);
@@ -97,7 +101,7 @@
   menu.onpointermove = e => { const li = e.target.closest("li"); if (li) point([...menu.children].indexOf(li)); };
   menu.onclick = e => { const li = e.target.closest("li"); if (li) choose([...menu.children].indexOf(li)); };
   menu.onblur = e => { if (e.relatedTarget !== station) open(false); };
-  ring.onclick = e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); };
+  ring.onclick = e => { const b = e.target.closest("button"); if (b && !(tour && b.dataset.i === "0")) pick(+b.dataset.i); };
   const st = $("#stage");
   st.onpointerdown = e => { turning = { x: e.clientX, from: aim, moved: 0 }; st.setPointerCapture(e.pointerId); st.classList.add("turning"); };
   st.onpointermove = e => { if (!turning) return; const d = e.clientX - turning.x; turning.moved = Math.max(turning.moved, Math.abs(d)); aim = Math.max(-.35, Math.min(G - .65, turning.from - d / (stage ? stage.gap : 120))); };
@@ -115,32 +119,49 @@
     $("#gone").textContent = clock(at || 0); $("#left").textContent = clock(all || 0); wave.setAttribute("aria-valuenow", Math.round(done * 100));
   }
 
+  // the country's name, colour, scene and ring
+  function wear(id) {
+    const c = country(id); genres = offer(id); G = genres.length; deck.style.setProperty("--c", c.color); $("#beam").style.color = c.color; deck.setAttribute("aria-label", c.name + " radio"); document.title = c.name + " – Other Countries";
+    ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
+    $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; if (stage) stage.show(id, c.color);
+    menu.innerHTML = genres.map(g => `<li role="option" id="o-${g.id}" aria-selected="false"><span>${esc(g.name)}${g.id === "local" ? `<small>${esc(c.local)}</small>` : g.id === "mix" ? "<small>All stations, in random order</small>" : ""}</span>${ICON.eq}</li>`).join(""); return c;
+  }
   function dress(id) {
-    const c = country(id); genres = has(id); G = genres.length; deck.style.setProperty("--c", c.color);
-    ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(g.name)}</button>`).join(""); $("#beam").style.color = c.color; deck.setAttribute("aria-label", c.name + " radio");
-    $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; station.querySelector("span").textContent = "Stations";
-    menu.innerHTML = genres.map(g => `<li role="option" id="o-${g.id}" aria-selected="false"><span>${esc(g.name)}${g.id === "local" ? `<small>${esc(c.local)}</small>` : ""}</span>${ICON.eq}</li>`).join(""); menu.hidden = true; station.setAttribute("aria-expanded", "false");
+    const c = wear(id); station.querySelector("span").textContent = "Stations"; menu.hidden = true; station.setAttribute("aria-expanded", "false");
     $(".now").className = "now"; $(".now").innerHTML = `<p class="n"></p><div><p class="a">Turn the ring</p><p class="b">or pick a station to start the music</p></div>`;
-    $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab]")) b.disabled = true; shape = null; aim = 0; if (stage) stage.show(id, c.color); face();
+    $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab]")) b.disabled = true; shape = null; aim = 0; face();
   }
   const face = () => { const p = S.playing; $("#play").innerHTML = p ? ICON.pause : ICON.play; $("#play").setAttribute("aria-label", p ? "Pause" : "Play"); deck.classList.toggle("playing", p); };
   const toggle = () => { if (S.playing) S.pause(); else S.play(); face(); };
   const hush = () => { SOUND.stop(); TUBE.stop(); };
-  SOUND.ended = TUBE.ended = () => next(); TUBE.changed = () => S === TUBE && face();
+  SOUND.ended = TUBE.ended = () => next(); TUBE.changed = () => { if (S !== TUBE) return; if (TUBE.playing) fails = 0; face(); };
 
   function tune(g) {
     genre = g; index = 0; aim = genres.findIndex(x => x.id === g); const name = genres[aim].name, c = country(here);
-    station.querySelector("span").textContent = name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim));
+    station.querySelector("span").textContent = tour ? "World mix" : name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim && !tour));
     for (const b of deck.querySelectorAll("button:disabled")) b.disabled = false;
-    $("#list").innerHTML = `<h3>${esc(g === "local" ? "Local music from " + c.name : name + " from " + c.name)}</h3><ol>${list().map((t, i) => `<li><button type="button" data-n="${i}"><em>${i + 1}</em><span><b dir="auto">${esc(t.latin || t.name)}</b><small dir="auto">${esc(t.songs ? t.songs[0][1] : t.songLatin || t.song)}</small></span>${t.idea ? "<i>Suggested</i>" : ""}${ICON.eq}</button></li>`).join("")}</ol>`;
-    hush(); SOUND.tuning(); go(0, 620);
+    if (g === "mix") { if (!tour) queue = []; } else lines(g === "local" ? "Local music from " + c.name : name + " from " + c.name, list(), t => t.idea ? "<i>Suggested</i>" : "");
+    hush(); SOUND.tuning(); index = 0; go(0, 620);
   }
+  const lines = (title, L, note) => { $("#list").innerHTML = `<h3>${esc(title)}</h3><ol>${L.map((t, i) => `<li><button type="button" data-n="${i}"><em>${i + 1}</em><span><b dir="auto">${esc(t.latin || t.name)}</b><small dir="auto">${esc(t.songs ? t.songs[t.first || 0][1] : t.songLatin || t.song)}</small></span>${note(t)}${ICON.eq}</button></li>`).join("")}</ol>`; };
+
+  // ---- the mixes: a random genre, then a random artist who has not been on yet, then any of their songs ----------
+  const any = a => a[Math.random() * a.length | 0], who = t => t.latin || t.name, kind = t => kinds.find(k => k.id === t.kind).name, fresh = {}; let unseen = [];
+  function deal(c) {
+    const last = queue[queue.length - 1], all = () => kinds.flatMap(k => (stations[c + "-" + k.id] || []).filter(t => t.songs).map(t => ({ t, k: k.id })));
+    if (!(fresh[c] || []).length) { fresh[c] = all(); if (last && fresh[c].length > 1) fresh[c] = fresh[c].filter(x => who(x.t) !== who(last)); }
+    const k = any([...new Set(fresh[c].map(x => x.k))]), { t } = any(fresh[c].filter(x => x.k === k)); fresh[c] = fresh[c].filter(x => who(x.t) !== who(t));
+    return { ...t, kind: k, country: c, first: Math.random() * t.songs.length | 0 };
+  }
+  // the world mix visits every country once, in random order, before any comes round again
+  const abroad = () => { const last = queue.length ? queue[queue.length - 1].country : null; if (!unseen.length) unseen = countries.map(c => c.id); const c = any(unseen.length > 1 ? unseen.filter(c => c !== last) : unseen); unseen = unseen.filter(x => x !== c); return c; };
+  const fill = n => { while (queue.length <= n) queue.push(deal(tour ? abroad() : here)); };
   $("#list").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.n); };
   // what the screen says about the artist and the song that is on
   function tell(from) {
     const t = list()[index], s = t.songs && t.songs[song], now = $(".now"); now.style.setProperty("--from", from);
-    const title = s ? s[1] : t.song, gloss = s ? [t.latin, s[2]].filter(Boolean).join(", ") : t.latin ? t.latin + ", " + t.songLatin : "";
-    now.innerHTML = `<p class="n">${index + 1}</p><div><p class="a" dir="auto">${esc(t.name)}</p><p class="b"><bdi>${esc(title)}</bdi>${gloss ? `<small>${esc(gloss)}</small>` : ""}</p></div>`; now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap");
+    const mix = genre === "mix", title = s ? s[1] : t.song, gloss = s ? [t.latin, s[2]].filter(Boolean).join(", ") : t.latin ? t.latin + ", " + t.songLatin : "";
+    now.innerHTML = `<p class="n">${mix ? "" : index + 1}</p><div><p class="a" dir="auto">${esc(t.name)}</p><p class="b">${mix ? `<i class="kind">${esc(kind(t))}</i>` : ""}<bdi>${esc(title)}</bdi>${gloss ? `<small>${esc(gloss)}</small>` : ""}</p></div>`; now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap");
     deck.querySelectorAll("#list button").forEach((b, j) => { if (j === index) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
   }
   const out = (label, to) => `<a href="${esc(to)}" target="_blank" rel="noopener">${esc(label)}</a>`, short = t => t.latin || t.name;
@@ -155,24 +176,29 @@
   // the choice under the title: what follows this song
   function choice() {
     const L = list(), t = L[index], real = !!t.songs, row = $(".after"); row.hidden = $("#video").hidden = !real; if (!real) return;
-    const [a, b] = row.querySelectorAll("button"), n = L[(index + 1) % L.length], s = t.songs[song + 1]; if (!s) stay = false;
-    a.innerHTML = `<b>Next artist</b><small dir="auto">${esc(short(n))}</small>`; b.innerHTML = `<b>Same artist</b><small dir="auto">${s ? esc(s[1]) : "That was the last song"}</small>`; b.disabled = !s;
+    const [a, b] = row.querySelectorAll("button"), n = L[(index + 1) % L.length], s = t.songs[after()]; if (!s) stay = false;
+    a.innerHTML = `<b>Next artist</b><small dir="auto">${esc(short(n) + (tour && n.country ? ", " + country(n.country).name : ""))}</small>`; b.innerHTML = `<b>Same artist</b><small dir="auto">${s ? esc(s[1]) : "That was the last song"}</small>`; b.disabled = !s;
     a.setAttribute("aria-pressed", !stay); b.setAttribute("aria-pressed", stay); $("#channel").textContent = t.channel[1].includes("/channel/") ? "YouTube channel" : "Search YouTube"; $("#channel").href = t.channel[1]; $("#channel").setAttribute("aria-label", short(t) + ": " + t.channel[0]);
     deck.querySelectorAll("[data-song]").forEach((x, i) => { if (i === song) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
   }
   const touched = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
   TUBE.failed = why => {
-    if (S !== TUBE || !TUBE.id) return; const s = songs()[song]; face(); $("#oops").hidden = false;
+    if (S !== TUBE || !TUBE.id) return; const s = songs()[song], mine = ticket; face(); $("#oops").hidden = false;
+    // a mix moves on by itself when YouTube refuses a song, unless song after song is refused
+    if (genre === "mix" && typeof why === "number" && ++fails < 5) setTimeout(() => mine === ticket && go(index + 1), 3000);
     $("#oops").innerHTML = `${why === "file" ? `Songs can't play when the page is opened as a file. Double-click start.command in the site's folder, then <a href="http://localhost:8123/${esc(location.hash)}">continue here</a>.` : why === "offline" || why === "slow" ? "YouTube can't be reached. Check the connection, then choose the song again." : "YouTube won't play this one here."} ${out("Open it on YouTube", "https://www.youtube.com/watch?v=" + s[0])}`;
   };
   // another song by the same artist
-  function sing(n) { const from = n < song ? "-40px" : "40px"; ticket++; song = n; tell(from); choice(); $("#oops").hidden = true; TUBE.load(songs()[n][0], touched()); face(); }
+  function sing(n, from = n < song ? "-40px" : "40px") { ticket++; song = n; tell(from); choice(); $("#oops").hidden = true; TUBE.load(songs()[n][0], touched()); face(); }
   $("#story").addEventListener("click", e => { const b = e.target.closest("[data-song]"); if (b) { stay = +b.dataset.song > 0; sing(+b.dataset.song); } });
 
   async function go(i, wait = 0) {
-    const L = list(); if (!L.length) return; const n = (i + L.length) % L.length, t = L[n], mine = ++ticket, from = i < index ? "-40px" : "40px"; index = n; song = 0; stay = false;
+    const mix = genre === "mix"; if (mix) { if (i < 0) return S.seek(0); fill(i + 1); }
+    const L = list(); if (!L.length) return; const n = (i + L.length) % L.length, t = L[n], mine = ++ticket, from = i < index ? "-40px" : "40px"; index = n; song = t.first || 0; stay = false;
+    if (tour && t.country !== here) { here = t.country; wear(here); aim = 0; lit(here); if (globe) globe.dock(here, deck.classList.contains("open") ? null : () => rise(null)); }
+    if (mix) lines(tour ? "World mix" : "Mix from " + country(here).name, L.slice(0, Math.max(n + 1, L.length - 1)), t => `<i>${esc(tour ? country(t.country).name : kind(t))}</i>`);
     hush(); S = t.songs ? TUBE : SOUND; shape = null; $("#oops").hidden = true; tell(from); story(); choice(); face();
-    if (t.songs) { await new Promise(ok => setTimeout(ok, wait)); if (mine !== ticket) return; shape = TUBE.shape(200); TUBE.load(t.songs[0][0], touched()); return; }
+    if (t.songs) { await new Promise(ok => setTimeout(ok, wait)); if (mine !== ticket) return; shape = TUBE.shape(200); TUBE.load(t.songs[song][0], touched()); return; }
     const [b] = await Promise.all([SOUND.tune(here, genre, n), new Promise(ok => setTimeout(ok, wait))]);
     if (mine !== ticket) return;
     SOUND.load(b); shape = SOUND.shape(200); if (touched()) SOUND.play(); face();
@@ -187,19 +213,22 @@
   };
 
   // ---- opening and closing --------------------------------------------------------
+  // the radio grows out of the country
+  function rise(from) { if (!here) return; deck.hidden = false; const d = rect(), p = spot || { x: d.x, y: d.y + d.h / 2 }; deck.style.setProperty("--ox", p.x - d.x + "px"); deck.style.setProperty("--oy", p.y - d.y + "px"); void deck.offsetWidth; deck.classList.add("open"); if (!from) station.focus({ preventScroll: true }); }
   function enter(id) {
-    const from = here; here = id; genre = null; ticket++; hush(); dress(id); lit(id); document.title = country(id).name + " – Other Countries"; world.classList.add("docked"); cancelAnimationFrame(loop);
-    const rise = () => { if (here !== id) return; deck.hidden = false; const d = rect(), p = spot || { x: d.x, y: d.y + d.h / 2 }; deck.style.setProperty("--ox", p.x - d.x + "px"); deck.style.setProperty("--oy", p.y - d.y + "px"); void deck.offsetWidth; deck.classList.add("open"); if (!from) station.focus({ preventScroll: true }); };
-    if (globe) globe.dock(id, from ? null : rise); if (from || !globe) rise(); loop = requestAnimationFrame(run);
+    const from = here; here = id; genre = null; ticket++; hush(); dress(id); lit(id); world.classList.add("docked"); cancelAnimationFrame(loop);
+    const up = () => { if (here === id) rise(from); };
+    if (globe) globe.dock(id, from ? null : up); if (from || !globe) up(); loop = requestAnimationFrame(run);
   }
   function leave() {
-    const was = here; here = null; genre = null; ticket++; hush(); cancelAnimationFrame(loop); document.title = "Other Countries"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null; if (globe) globe.home();
+    const was = here; here = null; genre = null; tour = false; ticket++; hush(); cancelAnimationFrame(loop); document.title = "Other Countries"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null; if (globe) globe.home();
     setTimeout(() => { if (!here) deck.hidden = true; }, calm ? 0 : 460); if (deck.contains(document.activeElement)) document.activeElement.blur(); return was;
   }
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1)), c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && has(c.id).find(g => h === c.id + "-" + g.id);
+    if (location.hash === "#mix") { if (tour) return; tour = true; queue = []; unseen = []; fill(0); enter(queue[0].country); tune("mix"); return; }
+    const been = tour; tour = false; const h = decodeURIComponent(location.hash.slice(1)), c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && offer(c.id).find(g => h === c.id + "-" + g.id);
     if (!c) { if (here) leave(); return; }
-    if (here !== c.id) enter(c.id);
+    if (here !== c.id || been) enter(c.id);
     if (g && genre !== g.id) tune(g.id); else if (!g && genre) { genre = null; ticket++; hush(); dress(c.id); }
   }
   addEventListener("hashchange", route);
@@ -212,5 +241,5 @@
   });
   if (globe) globe.start();
   route();
-  window.GEMS = { get state() { return { here, genre, index, song, stay, video: TUBE.id, playing: S.playing, time: S.time, length: S.length, dial, aim }; }, globe, stage };
+  window.GEMS = { get state() { return { tour, queue: queue.map(t => [t.country, t.kind, who(t), t.first]), here, genre, index, song, stay, video: TUBE.id, playing: S.playing, time: S.time, length: S.length, dial, aim }; }, globe, stage };
 }
