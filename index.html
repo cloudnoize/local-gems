@@ -7,7 +7,7 @@
 // Opened as a file, the page can't play YouTube. If the site is already on at its address, go there at once, same station.
 if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode: "no-cors" }).then(() => location.replace("http://localhost:8123/" + location.hash), () => {});
 </script>
-<meta name="claude:search" content="A music discovery site shown as a turning globe. Countries with music light up and rise under the pointer; clicking one raises a glass touchscreen radio out of the globe with a living 3D scene of that country, where you choose a genre station and step through a ranked playlist of hard-to-find local artists. Fourteen countries, from Argentina to Japan, hold real artists and songs, played from YouTube.">
+<meta name="claude:search" content="A music discovery site shown as a turning globe. Countries with music light up and rise under the pointer; clicking one raises a glass touchscreen radio out of the globe with a living 3D scene of that country, where you choose a genre station and step through a ranked playlist of hard-to-find local artists. Twenty-six countries, from Argentina to Thailand, hold real artists and songs, played from YouTube.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Find pieces for your heart in other countries. Spin the globe, pick a country, and hear the artists your feed will never bring you.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d6870'/%3E%3Ccircle cx='19' cy='13' r='5' fill='%23ff8a3d'/%3E%3C/svg%3E">
@@ -28,7 +28,7 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
     <p>Spin the globe and pick a country. Its radio plays the artists your feed never will.</p>
   </div>
   <nav id="places" aria-label="Countries with music"></nav>
-  <p class="small">Fourteen countries, real music, played from YouTube.</p>
+  <p class="small">Twenty-six countries, real music, played from YouTube.</p>
   <svg id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ray)"/></svg>
 </main>
 <section id="deck" role="dialog" aria-label="Radio" hidden></section>
@@ -61,8 +61,21 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
 <script src="turkey.js"></script>
 <script src="italy.js"></script>
 <script src="france.js"></script>
+<script src="mexico.js"></script>
+<script src="colombia.js"></script>
+<script src="netherlands.js"></script>
+<script src="spain.js"></script>
+<script src="portugal.js"></script>
+<script src="czech.js"></script>
+<script src="morocco.js"></script>
+<script src="nigeria.js"></script>
+<script src="southafrica.js"></script>
+<script src="iran.js"></script>
+<script src="indonesia.js"></script>
+<script src="thailand.js"></script>
 <script src="globe.js"></script>
 <script src="scenes.js"></script>
+<script src="scenes2.js"></script>
 <script src="stage.js"></script>
 <script src="sound.js"></script>
 <script src="tube.js"></script>

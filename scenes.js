@@ -263,4 +263,6 @@ const SCENES = {};
     for (let i = 0; i < 3; i++) { const q = new T.Group(), W = []; g.add(q); add(q, new T.CapsuleGeometry(.035, .16, 4, 8), mat("#fff", { emissive: "#667" }), 0, 0, 0).rotation.z = Math.PI / 2; const be = add(q, new T.ConeGeometry(.012, .14, 5), lamp("#ff5a2a"), .2, 0, 0); be.rotation.z = -Math.PI / 2; for (const d of [-1, 1]) { const w = new T.Group(); q.add(w); const a = new T.Shape(); a.moveTo(-.06, 0); a.lineTo(.07, 0); a.lineTo(0, .34); a.lineTo(-.07, .32); const m = add(w, new T.ShapeGeometry(a).rotateX(d > 0 ? -Math.PI / 2 : Math.PI / 2), mat("#fff", { side: T.DoubleSide, emissive: "#667" })); W.push([w, d]); } s.move.push(t => { const a = -t * .22 + i * 2; q.position.set(Math.cos(a) * 2.7, 3.2 + i * .35 + Math.sin(t * .6 + i) * .12, -.9 + Math.sin(a) * 1.7); q.rotation.y = -a - Math.PI / 2; W.forEach(([w, d]) => { w.rotation.x = -d * Math.sin(t * 4 + i) * .5; }); }); }
     k.drift(s, 70, "#ffe27a", .09, .12, 4.4, 2.4);
   };
+  // the helpers above, for the scenes in scenes2.js
+  Object.defineProperty(SCENES, "$", { value: { ground, part, train, crowd, gable, pine, bush, mountain, boat, posts, disc, sign, aurora, cars } });
 }

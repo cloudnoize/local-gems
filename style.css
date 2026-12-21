@@ -24,8 +24,8 @@ a { color: inherit; }
 .intro { position: absolute; left: max(4vw, 18px); top: clamp(84px, 33vh - 100px, 24%); width: min(30vw, 430px); pointer-events: none; }
 .intro h1 { font: 400 clamp(28px, min(3.3vw, 5.4vh), 50px)/1.06 var(--big); text-wrap: balance; }
 .intro p { margin-top: 20px; font-size: 18px; max-width: 32ch; }
-#places { position: absolute; left: calc(max(4vw, 18px) - 14px); bottom: clamp(20px, 7vh, 90px); display: grid; grid: repeat(7, auto) / auto-flow auto; gap: 1px 6px; justify-items: start; }
-#places a { display: flex; align-items: center; gap: 12px; min-height: clamp(38px, 5.2vh, 46px); padding: 0 18px 0 14px; border-radius: 23px; font-size: clamp(16px, 1.35vw, 20px); font-weight: 700; white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, transform .25s; }
+#places { position: absolute; left: calc(max(4vw, 18px) - 14px); bottom: clamp(20px, 7vh, 90px); display: grid; grid: repeat(9, auto) / auto-flow auto; gap: 1px 6px; justify-items: start; }
+#places a { display: flex; align-items: center; gap: 11px; min-height: clamp(30px, 4.1vh, 40px); padding: 0 16px 0 14px; border-radius: 20px; font-size: clamp(15px, 1.2vw, 18px); font-weight: 700; white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, transform .25s; }
 #places i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); transition: transform .25s, background .25s; }
 #places a.on { background: var(--c); color: #11262b; transform: translateX(6px); }
 #places a.on i { background: #11262b; transform: scale(1.15); }
