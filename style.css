@@ -132,3 +132,6 @@ dialog::backdrop { background: #06222acc; } dialog h2 { font: 400 28px/1.1 var(-
 @media (max-width: 859px) and (max-height: 660px) { .intro p { display: none; } .intro h1 { font-size: 26px; } }
 @media (max-width: 420px) and (max-height: 700px) { #deck { top: 56px; } .vol { display: none; } .keys { flex-wrap: nowrap; padding: 6px 12px 12px; } .move { width: auto; order: 0; gap: 4px; } .move button { width: 46px; height: 46px; } .move #play { width: 56px; height: 56px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* the list of countries under the title is gone (the user, 2026-12-21: "no need for the list"); countries are picked on the globe */
+#places { display: none !important; }
