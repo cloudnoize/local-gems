@@ -69,6 +69,7 @@
     <ul id="menu" class="glass" role="listbox" aria-label="Station" tabindex="-1" hidden></ul>
     <div class="view"><canvas id="stage" aria-hidden="true"></canvas><button id="where" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="spots" title="Go somewhere else"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="spots" role="menu" hidden></div><div id="real" hidden><div id="realtube"></div></div><div id="realbar" role="slider" tabindex="0" aria-label="Move through the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i><b></b></i><span></span></div><button id="big" type="button" aria-label="Full-screen drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true"></div>
       <div class="glass sheet" id="story" role="region" aria-label="Story" tabindex="0"></div><div class="glass sheet" id="list" role="region" aria-label="Playlist"></div></div>
+    <div id="band" role="radiogroup" aria-label="Station"></div>
     <div class="foot"><div class="now" aria-live="polite"></div>
       <div class="after" role="group" aria-label="What plays next" hidden><span>Up next</span><button type="button" data-stay="0"></button><button type="button" data-stay="1"></button><a class="pill" id="channel" target="_blank" rel="noopener"></a></div>
       <div class="wave"><span id="gone">0:00</span><canvas id="wave" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas><span id="left">0:00</span></div></div>
@@ -128,14 +129,19 @@
   function wear(id) {
     const c = country(id); genres = offer(id); G = genres.length; deck.style.setProperty("--c", c.color); $("#beam").style.color = c.color; deck.setAttribute("aria-label", c.name + " radio"); document.title = c.name + " – Other Countries";
     ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="${car ? 0 : -1}" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
+    band.innerHTML = genres.map((g, i) => `<button type="button" role="radio" aria-checked="false" tabindex="${i ? -1 : 0}" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
     $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; if (stage && !wheels(id)) stage.show(id, c.color);
     menu.innerHTML = genres.map(g => `<li role="option" id="o-${g.id}" aria-selected="false"><span>${esc(g.name)}${g.id === "local" ? `<small>${esc(c.local)}</small>` : g.id === "mix" ? "<small>All stations, in random order</small>" : ""}</span>${ICON.eq}</li>`).join(""); return c;
   }
   function dress(id) {
-    const c = wear(id); station.querySelector("span").textContent = "Stations"; deck.classList.remove("tuned"); menu.hidden = true; station.setAttribute("aria-expanded", "false");
+    const c = wear(id); station.querySelector("span").textContent = "Stations"; deck.classList.remove("tuned"); mark(-1); menu.hidden = true; station.setAttribute("aria-expanded", "false");
     $(".now").className = "now"; $(".now").innerHTML = `<p class="n"></p><div><p class="a">${wheels(id) || films(id) ? "Pick a station" : "Turn the ring"}</p><p class="b">${wheels(id) ? "The music sets the speed" : "or pick a station to start the music"}</p></div>`;
     $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab]")) b.disabled = true; shape = null; aim = 0; if (drive) drive.say(""); face();
   }
+  // the station buttons under the video (the user, 2026-12-22: "I want the stations to be radio buttons below the video"): one is always on
+  const band = $("#band"), mark = i => [...band.children].forEach((b, j) => { b.setAttribute("aria-checked", j === i); b.tabIndex = j === (i < 0 ? 0 : i) ? 0 : -1; });
+  band.onclick = e => { const b = e.target.closest("button"); if (b && !(tour && b.dataset.i === "0")) pick(+b.dataset.i); };
+  band.onkeydown = e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); const B = [...band.children], i = (Math.max(0, B.indexOf(document.activeElement)) + d + B.length) % B.length; B[i].focus(); pick(i); };
   const face = () => { const p = S.playing; $("#play").innerHTML = p ? ICON.pause : ICON.play; $("#play").setAttribute("aria-label", p ? "Pause" : "Play"); deck.classList.toggle("playing", p); };
   const toggle = () => { if (S.playing) S.pause(); else S.play(); face(); };
   const hush = () => { SOUND.stop(); TUBE.stop(); };
@@ -143,7 +149,7 @@
 
   function tune(g) {
     genre = g; index = 0; aim = genres.findIndex(x => x.id === g); const name = genres[aim].name, c = country(here);
-    station.querySelector("span").textContent = tour ? "World mix" : name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim && !tour)); deck.classList.add("tuned");
+    station.querySelector("span").textContent = tour ? "World mix" : name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim && !tour)); mark(aim); deck.classList.add("tuned");
     for (const b of deck.querySelectorAll("button:disabled")) b.disabled = false;
     if (g === "mix") { if (!tour) queue = []; } else lines(g === "local" ? "Local music from " + c.name : name + " from " + c.name, list(), t => t.idea ? "<i>Suggested</i>" : "");
     hush(); SOUND.tuning(); index = 0; go(0, 620);
@@ -220,8 +226,10 @@
     if (real.on) realSync();
     if (car || ride) { if (!real.on) drive.frame(now, shown, bands, S.playing ? true : S.paused ? false : null); const at = drive.state.id; if (!real.on && at && at !== placed && PLACES[at]) { placed = at; where.querySelector("span").textContent = PLACES[at].title; if (!spots.hidden) showSpots(true); } if (car && drive.seated !== seated) seat(drive.seated); kids().forEach((b, i) => b.classList.toggle("at", genres[i].id === genre)); if (car) trek(); }
     else if (stage && !deck.classList.contains("ride")) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = kids()[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
-    drawWave(shown);
+    drawWave(shown); side();
   };
+  // a phone with a real drive: the song's name and station go beside the song's video, so the road keeps its height
+  const nowBox = $(".now"), foot = $(".foot"), side = () => { const on = innerWidth < 860 && innerHeight > 520 && deck.classList.contains("real") && !car, box = on ? $(".view") : foot; if (nowBox.parentNode !== box) { if (on) box.append(nowBox); else foot.prepend(nowBox); } nowBox.classList.toggle("side", on); };
 
   // ---- opening and closing --------------------------------------------------------
   // A country with a road of its own opens as a drive. The world mix stays in the glass radio until every country has one.
@@ -323,7 +331,9 @@
     const been = tour; tour = false; const h = decodeURIComponent(location.hash.slice(1)), c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && offer(c.id).find(g => h === c.id + "-" + g.id);
     if (!c) { if (here) leave(); return; }
     if (here !== c.id || been) enter(c.id);
-    if (g && genre !== g.id) tune(g.id); else if (!g && genre) { genre = null; ticket++; hush(); dress(c.id); }
+    // a country opens on its mix and plays at once (the user, 2026-12-22); the address says so without a new step in the history
+    if (!g) { history.replaceState(null, "", "#" + c.id + "-mix"); if (genre !== "mix") tune("mix"); return; }
+    if (genre !== g.id) tune(g.id);
   }
   addEventListener("hashchange", route);
   addEventListener("keydown", e => {

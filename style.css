@@ -116,7 +116,7 @@ a { color: inherit; }
 .car #onward { position: absolute; z-index: 4; right: 20px; top: 44px; padding: 9px 16px; border-radius: 22px; border: 1px solid #d8f4f54d; background: #07141ab8; color: #f2fbfb; font: 500 15px/1.2 inherit; font-family: inherit; cursor: pointer; } .car #onward:hover { background: #0d2630; border-color: #d8f4f5a0; } #deck:not(.car) :is(#town, #onward), #onward[hidden] { display: none; }
 .car #osm { position: absolute; z-index: 4; right: 20px; top: 18px; font-size: 13px; line-height: 1.2; color: #f2fbfb; text-decoration: none; text-shadow: 0 1px 4px #000, 0 0 2px #000; opacity: .85; } #osm:hover { text-decoration: underline; } #deck:not(.car) :is(#tip, #osm) { display: none; }
 #deck.car { inset: 0; border: 0; border-radius: 0; background: #07090c; box-shadow: none; transform: none; opacity: 0; transition: opacity .5s; align-content: end; gap: 0 22px; padding: 0 34px 30px max(34vw, 350px);
-  grid-template: "bar bar" 60px "video now" 88px "video after" 56px "video wave" 56px "keys keys" auto / 356px minmax(0, 1fr); } #deck.car.open { opacity: 1; }
+  grid-template: "bar bar" 60px "video now" 88px "video after" 56px "video wave" 56px "band band" auto "keys keys" auto / 356px minmax(0, 1fr); } #deck.car.open { opacity: 1; }
 .car #road { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; } .car #stage, .car #close { display: none; } .car .view, .car .foot { display: contents; }
 .car #panel { display: block; position: relative; z-index: 0; pointer-events: none; grid-area: 1 / 1 / -1 / -1; margin: -12px -18px -14px; border-radius: 28px; background: radial-gradient(120% 90% at 70% 0, color-mix(in srgb, var(--c) 13%, #0c2028), #070e13 72%); border: 1px solid #ffffff24; box-shadow: 0 0 0 7px #050608, 0 0 0 8px #ffffff1a, 0 0 60px -10px color-mix(in srgb, var(--c) 55%, transparent), 0 26px 50px #000c; }
 .car :is(#panel, .bar, .dial, .now, .after, .wave, .keys, #video) { transition: opacity .5s; } .car :is(.now, .after, .wave, .keys) { position: relative; z-index: 1; }
@@ -131,10 +131,10 @@ a { color: inherit; }
 @media (max-width: 1199px) { #deck.car { grid-template-columns: 290px minmax(0, 1fr); padding-left: max(27vw, 250px); } .car .vol { flex-basis: 140px; } }
 @media (min-width: 860px) and (max-width: 999px) { #deck.car { grid-template-columns: 236px minmax(0, 1fr); } }
 @media (max-width: 859px) {
-  #deck.car { padding: 0 14px 12px; gap: 0; grid-template: "bar" auto "road" minmax(0, 1fr) "video" 200px "now" auto "after" auto "wave" auto "keys" auto / minmax(0, 1fr); align-content: stretch; } .car #panel { grid-area: video / video / keys / video; margin: -10px -22px -22px; border-radius: 24px 24px 0 0; }
+  #deck.car { padding: 0 14px 12px; gap: 0; grid-template: "bar" auto "road" minmax(0, 1fr) "video" 200px "band" auto "now" auto "after" auto "wave" auto "keys" auto / minmax(0, 1fr); align-content: stretch; } .car #panel { grid-area: video / video / keys / video; margin: -10px -22px -22px; border-radius: 24px 24px 0 0; }
   .car #home { left: 10px; top: 10px; height: 50px; padding: 0 14px 0 3px; gap: 8px; font-size: 16px; } .car .bar { padding: 11px 0 0 122px; text-shadow: 0 1px 10px #000; } .car #home b { font-size: 0; } .car #home b::after { content: "Globe"; font-size: 16px; } .car #station, .car .sheet { background-color: #0b323df7; } .car #video { width: min(356px, 100%); justify-self: center; } .car .keys { padding: 2px 0 0; } .car:not(.tuned) .now { grid-area: 3 / 1 / 5 / 2; } .car:not(.tuned) .now .a { font-size: 32px; } .car .sheet { inset: 74px 8px var(--under); } .car #menu { top: 72px; right: 12px; bottom: auto; max-height: calc(100vh - 84px); } .car .now .n { font-size: 50px; } .car .now { padding: 8px 0 6px; }
 }
-@media (max-height: 520px) { #deck.car { padding: 8px 16px 10px 10px; gap: 0 20px; grid-template: "bar now" auto "road after" minmax(0, 1fr) "video wave" auto "video keys" auto / min(356px, 44%) minmax(0, 1fr); } .car #panel { grid-area: 1 / 2 / -1 / 3; margin: 0 -8px -2px -12px; border-radius: 22px; } .car #video { align-self: end; height: 200px; width: 100%; grid-row: 2 / 5; } .car .now { grid-area: now; padding: 8px 0 0; } .car:not(.tuned) .now { grid-area: 1 / 2 / 4 / 3; } .car .after { align-self: center; } .car .keys { flex-wrap: nowrap; } .car .vol { display: none; } .car .move { width: auto; order: 0; } .car .sheet { inset: 8px 8px 8px auto; width: 48%; } .car #menu { top: 8px; right: 8px; bottom: auto; max-height: calc(100% - 16px); } }
+@media (max-height: 520px) { #deck.car { padding: 8px 16px 10px 10px; gap: 0 20px; grid-template: "bar now" auto "road after" minmax(0, 1fr) "video wave" auto "video band" auto "video keys" auto / min(356px, 44%) minmax(0, 1fr); } .car #panel { grid-area: 1 / 2 / -1 / 3; margin: 0 -8px -2px -12px; border-radius: 22px; } .car #video { align-self: end; height: 200px; width: 100%; grid-row: 2 / 5; } .car .now { grid-area: now; padding: 8px 0 0; } .car:not(.tuned) .now { grid-area: 1 / 2 / 4 / 3; } .car .after { align-self: center; } .car .keys { flex-wrap: nowrap; } .car .vol { display: none; } .car .move { width: auto; order: 0; } .car .sheet { inset: 8px 8px 8px auto; width: 48%; } .car #menu { top: 8px; right: 8px; bottom: auto; max-height: calc(100% - 16px); } }
 
 dialog { max-width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 24px; padding: 30px; background: #fff3dc; color: #12343b; }
 dialog::backdrop { background: #06222acc; } dialog h2 { font: 400 28px/1.1 var(--big); margin-bottom: 12px; } dialog ol { list-style: decimal; padding-left: 22px; margin: 12px 0; } dialog li { margin-bottom: 10px; } .credit { font-size: 14px; margin: 14px 0; }
@@ -232,3 +232,33 @@ dialog::backdrop { background: #06222acc; } dialog h2 { font: 400 28px/1.1 var(-
 #spots button small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--soft); }
 @media (max-width: 859px) { .ride.real #video { width: 200px; } .ride.real #where { left: 8px; bottom: 12px; width: 44px; padding: 0; justify-content: center; max-width: none; } .ride.real #where span, .ride.real #where .chev { display: none; } .ride.real #spots { left: 8px; right: 8px; width: auto; bottom: 64px; } }
 @media (max-width: 859px) { #deck.ride.real { top: 36px; } } /* a phone: room for the video window (200 high) and the screen under it */
+
+/* the stations as radio buttons under the video (the user, 2026-12-22): the menu at the top goes */
+#station, #menu { display: none !important; }
+#deck { grid-template-rows: auto minmax(0, 1fr) auto auto auto; } .keys { grid-row: auto; }
+#band { display: flex; gap: 8px; padding: 12px 28px 2px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } #band::-webkit-scrollbar { display: none; }
+#band button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #d8f4f514; border: 1px solid transparent; color: var(--soft); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+#band button:hover { background: #d8f4f52b; color: #f2fbfb; }
+#band button[aria-checked=true] { background: color-mix(in srgb, var(--c) 28%, transparent); border-color: var(--c); color: #fff; }
+#band button:disabled { cursor: default; }
+.car #band { grid-area: band; padding: 6px 0 0; } #deck.car .dial { display: none; }
+@media (max-height: 520px) { #band { grid-column: 2; grid-row: 3; padding: 6px 0 0; } .keys { grid-column: 2; grid-row: 5; } }
+@media (max-width: 859px) { #band { padding: 10px 14px 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), #0000); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), #0000); } #band::after { content: ""; flex: none; width: 18px; } #band button { min-height: 38px; padding: 0 14px; } }
+
+/* a phone in a drive: the radio is the whole screen, the road on top at its full width,
+   under it the song's name beside the song's video (YouTube's 200 x 200 at the least); nothing sits on either player */
+@media (max-width: 859px) and (min-height: 521px) {
+  #deck.ride, #deck.ride.real { inset: 0; border-radius: 0; border: 0; box-shadow: none; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .ride .bar { padding-top: 8px; }
+  #deck.ride { background: #071f28; }
+  .ride.real #real { container-type: size; } .ride.real #realtube iframe { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); } /* the road fills its window, cut at the sides rather than framed in black */
+  .ride.real .view { margin: 6px 0 0; }
+  .ride.real #real { border-radius: 0; height: calc(100% - 212px); }
+  .ride.real #video { left: auto; right: 8px; bottom: 6px; translate: none; width: 200px; height: 200px; }
+  .ride.real .now.side { position: absolute; left: 0; right: 214px; top: calc(100% - 186px); bottom: 56px; min-height: 0; padding: 0 0 0 14px; display: block; overflow: hidden; }
+  .ride.real .now.side .n { display: none; } .ride.real .now.side .a { font-size: 21px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .ride.real .now.side .b { font-size: 15px; margin-top: 2px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; } .ride.real .now.side .b small { display: block; margin: 2px 0 0; }
+  .ride.real #where { left: 12px; bottom: 6px; }
+  .ride.real #realbar:not([hidden]) { top: calc(100% - 212px); } .ride.real #realbar span { right: auto; left: 14px; }
+  .ride.real .now.side .kind { display: table; margin: 6px 0 4px; white-space: nowrap; }
+  .ride.real #spots { bottom: 56px; top: auto; }
+}
