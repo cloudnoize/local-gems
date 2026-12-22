@@ -1,6 +1,7 @@
 // The globe. Earth is one sphere; each country with music is a separate raised piece that lifts on hover.
 // makeGlobe(canvas, countries, { onHover, onPick, onFrame }) -> { hover, dock, home, start, place }
-// dock(id) moves the globe aside and keeps it running behind the radio.
+// dock(id) moves the globe aside and keeps it running behind the radio. dive(id, done) falls into the country instead.
+// mini(true) is for when the canvas sits small on a dashboard: the globe fills it.
 function makeGlobe(canvas, countries, on) {
   const T = THREE, RAD = Math.PI / 180;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -186,7 +187,7 @@ function makeGlobe(canvas, countries, on) {
   });
 
   // --- movement --------------------------------------------------------------
-  let lon = -22, lat = 14, vLon = 0, vLat = 0, hot = null, drag = null, zoom = 0, fly = null, idleFor = 9, running = false, last = 0, moved = 0;
+  let lon = -22, lat = 14, vLon = 0, vLat = 0, hot = null, drag = null, zoom = 0, deep = 0, small = false, fly = null, idleFor = 9, running = false, last = 0, moved = 0;
   let W = 1, H = 1, cx = 0, cy = 0, R = 1, DX = 0, DY = 0, DR = 1, aside = 34, pointer = null;
   const size = () => {
     W = canvas.clientWidth || 1; H = canvas.clientHeight || 1;
@@ -197,6 +198,7 @@ function makeGlobe(canvas, countries, on) {
     R = wide ? Math.min(H * .425, W * .315) : Math.min(W * .45, H * .285);
     // where the globe goes while a radio is open: a big curve at the left, or behind the top on phones
     DX = wide ? W * .09 : W * .34; DY = wide ? H * .52 : H * .2; DR = wide ? Math.min(H * .78, W * .44) : W * .64; aside = wide ? 20 : 12;
+    if (small) { cx = DX = W / 2; cy = DY = H / 2; R = DR = Math.min(W, H) * .47; aside = 0; }
   };
   const turn = d => ((d + 540) % 360) - 180;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -244,7 +246,8 @@ function makeGlobe(canvas, countries, on) {
       const e = ease(fly.t);
       lon = fly.lon + turn(fly.to[0] - fly.lon) * Math.min(1, e * 1.25); lat = fly.lat + (fly.to[1] - fly.lat) * Math.min(1, e * 1.25);
       zoom = fly.zoom + (fly.to[2] - fly.zoom) * e - (fly.hop ? .34 * Math.sin(Math.PI * e) : 0);
-      if (fly.mark && fly.t > .52) { const m = fly.mark; fly.mark = null; m(); }
+      if (fly.deep) deep = e;
+      if (fly.mark && fly.t > (fly.deep ? .72 : .52)) { const m = fly.mark; fly.mark = null; m(); }
       if (fly.t === 1) { const d = fly.done; fly = null; idleFor = 0; if (d) d(); }
     } else if (api.docked) {
       const c = target.c, t = shared.time.value;
@@ -265,7 +268,7 @@ function makeGlobe(canvas, countries, on) {
     }
     lat = Math.max(-70, Math.min(70, lat)); lon = turn(lon);
     spin.rotation.y = -(lon + 90) * RAD; tilt.rotation.x = lat * RAD;
-    const r = R + (DR - R) * zoom, x = cx + (DX - cx) * zoom, y = cy + (DY - cy) * zoom;
+    const r = (R + (DR - R) * zoom) * (1 + 4.2 * deep * deep), x = cx + (DX - cx) * zoom + (W / 2 - cx) * deep * (1 - zoom), y = cy + (DY - cy) * zoom + (H / 2 - cy) * deep * (1 - zoom);
     camera.position.z = Math.sqrt(1 + (H / 2 / (r * Math.tan(15 * RAD))) ** 2);
     camera.setViewOffset(W, H, W / 2 - x, H / 2 - y, W, H);
     const pr = renderer.getPixelRatio();
@@ -314,6 +317,11 @@ function makeGlobe(canvas, countries, on) {
       const c = countries.find(c => c.id === id), hop = api.docked; hover(id, true); api.locked = api.docked = true; drag = null; api.start();
       fly = { t: 0, time: hop ? 1.2 : 1.35, lon, lat, zoom, hop, to: [c.lon - aside, c.lat * .6, 1], mark };
     },
+    dive(id, mark) {
+      const c = countries.find(c => c.id === id); hover(id, true); api.locked = api.docked = true; drag = null; api.start();
+      fly = { t: 0, time: 1.25, lon, lat, zoom, deep: true, to: [c.lon, c.lat, 0], mark };
+    },
+    mini(yes) { small = yes; deep = 0; zoom = yes ? 1 : 0; if (yes) fly = null; size(); },
     home() {
       api.locked = api.docked = false; pointer = null; hover(null); api.start();
       fly = { t: 0, time: 1.3, lon, lat, zoom, to: [lon, lat * .6, 0] };

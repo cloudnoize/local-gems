@@ -1,5 +1,6 @@
 // Addresses: "#" is the globe, "#greece" opens Greece's radio over it, "#greece-rock" opens it with that station on,
 // "#greece-mix" plays from all of Greece's stations at random, "#mix" from every country (the world mix).
+// A country with a city in CITIES opens as a drive inside the radio, in place of its small scene; a button makes it the full-screen drive.
 {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -18,6 +19,7 @@
   let globe = null, stage = null, here = null, genre = null, index = 0, volume = .8, ticket = 0, loop = 0, shape = null;
   let S = SOUND, song = 0, stay = false; // S: what is playing, the placeholder tunes or YouTube. stay: go on with this artist
   let tour = false, queue = [], fails = 0; // tour: the world mix is on. queue: what a mix has played, and the next one
+  let drive = null, car = false, ride = false, big = false, trip = 0; const veil = $("#veil");
   let dial = 0, aim = 0, turning = null, spot = null, shown = 0; const bands = new Float32Array(48);
 
   // ---- globe ------------------------------------------------------------------
@@ -59,11 +61,13 @@
 
   // ---- the radio: built once, filled per country ---------------------------------
   deck.innerHTML = `
+    <canvas id="road" aria-hidden="true"></canvas><p id="tip">${matchMedia("(pointer: coarse)").matches ? "Take the wheel: hold the road and slide" : "Take the wheel: arrow keys drive, N plays the next song, T travels on"}</p><p id="town" aria-live="polite"></p><button id="onward" hidden></button><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map © OpenStreetMap contributors</a><div id="panel" aria-hidden="true"></div>
+    <button id="home" type="button"><span id="tiny"></span><b>Back to globe</b></button>
     <div class="bar"><h2><span id="land"></span><span id="native" dir="auto"></span></h2>
       <button class="pill" id="station" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu"><i></i><span>Stations</span>${ICON.down}</button>
       <button class="pill" id="close" type="button" aria-label="Close the radio">${ICON.shut}</button></div>
     <ul id="menu" class="glass" role="listbox" aria-label="Station" tabindex="-1" hidden></ul>
-    <div class="view"><canvas id="stage" aria-hidden="true"></canvas><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true"></div>
+    <div class="view"><canvas id="stage" aria-hidden="true"></canvas><button id="where" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="spots" title="Go somewhere else"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="spots" role="menu" hidden></div><div id="real" hidden><div id="realtube"></div></div><div id="realbar" role="slider" tabindex="0" aria-label="Move through the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i><b></b></i><span></span></div><button id="big" type="button" aria-label="Full-screen drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true"></div>
       <div class="glass sheet" id="story" role="region" aria-label="Story" tabindex="0"></div><div class="glass sheet" id="list" role="region" aria-label="Playlist"></div></div>
     <div class="foot"><div class="now" aria-live="polite"></div>
       <div class="after" role="group" aria-label="What plays next" hidden><span>Up next</span><button type="button" data-stay="0"></button><button type="button" data-stay="1"></button><a class="pill" id="channel" target="_blank" rel="noopener"></a></div>
@@ -72,11 +76,12 @@
       <div class="move"><button id="back" type="button" aria-label="Previous">${ICON.back}</button><button id="play" type="button" aria-label="Play">${ICON.play}</button><button id="next" type="button" aria-label="Next">${ICON.next}</button></div>
       <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story">Story</button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list">Playlist</button></div></div>`;
   const ring = deck.querySelector(".dial"), list = () => genre === "mix" ? queue : stations[here + "-" + genre] || [];
+  const chips = ring, kids = () => [...ring.children]; // the ring's buttons are made again for every country
   try { stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
 
   const tab = id => { for (const b of deck.querySelectorAll("[data-tab]")) { const on = b.dataset.tab === id && b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); $("#" + b.dataset.tab).classList.toggle("on", on); } };
   for (const b of deck.querySelectorAll("[data-tab]")) b.onclick = () => tab(b.dataset.tab);
-  $("#close").onclick = () => { location.hash = ""; };
+  $("#close").onclick = $("#home").onclick = () => { location.hash = ""; };
   // next and previous follow the choice: the next artist in the station, or more from this one until the songs run out
   // a mix can begin in the middle of an artist's songs: from there it goes round until all of them have been on
   const songs = () => (list()[index] || {}).songs || [], first = () => (list()[index] || {}).first || 0, after = () => { const n = (song + 1) % (songs().length || 1); return n === first() ? -1 : n; };
@@ -92,7 +97,7 @@
   const open = yes => { menu.hidden = !yes; station.setAttribute("aria-expanded", yes); if (yes) { point(Math.round(aim)); menu.focus({ preventScroll: true }); } };
   const choose = i => { open(false); station.focus({ preventScroll: true }); pick(i); };
   station.onpointerdown = e => { if (!menu.hidden) e.preventDefault(); }; station.onclick = () => open(menu.hidden);
-  station.onkeydown = e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); } };
+  station.onkeydown = e => { if (!car && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); open(true); } };
   menu.onkeydown = e => {
     if (e.key === "ArrowDown") point(at + 1); else if (e.key === "ArrowUp") point(at - 1); else if (e.key === "Home") point(0); else if (e.key === "End") point(G - 1);
     else if (e.key === "Enter" || e.key === " ") choose(at); else if (e.key === "Escape") { open(false); station.focus(); } else if (e.key === "Tab") { open(false); return; } else return;
@@ -122,14 +127,14 @@
   // the country's name, colour, scene and ring
   function wear(id) {
     const c = country(id); genres = offer(id); G = genres.length; deck.style.setProperty("--c", c.color); $("#beam").style.color = c.color; deck.setAttribute("aria-label", c.name + " radio"); document.title = c.name + " – Other Countries";
-    ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
-    $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; if (stage) stage.show(id, c.color);
+    ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="${car ? 0 : -1}" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
+    $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; if (stage && !wheels(id)) stage.show(id, c.color);
     menu.innerHTML = genres.map(g => `<li role="option" id="o-${g.id}" aria-selected="false"><span>${esc(g.name)}${g.id === "local" ? `<small>${esc(c.local)}</small>` : g.id === "mix" ? "<small>All stations, in random order</small>" : ""}</span>${ICON.eq}</li>`).join(""); return c;
   }
   function dress(id) {
-    const c = wear(id); station.querySelector("span").textContent = "Stations"; menu.hidden = true; station.setAttribute("aria-expanded", "false");
-    $(".now").className = "now"; $(".now").innerHTML = `<p class="n"></p><div><p class="a">Turn the ring</p><p class="b">or pick a station to start the music</p></div>`;
-    $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab]")) b.disabled = true; shape = null; aim = 0; face();
+    const c = wear(id); station.querySelector("span").textContent = "Stations"; deck.classList.remove("tuned"); menu.hidden = true; station.setAttribute("aria-expanded", "false");
+    $(".now").className = "now"; $(".now").innerHTML = `<p class="n"></p><div><p class="a">${wheels(id) || films(id) ? "Pick a station" : "Turn the ring"}</p><p class="b">${wheels(id) ? "The music sets the speed" : "or pick a station to start the music"}</p></div>`;
+    $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab]")) b.disabled = true; shape = null; aim = 0; if (drive) drive.say(""); face();
   }
   const face = () => { const p = S.playing; $("#play").innerHTML = p ? ICON.pause : ICON.play; $("#play").setAttribute("aria-label", p ? "Pause" : "Play"); deck.classList.toggle("playing", p); };
   const toggle = () => { if (S.playing) S.pause(); else S.play(); face(); };
@@ -138,7 +143,7 @@
 
   function tune(g) {
     genre = g; index = 0; aim = genres.findIndex(x => x.id === g); const name = genres[aim].name, c = country(here);
-    station.querySelector("span").textContent = tour ? "World mix" : name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim && !tour));
+    station.querySelector("span").textContent = tour ? "World mix" : name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim && !tour)); deck.classList.add("tuned");
     for (const b of deck.querySelectorAll("button:disabled")) b.disabled = false;
     if (g === "mix") { if (!tour) queue = []; } else lines(g === "local" ? "Local music from " + c.name : name + " from " + c.name, list(), t => t.idea ? "<i>Suggested</i>" : "");
     hush(); SOUND.tuning(); index = 0; go(0, 620);
@@ -157,11 +162,13 @@
   const abroad = () => { const last = queue.length ? queue[queue.length - 1].country : null; if (!unseen.length) unseen = countries.map(c => c.id); const c = any(unseen.length > 1 ? unseen.filter(c => c !== last) : unseen); unseen = unseen.filter(x => x !== c); return c; };
   const fill = n => { while (queue.length <= n) queue.push(deal(tour ? abroad() : here)); };
   $("#list").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.n); };
+  // in the car a long name gets smaller letters instead of being cut
+  const snug = () => { const a = $(".now .a"); a.style.fontSize = ""; if (car && a.scrollWidth > a.clientWidth) a.style.fontSize = Math.max(15, parseFloat(getComputedStyle(a).fontSize) * a.clientWidth / a.scrollWidth * .97) + "px"; };
   // what the screen says about the artist and the song that is on
   function tell(from) {
     const t = list()[index], s = t.songs && t.songs[song], now = $(".now"); now.style.setProperty("--from", from);
     const mix = genre === "mix", title = s ? s[1] : t.song, gloss = s ? [t.latin, s[2]].filter(Boolean).join(", ") : t.latin ? t.latin + ", " + t.songLatin : "";
-    now.innerHTML = `<p class="n">${mix ? "" : index + 1}</p><div><p class="a" dir="auto">${esc(t.name)}</p><p class="b">${mix ? `<i class="kind">${esc(kind(t))}</i>` : ""}<bdi>${esc(title)}</bdi>${gloss ? `<small>${esc(gloss)}</small>` : ""}</p></div>`; now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap");
+    now.innerHTML = `<p class="n">${mix ? "" : index + 1}</p><div><p class="a" dir="auto">${esc(t.name)}</p><p class="b">${mix ? `<i class="kind">${esc(kind(t))}</i>` : ""}<bdi>${esc(title)}</bdi>${gloss ? `<small>${esc(gloss)}</small>` : ""}</p></div>`; now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap"); snug();
     deck.querySelectorAll("#list button").forEach((b, j) => { if (j === index) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
   }
   const out = (label, to) => `<a href="${esc(to)}" target="_blank" rel="noopener">${esc(label)}</a>`, short = t => t.latin || t.name;
@@ -173,7 +180,7 @@
       : `<h3 dir="auto">${esc(short(t))}</h3><p class="mean">“${esc(t.meaning)}”, ${esc(t.year)}</p><p class="why">${esc(t.why)}</p><p>${esc(t.who)}</p><h4>Why you haven't met them</h4><p>${esc(t.hidden)}</p><blockquote><p dir="auto">${esc(t.line)}</p><footer>${esc(t.lineEn)}</footer></blockquote>`;
     $("#story").scrollTop = 0;
   }
-  // the choice under the title: what follows this song
+  // the choice under the title: both play at once; the bright one is also what follows when the song ends
   function choice() {
     const L = list(), t = L[index], real = !!t.songs, row = $(".after"); row.hidden = $("#video").hidden = !real; if (!real) return;
     const [a, b] = row.querySelectorAll("button"), n = L[(index + 1) % L.length], s = t.songs[after()]; if (!s) stay = false;
@@ -196,7 +203,7 @@
     const mix = genre === "mix"; if (mix) { if (i < 0) return S.seek(0); fill(i + 1); }
     const L = list(); if (!L.length) return; const n = (i + L.length) % L.length, t = L[n], mine = ++ticket, from = i < index ? "-40px" : "40px"; index = n; song = t.first || 0; stay = false;
     if (tour && t.country !== here) { here = t.country; wear(here); aim = 0; lit(here); if (globe) globe.dock(here, deck.classList.contains("open") ? null : () => rise(null)); }
-    if (mix) lines(tour ? "World mix" : "Mix from " + country(here).name, L.slice(0, Math.max(n + 1, L.length - 1)), t => `<i>${esc(tour ? country(t.country).name : kind(t))}</i>`);
+    if (mix) lines(tour ? "World mix" : "Mix from " + country(here).name, L.slice(0, Math.max(n + 1, L.length - 1)), t => `<i>${esc(tour ? country(t.country).name : kind(t))}</i>`); if (drive) drive.say(mix ? kind(t) : genres.find(g => g.id === genre).name);
     hush(); S = t.songs ? TUBE : SOUND; shape = null; $("#oops").hidden = true; tell(from); story(); choice(); face();
     if (t.songs) { await new Promise(ok => setTimeout(ok, wait)); if (mine !== ticket) return; shape = TUBE.shape(200); TUBE.load(t.songs[song][0], touched()); return; }
     const [b] = await Promise.all([SOUND.tune(here, genre, n), new Promise(ok => setTimeout(ok, wait))]);
@@ -205,23 +212,110 @@
     setTimeout(() => mine === ticket && SOUND.tune(here, genre, (n + 1) % L.length), 400);
   }
 
+  // the trip: the name of a place when the car gets there, and the way to the next one
+  let townWas = "", onWas = ""; const trek = () => { const t = drive.title, o = drive.onward; if (t !== townWas) { townWas = t; const p = $("#town"); if (t) p.textContent = t; p.classList.toggle("on", !!t); } if (o !== onWas) { onWas = o; const b = $("#onward"); if (o) b.textContent = o + " →"; b.hidden = !o; } };
   const run = now => {
     if (!here) return; loop = requestAnimationFrame(run); const l = S.level(); shown += (l - shown) * (l > shown ? .5 : .14); S.bands(bands);
     dial += (aim - dial) * (calm ? 1 : .13);
-    if (stage) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = ring.children[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
+    if (real.on) realSync();
+    if (car || ride) { if (!real.on) drive.frame(now, shown, bands, S.playing ? true : S.paused ? false : null); const at = drive.state.id; if (!real.on && at && at !== placed && PLACES[at]) { placed = at; where.querySelector("span").textContent = PLACES[at].title; if (!spots.hidden) showSpots(true); } if (car && drive.seated !== seated) seat(drive.seated); kids().forEach((b, i) => b.classList.toggle("at", genres[i].id === genre)); if (car) trek(); }
+    else if (stage && !deck.classList.contains("ride")) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = kids()[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
     drawWave(shown);
   };
 
   // ---- opening and closing --------------------------------------------------------
+  // A country with a road of its own opens as a drive. The world mix stays in the glass radio until every country has one.
+  const wheels = id => !!CITIES[id] && drive !== false && (!tour || countries.every(c => CITIES[c.id]));
+  const wait = ms => new Promise(ok => setTimeout(ok, calm ? 0 : ms));
+  function fit() {
+    if (!car) { if (ride) layRide(); return; } const p = $("#panel"), w = innerWidth, h = innerHeight, low = h <= 520, wide = w >= 860 && !low, dash = wide ? p.offsetTop - 18 : low ? h * .47 : p.offsetTop - 6; // offsets, so that the rising of the panel does not count
+    deck.style.setProperty("--dash", h - dash + "px"); deck.style.setProperty("--under", h - (wide ? dash - 12 : low ? h - 8 : $(".now").offsetTop) + "px"); drive.layout({ dash, wheelX: wide ? (p.offsetLeft - 10) / 2 : w * .3, wheelR: wide ? Math.min(p.offsetLeft * .46, (h - dash) * .62) : w * .27 }); snug();
+  }
+  // the controls rise with the cabin, once the car has landed on its road
+  let seated = false; const seat = yes => { seated = yes; deck.classList.toggle("seated", yes); deck.classList.remove("settled"); if (yes) setTimeout(() => { if (seated) { deck.classList.add("settled"); if (!calm) tip(true); } }, 750); };
+  let due = 0; addEventListener("resize", () => { cancelAnimationFrame(due); due = requestAnimationFrame(fit); });
+  // hands on the wheel: the arrow keys or WASD, or a finger on the road: slide to steer, pull down to brake
+  const KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", KeyW: "up", KeyS: "down", KeyA: "left", KeyD: "right" }; let grip = null, told = 0;
+  const tip = on => { $("#tip").classList.toggle("on", on); clearTimeout(told); if (on) told = setTimeout(() => tip(false), 12000); };
+  $("#onward").onclick = e => { drive.travel(); e.currentTarget.blur(); };
+  const glass = $("#road"); glass.onpointerdown = e => { if (!drive || !car || e.button) return; grip = [e.clientX, e.clientY, e.pointerId]; glass.setPointerCapture(e.pointerId); drive.slide(0, 0); tip(false); if (document.activeElement) document.activeElement.blur(); };
+  const letGo = () => { if (grip) { grip = null; drive.slide(null); } }; glass.onpointerup = glass.onpointercancel = letGo; addEventListener("blur", () => { letGo(); if (drive) drive.release(); });
+  glass.onpointermove = e => { if (grip) { if (e.pointerId === grip[2]) drive.slide(Math.max(-1, Math.min(1, (e.clientX - grip[0]) / Math.min(150, innerWidth * .28))), (e.clientY - grip[1]) / 90); } };
+  async function getIn(id) {
+    const mine = ++trip, c = country(id), on = () => mine === trip && here === id; veil.style.setProperty("--c", c.color); veil.firstElementChild.textContent = c.native; deck.classList.remove("open");
+    if (globe && !calm && !car) await new Promise(ok => globe.dive(id, ok)); if (!on()) return; veil.classList.add("on"); await wait(260); if (!on()) return;
+    try { if (!drive) drive = makeDrive(glass); await drive.show(id, c.color); } catch (e) { console.warn("No drive here, showing the radio instead.", e); drive = false; if (on()) { stepOut(); enter(id); } return; }
+    if (!on()) return; car = true; deck.classList.add("car"); deck.hidden = false; $("#tiny").append($("#globe")); if (globe) globe.mini(true); chips.removeAttribute("aria-hidden"); for (const b of kids()) b.tabIndex = 0;
+    fit(); drive.start(); seat(drive.seated); void deck.offsetWidth; deck.classList.add("open"); veil.classList.remove("on"); const first = [station, kids()[Math.max(0, genres.findIndex(g => g.id === genre))]].find(x => x.offsetWidth); if (first) first.focus({ preventScroll: true });
+  }
+  function stepOut() {
+    veil.classList.remove("on"); if (!car) return; car = false; drive.release(); tip(false); deck.classList.remove("car", "open"); deck.hidden = true; world.prepend($("#globe")); if (globe) globe.mini(false); chips.setAttribute("aria-hidden", "true"); for (const b of kids()) { b.tabIndex = -1; b.classList.remove("at"); }
+  }
+  // the drive inside the pop-up, in place of the little scene: it drives by itself, the song's video is the car's screen; the button makes it the full-screen drive
+  // the car's screen stands in the middle of the dashboard, under the windscreen: the dashboard is as tall as the screen (YouTube asks for at least 200 by 200)
+  const view = $(".view"), layRide = () => { if (!drive || !ride) return; const W = view.clientWidth, H = view.clientHeight, scr = $("#video").offsetHeight || 200; view.classList.toggle("low", H < 500); if (W && H) drive.layout({ dash: Math.max(H * .35, H - scr - 22), wheelX: W * .13, wheelR: Math.min(W * .14, H * .3), bonnet: false }); };
+  async function rideIn(id, first, which) {
+    const mine = ++trip, c = country(id), on = () => mine === trip && here === id && !car; realOut(); deck.classList.add("ride"); view.prepend(glass);
+    try { if (!drive) drive = makeDrive(glass); await drive.show(id, c.color, first, which); if (first && drive.state.id !== first) await drive.visit(first, which); } catch (e) { console.warn("No drive here, showing the scene instead.", e); drive = false; if (on()) { rideOut(); if (stage) stage.show(id, c.color); } return; }
+    if (!on()) return; ride = true; layRide(); drive.start();
+  }
+  function rideOut() { realOut(); ride = false; deck.classList.remove("ride"); if (glass.parentNode !== deck) deck.prepend(glass); }
+  function goBig() { if (!ride || !drive) return; big = true; ride = false; deck.classList.remove("ride"); deck.prepend(glass); car = true; deck.classList.add("car"); $("#tiny").append($("#globe")); if (globe) globe.mini(true); chips.removeAttribute("aria-hidden"); for (const b of kids()) b.tabIndex = 0; fit(); seat(drive.seated); }
+  function goSmall() { if (!car) return; big = false; car = false; drive.release(); tip(false); deck.classList.remove("car", "seated", "settled"); world.prepend($("#globe")); if (globe) { globe.mini(false); globe.dock(here); } for (const b of kids()) b.classList.remove("at"); chips.setAttribute("aria-hidden", "true"); view.prepend(glass); deck.classList.add("ride"); ride = true; layRide(); }
+  // where to drive: every place of the country, and the routes of the one you are in (keys 1-9 and shift+1-9 do the same)
+  const where = $("#where"), spots = $("#spots"); let placed = "";
+  const legName = (d, n) => { const t = d.tours[n]; return t.name || (Array.isArray(t) ? (t[2] > 0 ? d.go || "There" : "The way back") : "Route " + (n + 1)); };
+  function showSpots(on) {
+    if (on && (drive && ride || films(here) || skies(here))) { const s = drive && ride ? drive.state : {}, row = (p, n, text, cls) => `<button type="button" role="menuitem" data-p="${p}" data-n="${n}"${cls ? ` class="${cls}"` : ""}>${esc(text)}</button>`;
+      const vids = films(here) ? `<p>Real drives · video</p>` + VIDEOS[here].map((v, i) => `<button type="button" role="menuitem" data-v="${i}"${real.on && real.v === v ? ' class="here"' : ""}>${esc(v.title)}<small>filmed by ${esc(v.by)}</small></button>`).join("") : "";
+      const air = skies(here) ? `<p>From above · drone</p>` + DRONES[here].map((v, i) => `<button type="button" role="menuitem" data-d="${i}"${real.on && real.v === v ? ' class="here"' : ""}>${esc(v.title)}<small>filmed by ${esc(v.by)}</small></button>`).join("") : "";
+      // the real drives first, as they are the default; then the drone films and the 3D drives
+      spots.innerHTML = `<p>${esc(country(here).name)}</p>` + vids + air + (wheels(here) && (vids || air) ? `<p>3D drives</p>` : "") + (wheels(here) ? CITIES[here].places : []).filter((p, i, A) => PLACES[p] && A.indexOf(p) === i).map(p => { const d = PLACES[p], me = p === s.id; return row(p, me ? s.tour : 0, d.title, me && !real.on ? "here" : "") + (me && !real.on && d.tours.length > 1 ? `<div class="legs">${d.tours.map((t, n) => row(p, n, legName(d, n), n === s.tour ? "at" : "")).join("")}</div>` : ""); }).join(""); }
+    spots.hidden = !on; where.setAttribute("aria-expanded", on);
+    const me = on && spots.querySelector(".here"); if (me) spots.scrollTop = Math.max(0, me.offsetTop - spots.clientHeight / 2 + me.offsetHeight / 2);
+  }
+  where.onclick = e => { e.stopPropagation(); showSpots(spots.hidden); };
+  spots.onclick = e => { const b = e.target.closest("button"); e.stopPropagation(); if (!b) return; showSpots(false); where.blur(); if (b.dataset.v) return realIn(VIDEOS[here][+b.dataset.v]); if (b.dataset.d) return realIn(DRONES[here][+b.dataset.d], "drone"); if (!ride) { where.querySelector("span").textContent = PLACES[b.dataset.p].title; where.classList.add("going"); return rideIn(here, b.dataset.p, +b.dataset.n).finally(() => where.classList.remove("going")); } if (real.on) realOut(); const s = drive.state; if (b.dataset.p === s.id && +b.dataset.n === s.tour) return; where.querySelector("span").textContent = PLACES[b.dataset.p].title; where.classList.add("going"); drive.visit(b.dataset.p, +b.dataset.n).finally(() => where.classList.remove("going")); };
+  addEventListener("pointerdown", e => { if (!spots.hidden && !spots.contains(e.target) && !where.contains(e.target)) showSpots(false); });
+  // a real driving video in the window (proof of concept): YouTube's own player, muted, nothing on top of it; the song's screen stays on the dashboard under it
+  const real = { on: false, yt: null, v: null, was: null }, films = id => typeof VIDEOS !== "undefined" && !!(VIDEOS[id] && VIDEOS[id].length), skies = id => typeof DRONES !== "undefined" && !!(DRONES[id] && DRONES[id].length);
+  // a country with videos and no 3D drive: the pop-up's window is its first video
+  function filmIn(id) { rideOut(); deck.classList.add("ride"); realIn(VIDEOS[id][0]); }
+  async function realIn(v, kind = "video") {
+    const at = here; try { await TUBE.ready(); } catch { return; } if (here !== at || !deck.classList.contains("ride") || car) return;
+    real.on = true; real.v = v; real.was = null; deck.classList.add("real"); $("#real").hidden = false; bar.hidden = false; barShow(0, 0, 0); where.querySelector("span").textContent = v.title + " · " + kind;
+    if (!real.yt) { const box = document.createElement("div"); $("#realtube").replaceChildren(box); real.yt = new YT.Player(box, { width: "100%", height: "100%", videoId: v.video, playerVars: { playsinline: 1, rel: 0, controls: 0, iv_load_policy: 3, mute: 1, start: v.start, origin: location.origin }, events: { onReady: e => { e.target.mute(); real.was = null; } } }); }
+    else real.yt.loadVideoById({ videoId: v.video, startSeconds: v.start });
+  }
+  // the time bar under the window: where the video is, click or drag to move, arrow keys jump 30 s; it sits under the player, never on it
+  const bar = $("#realbar"), hms = t => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
+  let dragging = false;
+  function barShow(f, t, d) { bar.style.setProperty("--f", f); bar.querySelector("span").textContent = d ? hms(t) + " / " + hms(d) : ""; bar.setAttribute("aria-valuenow", Math.round(f * 100)); bar.setAttribute("aria-valuetext", d ? hms(t) + " of " + hms(d) : ""); }
+  function barTick() { const y = real.yt; if (!real.on || dragging || !y || !y.getDuration) return; const d = y.getDuration() || 0, t = y.getCurrentTime() || 0; barShow(d ? t / d : 0, t, d); }
+  setInterval(barTick, 500);
+  const barAt = e => { const r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); }, barDur = () => (real.yt && real.yt.getDuration && real.yt.getDuration()) || 0;
+  function barGo(f) { const d = barDur(); if (!d) return; real.yt.seekTo(f * d, true); real.aim = f * d; real.aimAt = Date.now(); barShow(f, f * d, d); }
+  bar.addEventListener("pointerdown", e => { if (!barDur()) return; dragging = true; bar.setPointerCapture(e.pointerId); bar.classList.add("drag"); const f = barAt(e), d = barDur(); barShow(f, f * d, d); });
+  bar.addEventListener("pointermove", e => { if (!dragging) return; const f = barAt(e), d = barDur(); barShow(f, f * d, d); });
+  const barUp = e => { if (!dragging) return; dragging = false; bar.classList.remove("drag"); barGo(barAt(e)); };
+  bar.addEventListener("pointerup", barUp); bar.addEventListener("pointercancel", () => { dragging = false; bar.classList.remove("drag"); });
+  bar.addEventListener("keydown", e => { const d = barDur(), step = { ArrowRight: 30, ArrowLeft: -30, PageUp: 300, PageDown: -300 }[e.key]; if (!d || !step) return; e.preventDefault(); e.stopPropagation(); const from = Date.now() - (real.aimAt || 0) < 1500 ? real.aim : real.yt.getCurrentTime(); barGo(Math.min(1, Math.max(0, (from + step) / d))); });
+  function realOut() { if (!real.on) return; real.on = false; deck.classList.remove("real"); $("#real").hidden = true; bar.hidden = true; placed = ""; try { real.yt.pauseVideo(); } catch {} }
+  // the drive goes with the music: the video plays while a song plays and stops when it stops
+  function realSync() { if (real.hold) return; const go = !!S.playing; if (go === real.was || !real.yt || !real.yt.playVideo) return; real.was = go; try { go ? real.yt.playVideo() : real.yt.pauseVideo(); } catch {} }
+  $("#big").onclick = e => { e.currentTarget.blur(); if (car) goSmall(); else goBig(); };
+  document.fonts.ready.then(fit);
   // the radio grows out of the country
-  function rise(from) { if (!here) return; deck.hidden = false; const d = rect(), p = spot || { x: d.x, y: d.y + d.h / 2 }; deck.style.setProperty("--ox", p.x - d.x + "px"); deck.style.setProperty("--oy", p.y - d.y + "px"); void deck.offsetWidth; deck.classList.add("open"); if (!from) station.focus({ preventScroll: true }); }
+  function rise(from) { if (!here || car) return; deck.hidden = false; const d = rect(), p = spot || { x: d.x, y: d.y + d.h / 2 }; deck.style.setProperty("--ox", p.x - d.x + "px"); deck.style.setProperty("--oy", p.y - d.y + "px"); void deck.offsetWidth; deck.classList.add("open"); if (!from) station.focus({ preventScroll: true }); }
   function enter(id) {
     const from = here; here = id; genre = null; ticket++; hush(); dress(id); lit(id); world.classList.add("docked"); cancelAnimationFrame(loop);
-    const up = () => { if (here === id) rise(from); };
-    if (globe) globe.dock(id, from ? null : up); if (from || !globe) up(); loop = requestAnimationFrame(run);
+    if (wheels(id) && big) { rideOut(); getIn(id); loop = requestAnimationFrame(run); return; } trip++; stepOut();
+    const up = () => { if (here === id) rise(from); }; if (globe) globe.dock(id, from ? null : up); if (from || !globe) up(); loop = requestAnimationFrame(run); if (films(id) && !tour) filmIn(id); else if (wheels(id)) rideIn(id); else rideOut();
   }
   function leave() {
-    const was = here; here = null; genre = null; tour = false; ticket++; hush(); cancelAnimationFrame(loop); document.title = "Other Countries"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null; if (globe) globe.home();
+    rideOut(); const was = here, drove = car || veil.classList.contains("on"); here = null; genre = null; tour = false; ticket++; trip++; hush(); cancelAnimationFrame(loop); document.title = "Other Countries"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null;
+    if (drove) { veil.classList.add("on"); wait(300).then(() => { if (here) return; stepOut(); if (globe) globe.home(); }); return was; }
+    if (globe) globe.home();
     setTimeout(() => { if (!here) deck.hidden = true; }, calm ? 0 : 460); if (deck.contains(document.activeElement)) document.activeElement.blur(); return was;
   }
   function route() {
@@ -234,12 +328,18 @@
   addEventListener("hashchange", route);
   addEventListener("keydown", e => {
     if (!here || e.metaKey || e.ctrlKey || e.altKey) return; const el = document.activeElement;
-    if (e.key === "Escape") { if (deck.querySelector(".sheet.on")) tab(""); else location.hash = ""; }
+    if (e.key === "Escape") { if (!spots.hidden) { showSpots(false); where.focus(); } else if (deck.querySelector(".sheet.on")) tab(""); else if (car) goSmall(); else location.hash = ""; }
     else if (el.tagName === "INPUT") return;
-    else if (genre && e.key === "ArrowRight") next(); else if (genre && e.key === "ArrowLeft") back();
+    else if (car && KEYS[e.code]) { if (el.closest && el.closest("#menu, #wave")) return; e.preventDefault(); drive.steer(KEYS[e.code], true); tip(false); }
+    else if ((car || ride) && /^Digit[1-9]$/.test(e.code) && drive.state.id && CITIES[here]) { const n = +e.code.slice(5) - 1, P = CITIES[here].places; if (e.shiftKey) { if (P[n]) drive.visit(P[n], 0); } else drive.visit(drive.state.id, n); } // 1-9: that tour of this place; shift+1-9: that place of the country
+    else if (car && e.code === "KeyT" && drive.onward) drive.travel(); else if (car && genre && e.code === "KeyN") next(); else if (car && genre && e.code === "KeyB") back();
+    else if (!car && genre && e.key === "ArrowRight") next(); else if (!car && genre && e.key === "ArrowLeft") back();
     else if (genre && e.key === " " && !/^(BUTTON|A)$/.test(el.tagName)) { e.preventDefault(); toggle(); }
   });
+  addEventListener("keyup", e => { if (drive && KEYS[e.code]) drive.steer(KEYS[e.code], false); });
+  // after a click on the song line or the volume, the arrow keys belong to the car again
+  deck.addEventListener("pointerup", e => { if (car && e.target.closest("#wave, input")) document.activeElement.blur(); });
   if (globe) globe.start();
   route();
-  window.GEMS = { get state() { return { tour, queue: queue.map(t => [t.country, t.kind, who(t), t.first]), here, genre, index, song, stay, video: TUBE.id, playing: S.playing, time: S.time, length: S.length, dial, aim }; }, globe, stage };
+  window.GEMS = { get drive() { return drive; }, get realPlayer() { return real.yt; }, realSync(on) { real.hold = on; }, get real() { try { return real.on && real.yt && real.yt.getPlayerState ? { state: real.yt.getPlayerState(), time: real.yt.getCurrentTime(), muted: real.yt.isMuted(), quality: real.yt.getPlaybackQuality() } : null; } catch { return null; } }, get state() { return { car, tour, queue: queue.map(t => [t.country, t.kind, who(t), t.first]), here, genre, index, song, stay, video: TUBE.id, playing: S.playing, time: S.time, length: S.length, dial, aim }; }, globe, stage };
 }

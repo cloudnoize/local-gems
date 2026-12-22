@@ -1,0 +1,121 @@
+// Greece: Athens at night under the floodlit Acropolis.
+// Looked up before building (2026-12-21): the everyday building is the postwar concrete polykatoikia, deep balconies, shutters, air conditioners over the shops, solar water heaters on the flat roofs
+// (VoiceMap, "Through Acharnon: the concrete that built Athens"); Psyrri the most painted quarter and full of bars, graffiti everywhere since the crisis (Discover Greece, "Graffiti and street art in Athens");
+// Plaka's neoclassical houses under tile roofs; the Acropolis and its monuments lit warm-white all night; yellow taxis; kiosks (periptera) on the corners.
+{
+  const T = THREE, TAU = Math.PI * 2, rad = Math.PI / 180, { M, BOX, tube } = BODIES, { at, mean } = MASON, { clamp, smooth, mix, n1, dice, EVENING, DAY, lights } = LAND, { ridge, block, garlands, inside, toLine, climb, boats } = SIGHTS, { skyline, lie } = LANDMARKS;
+  const plaka = (x, z) => x > -640 && x < -230 && z > 130 && z < 560, psyrri = (x, z) => x > -1200 && x < -690 && z > -520 && z < -190;
+  // the Acropolis rock, x and z in metres: its plateau as the walls go round it (Propylaea at the west end)
+  const ACRO = [[-885, 420], [-860, 385], [-780, 370], [-700, 372], [-620, 385], [-565, 410], [-555, 445], [-590, 478], [-660, 495], [-740, 500], [-820, 488], [-870, 465]], TOP = 62, LYC = [735, -716];
+  const WORDS = [["ΕΝΔΥΜΑΤΑ", "ΥΠΟΔΗΜΑΤΑ", "ΚΟΣΜΗΜΑΤΑ", "ΔΩΡΑ", "ΟΠΤΙΚΑ", "ΑΝΘΟΠΩΛΕΙΟ"], ["ΦΑΡΜΑΚΕΙΟ"], ["ΚΑΦΕ", "BAR", "ΚΑΦΕΝΕΙΟ"], ["ΤΑΒΕΡΝΑ", "ΟΥΖΕΡΙ", "ΜΕΖΕΔΟΠΩΛΕΙΟ", "ΕΣΤΙΑΤΟΡΙΟ"], ["ΣΟΥΒΛΑΚΙ", "ΓΥΡΟΣ", "ΚΡΕΠΕΣ"], ["ΠΑΓΩΤΟ"], ["ΠΕΡΙΠΤΕΡΟ", "ΤΥΠΟΣ"], ["HOTEL", "ΞΕΝΟΔΟΧΕΙΟ"], ["ΒΙΒΛΙΟΠΩΛΕΙΟ"], ["ΦΟΥΡΝΟΣ", "ΖΑΧΑΡΟΠΛΑΣΤΕΙΟ"], ["ΜΙΝΙ ΜΑΡΚΕΤ", "ΚΑΒΑ"], ["ΣΙΝΕΜΑ", "ΘΕΑΤΡΟ"]];
+  const SUN = true /* Athens is driven by day, as in its driving videos (lQ6PEcNeK14, 0zj1x3dDGzI, DlWFTFSeetc, 29XHE3YZyzk) */, GL = SUN ? "marble" : GL, LIT = SUN ? "#cdbd9c" : "#36302a", LIT2 = SUN ? "#b6a684" : "#2c2620"; // weathered Pentelic marble by day; at night dark colours the glow kind brightens
+  // a row of columns between two points (local), r radius, h height
+  const columns = (p, x0, z0, x1, z1, n, r, h, c = LIT, k = GL) => { for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) : 0; p(new T.CylinderGeometry(r * .82, r, h, 10).translate(0, h / 2, 0), c, k, M(mix(x0, x1, f), 0, mix(z0, z1, f))); } };
+  // a Greek temple at p: W across, L long, columns front x side, h column height, roof: whole (Hephaestus) or none (the Parthenon's pediments only)
+  const temple = (p, W, L, nf, ns, h, o = {}) => { const r = o.r || W / nf * .22, y0 = o.steps || 1.6, c = o.c || LIT; p.box(c, GL, 0, 0, 0, W + 2, y0, L + 2); const q = (x, z) => [x, z]; const P = (f, s) => [-W / 2 + r + (W - 2 * r) * f, -L / 2 + r + (L - 2 * r) * s];
+    for (let i = 0; i < nf; i++) for (const s of [0, 1]) { const [x, z] = P(i / (nf - 1), s); if (!(o.gaps && o.gaps(i, s ? ns - 1 : 0))) p(new T.CylinderGeometry(r * .8, r, h, 10).translate(0, h / 2, 0), c, GL, M(x, y0, z)); }
+    for (let j = 1; j < ns - 1; j++) for (const e of [0, 1]) { const [x, z] = P(e, j / (ns - 1)); if (!(o.gaps && o.gaps(e ? nf - 1 : 0, j))) p(new T.CylinderGeometry(r * .8, r, h, 10).translate(0, h / 2, 0), c, GL, M(x, y0, z)); }
+    if (o.cella) p.box(LIT2, GL, 0, y0, 0, W * .62, h * (o.cella === "low" ? .55 : 1), L * .72);
+    p.box(c, GL, 0, y0 + h, 0, W, h * .2, L); if (o.roof) p.gable("#2a241c", "tiles", 0, y0 + h * 1.2, -L / 2, W + .4, W * .14, L); else for (const e of [-1, 1]) p.gable(c, GL, 0, y0 + h * 1.2, e * (L / 2 - .7) - .7, W, W * .14, 1.4); };
+  const acroRock = (x, z) => { const d = toLine(ACRO, x, z, true), rough = (n1(x / 14, z / 14) - .5) * 7 + (n1(x / 5, z / 5) - .5) * 2.5; if (inside(ACRO, x, z)) return TOP - .4 + .6 * n1(x / 9, z / 9); const cliff = TOP - 24 * smooth(0, 7 + 4 * n1(x / 30, z / 30), d), foot = (TOP - 24) * Math.pow(1 - smooth(7, 125, d), 1.5); return Math.max(foot + rough * smooth(6, 20, d) * (1 - smooth(90, 130, d)), d < 11 ? cliff + rough * .5 : -9) - 2; }; // the Acropolis rock's height at x, z
+  PLACES.athens = {
+    map: "cities/athens.json", title: "Athens", speed: 9, far: 12000, near: .3, lamplight: .8, crowd: 1.35, stony: .02, parapet: .6, dry: true, ink: .32,
+    cast: ["ada", "bea", "cleo", "dora", "eva", "gina", "ida", "lea", "mia", "nico", "pio", "remo", "sal", "ugo", "vito"], // Athens out at night: casual, a lot of black, jeans; few suits
+    plaster: ["#a69c88", "#9d9482", "#958c7a", "#aba08a", "#8f8878", "#a49680", "#9c917c", "#8b8474", "#a99c84", "#968a74", "#888272"], /* toned for the sun like Tel Aviv's: off-white and grey concrete come out bright */ // the polykatoikia: off-white and grey concrete, dust and exhaust
+    look: { shutters: .55, rail: .55, white: .45, bay: .9, balconies: .85, ribbon: .7, heaters: 1, ac: .5, festoon: .35, roof: [176, 92, 66], edge: [214, 208, 196], taxi: "#f0c000", kiosk: "Π", words: WORDS,
+      graffiti: { box: [-1200, -520, -690, -190], dense: .75, rest: .2, words: ["ΑΓΑΠΗ", "ΕΛΕΥΘΕΡΙΑ", "ΑΘΗΝΑ", "ΟΧΙ", "ΑΝΤΙΣΤΑΣΗ", "ΖΩΗ", "ΨΥΡΡΗ", "ATH", "ΟΝΕΙΡΟ", "ΦΩΣ"] }, // Psyrri painted all over, tags on ground floors everywhere else
+      signs: [["#f2efe8", "#1d2a3a"], 0, ["#1d3b5c", "#f4efe0"], ["#2a4d3a", "#f7f0dc"], ["#b8401f", "#fff8ea"]],
+      pitch: (h, luck, size, p) => p && plaka(p[0], p[1]) && h.h < 14 ? 3.4 : 0, // Plaka's tile roofs
+      tint: (x, z, luck) => plaka(x, z) ? ["#e4c08a", "#e2b8a0", "#d9c7a0", "#c9a487", "#e8d4b0", "#bcc6b8", "#d6a98a"][luck * 7 | 0] : 0, // Plaka's neoclassical houses in ochre, pink and sage
+      style: (h, luck, size, p) => h.h > 45 ? "tower" : plaka(p[0], p[1]) ? "" : h.h > 8 && luck < .9 ? "flat" : "" },
+    sky: SUN ? DAY([210, 55], { sunPower: 1.12, zenith: "#2f6bb5", mid: "#8fb6dc", low: "#cfdbe4", haze: "#c3d1dc", cover: .05, dens: .00006 }) : { ...EVENING, sun: [240, 30], sunPower: .22, dens: .0007, stars: .6, duskAt: 262, duskPower: .8, haze: "#2f3156", low: "#574a6a" }, // a deep blue, nearly cloudless sky in the day videos
+    green: { every: 8, p: .6, off: 1.6, size: [.5, .8] }, groves: () => { const r = dice(91), [ax, az] = mean(ACRO), L = []; for (let i = 0; i < 1100; i++) { const a = r(0, TAU), d = r(55, 220), x = ax + Math.cos(a) * d * 1.35, z = az + Math.sin(a) * d, y = acroRock(x, z); if (y < 3 || y > TOP - 26) continue; L.push([x * 10, z * 10, r() < .45 ? 1 : r() < .6 ? 2 : 0, y - .4, r(.6, 1.05)]); } return L; }, /* pines, cypresses and olives on the Acropolis slopes (sr-tEp8sXeU stills) */ /* bitter-orange trees down the pavements (lQ6PEcNeK14, 0zj1x3dDGzI stills) */ treeKind: (x, z, r) => r < .3 ? 1 : r < .4 ? 2 : r < .55 ? 3 : 0, // bitter oranges in the streets, pines, cypresses and olives on the hills
+    glows: [[-720, 440, 150, 1.3, .95, .5, 1], [-760, -165, 34, 1.3, .85, .45, 1], [0, -40, 50, 1.2, .9, .5, 1], [-470, 330, 40, 1.3, .85, .45, 1]],
+    tours: [
+      { name: "Syntagma and the Acropolis", start: [-294, -523, 135], stops: [[-43, 243, 16], [-1003, 643, 18], [-1231, -271, 18], [-763, -157, 16], [-694, -443, 16]] }, // Stadiou to Syntagma, down Amalias past the Zappeion to Hadrian's Arch, under the Acropolis's south side, round by Thiseio, Monastiraki, up Athinas
+      { name: "Psyrri, Exarchia, Kolonaki", start: [-694, -443, 180], stops: [[-900, -330, 14], [-1050, -420, 14], [53, -1232, 18], [677, -255, 16], [600, -540, 16], [300, -80, 18], [-9, -60, 18]] }], // Psyrri's lanes, Exarchia, Kolonaki under Lycabettus, Vasilissis Sofias back to Syntagma
+    async monuments(K) {
+      const m = K.mats.thing, [ax, az] = mean(ACRO);
+      { // the Acropolis rock: scrub and pines on its slopes, sheer limestone above, the walls round the top lit gold from below
+        const rock = acroRock;
+        await ridge(K, ax, az, 0, 360, Array.from({ length: 64 }, (_, i) => i < 6 ? i * 11 : 66 + (i - 6) * 4.6), rock, { step: 1.5, top: TOP, veil: 0, body: SUN ? "#8e8774" : "#3b352d" }); // the rock: a flat top, sheer limestone, then rough slopes of scrub to the streets
+        block(K, ACRO, TOP - 7, 3, SUN ? "#ad9f82" : "#2a2219", GL, 1.004); block(K, ACRO, TOP - 4, 3.6, SUN ? "#b8a98a" : "#332a1e", GL, 1.004); block(K, ACRO, TOP - .4, 4.2, SUN ? "#c2b393" : "#3a3022", GL, 1.004); await K.flush(); // the walls round the top, lit warm from below
+        for (let i = 0; i < ACRO.length; i++) { const a = ACRO[i], b = ACRO[(i + 1) % ACRO.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let t = 6; t < l; t += 16) { const x = mix(a[0], b[0], t / l), z = mix(a[1], b[1], t / l); K.bulbs.push([ax + (x - ax) * 1.24, 2, az + (z - az) * 1.24, 9, 1.5, 1.05, .5]); } } }
+      { // the Parthenon: 8 by 17 Doric columns, no roof, its pediments; floodlit
+        const q = lie(K.marks["Παρθενών"]), long = q.l > q.w, L = Math.max(q.l, q.w), W = Math.min(q.l, q.w), p = at(K, q.x, q.z, q.turn + (long ? 0 : 90), TOP); temple(p, W - 2, L - 2, 8, 17, 10.4, { c: SUN ? "#d6c8a8" : "#4a4234", r: .95, cella: "low", gaps: (i, j) => i === 0 && j > 6 && j < 10 }); await K.flush(); }
+      { // the Erechtheion beside it to the north, its porch of maidens
+        const q = lie(K.marks["Παρθενών"]), long = q.l > q.w, p = at(K, -706, 404, q.turn + (long ? 0 : 90), TOP); p.box(LIT2, GL, 0, 0, 0, 12, 11, 23); for (let i = 0; i < 6; i++) p(new T.CylinderGeometry(.42, .5, 7, 8).translate(0, 3.5, 0), LIT, GL, M(-5 + i * 2, 0, -12.5)); p.box(LIT, GL, 0, 7, -12.5, 12, 1, 1.4); for (let i = 0; i < 6; i++) p(new T.CylinderGeometry(.3, .36, 2.3, 7).translate(0, 1.15, 0), LIT, GL, M(4.5 + (i % 3) * 1.2, 0, 7 + (i >> 1 & 1) * 1.6)); p.box(LIT, GL, 4.5 + 1.2, 2.3, 7.8, 4, .5, 3); await K.flush(); }
+      { // the Propylaea, the gate at the west end, and Athena Nike's little temple on its bastion
+        const q = lie(K.marks["Προπύλαια"]), p = at(K, q.x, q.z, q.turn, TOP - 6); p.box(LIT2, GL, 0, 0, 0, Math.max(q.w, 20), 6, Math.max(q.l, 14)); for (let i = 0; i < 6; i++) p(new T.CylinderGeometry(.7, .8, 8.8, 10).translate(0, 4.4, 0), LIT, GL, M(-9 + i * 3.6, 6, -Math.max(q.l, 14) / 2 + 1)); p.box(LIT, GL, 0, 14.8, -Math.max(q.l, 14) / 2 + 1, 20, 1.6, 2.4);
+        const n = lie(K.marks["Ναός Αθηνάς Νίκης"]), t = at(K, n.x, n.z, n.turn, TOP - 4); temple(t, 5.4, 8.2, 4, 2, 4.1, { r: .26, cella: 1, roof: false, steps: .8 }); await K.flush(); }
+      { // the Odeon of Herodes Atticus at the foot: its stage wall, three tiers of arched openings, lit
+        const R = K.marks["Ωδείο Ηρώδου Αττικού"]; let best = 0, A, B; R.forEach((a, i) => { const b = R[(i + 1) % R.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > best) { best = l; A = a; B = b; } });
+        const [cx, cz] = mean(R), turn = Math.atan2(B[0] - A[0], -(B[1] - A[1])) / rad + 90, p = at(K, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, turn), L = best; p.box(SUN ? "#b09a7a" : "#6e6250", "stone", 0, 0, 0, L, 26, 2.6); for (let i = 0; i < 9; i++) for (const [y, h] of [[2, 7], [11, 5], [18, 4]]) for (const e of [-1, 1]) p.box(SUN ? "#4e3e2e" : "#4a3420", SUN ? "matte" : GL, -L / 2 + L * (i + .5) / 9, y, e * 1.32, L / 9 * .42, h, .1); K.bright((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 40, 1.3, .9, .45);
+        const n = 7; for (let k = 0; k < n; k++) { const r = 10 + k * 4, g = new T.CylinderGeometry(r, r, 1, 20, 1, true, 0, Math.PI); const s = at(K, cx, cz, turn - 90, k * 1.6); s(g, SUN ? "#bfb6a4" : "#5a5244", "stone", M(0, 0, 0)); } await K.flush(); }
+      { // the Temple of Hephaestus above the Agora, the best kept of them all, its roof on
+        const q = lie(K.marks["Ναός Ηφαίστου"]), long = q.l > q.w, L = Math.max(q.l, q.w), W = Math.min(q.l, q.w), p = at(K, q.x, q.z, q.turn + (long ? 0 : 90), 8); block(K, [[q.x - 60, q.z - 45], [q.x + 60, q.z - 45], [q.x + 60, q.z + 45], [q.x - 60, q.z + 45]], -2, 10, SUN ? "#7a7a52" : "#4a4a36", "stone"); temple(p, W, L, 6, 13, 5.7, { r: .5, cella: 1, roof: true }); await K.flush(); }
+      { // the Temple of Olympian Zeus: thirteen tall Corinthian columns still standing at its south-east corner, two more to the west, one fallen
+        const p = at(K, -153, 688, 90); for (let a = 0; a < 3; a++) for (let b = 0; b < 5; b++) if (!(a === 2 && b < 3)) p(new T.CylinderGeometry(.85, 1, 17, 12).translate(0, 8.5, 0), LIT, GL, M(40 - b * 5.6, 0, 12 + a * 5.6 - 11)); for (const x of [-12, -18]) p(new T.CylinderGeometry(.85, 1, 17, 12).translate(0, 8.5, 0), LIT, GL, M(x, 0, 12)); p.box(LIT, GL, 26.8, 17, 6.4, 22, 2.2, 12); for (let i = 0; i < 6; i++) p(new T.CylinderGeometry(1, 1, 1.6, 12).rotateZ(Math.PI / 2), LIT2, GL, M(-5 + i * 1.7, 1, 20, 1, 1, 1, 0, .2));
+        const a = lie(K.marks["Πύλη του Αδριανού"]), g = at(K, a.x, a.z, a.turn); for (const e of [-1, 1]) g.box(LIT, GL, e * 4.6, 0, 0, 4.2, 11, 2.4); g.box(LIT, GL, 0, 11, 0, 13.4, 2.6, 2.4); for (const e of [-1, 0, 1]) g.box(LIT, GL, e * 4.2, 13.6, 0, .9, 4.4, 1.2); g.box(LIT, GL, 0, 18, 0, 10, 1.2, 1.8); g.gable(LIT, GL, 0, 19.2, -.9, 4.6, 1.4, 1.8); await K.flush(); }
+      { // the Parliament, the old royal palace on Syntagma: a long cream block, rows of windows, lit
+        const q = lie(K.marks["Βουλή των Ελλήνων"]), p = at(K, q.x, q.z, q.turn); p.box("#e3d7bb", "stone", 0, 0, 0, q.w - 4, 20, q.l - 4); p.box("#d8ccb0", "stone", 0, 20, 0, q.w - 3, 1.2, q.l - 3); for (const e of [-1, 1]) for (let i = 0; i < Math.floor(q.l / 4.5); i++) for (const y of [3.5, 10, 15.5]) p.box("#4a3c24", GL, e * ((q.w - 4) / 2 + .02), y, -q.l / 2 + 4 + i * 4.5, .1, 2.6, 1.3); await K.flush(); }
+      { // the Metropolitan Cathedral: two bell towers and a dome
+        const q = lie(K.marks["Μητροπολιτικός Ναός Αθηνών"]), p = at(K, q.x, q.z, q.turn), c = "#d8cdb6"; p.box(c, "stone", 0, 0, 0, q.w * .9, 14, q.l * .9); p(new T.CylinderGeometry(4, 4, 5, 12).translate(0, 2.5, 0), c, "stone", M(0, 14, 0)); p(new T.SphereGeometry(4.3, 14, 8, 0, TAU, 0, Math.PI / 2), "#7a6a54", "tiles", M(0, 19, 0)); for (const e of [-1, 1]) { p.box(c, "stone", e * q.w * .3, 0, -q.l * .45, 4, 24, 4); p(new T.ConeGeometry(2.4, 4, 8), "#7a6a54", "tiles", M(e * q.w * .3, 26, -q.l * .45)); } await K.flush(); }
+      { // the Tower of the Winds: an octagon of marble with its cone of a roof
+        const q = lie(K.marks["Αέρηδες"]), p = at(K, q.x, q.z, 22.5); p(new T.CylinderGeometry(4, 4, 12, 8).translate(0, 6, 0), LIT, GL, M(0, 0, 0)); p(new T.ConeGeometry(4.4, 2.6, 8), LIT2, GL, M(0, 13.3, 0)); await K.flush(); }
+      { // the Academy of Athens: an Ionic portico, and its two tall columns carrying Athena and Apollo
+        const q = lie(K.marks["Ακαδημία Αθηνών"]), p = at(K, q.x, q.z, q.turn), c = "#e6dcc6"; p.box(c, "stone", 0, 0, 0, Math.min(q.w, 30), 15, Math.min(q.l, 18)); for (let i = 0; i < 6; i++) p(new T.CylinderGeometry(.55, .62, 9, 10).translate(0, 4.5, 0), c, "stone", M(-7.5 + i * 3, 2, -Math.min(q.l, 18) / 2 - 2)); p.gable(c, "stone", 0, 11, -Math.min(q.l, 18) / 2 - 3, 18, 3, 4); for (const e of [-1, 1]) { p(new T.CylinderGeometry(.7, .8, 22, 10).translate(0, 11, 0), c, "stone", M(e * 16, 0, -Math.min(q.l, 18) / 2 - 10)); p(new T.CapsuleGeometry(.6, 1.6, 4, 8), "#c9b88e", "metal", M(e * 16, 23.6, -Math.min(q.l, 18) / 2 - 10)); } K.bright(q.x, q.z, 30, 1.1, .85, .5); await K.flush(); }
+      { // the Zappeion: a portico of Corinthian columns on its front
+        const q = lie(K.marks["Ζάππειον Μέγαρο"]), p = at(K, q.x, q.z, q.turn), c = "#e2d6bc"; p.box(c, "stone", 0, 0, 0, q.w * .9, 13, q.l * .9); for (let i = 0; i < 8; i++) p(new T.CylinderGeometry(.6, .66, 9, 10).translate(0, 4.5, 0), c, "stone", M(-11 + i * 3.15, 1.5, -q.l * .45 - 2.5)); p.gable(c, "stone", 0, 10.5, -q.l * .45 - 4, 26, 3.2, 4.5); await K.flush(); }
+      { // Lycabettus: a pine-dark hill, St George's white chapel lit on its top, the path up in lamps
+        const prof = [[262, -3], [230, 22], [190, 52], [150, 88], [110, 122], [72, 150], [40, 168], [16, 177], [0, 180]].map(([r, y]) => new T.Vector2(r, y)); K.put(new T.LatheGeometry(prof, 28), "#253022", "matte", M(LYC[0], 0, LYC[1])); K.put(new T.LatheGeometry([[44, 160], [30, 172], [14, 178], [0, 180.5]].map(([r, y]) => new T.Vector2(r, y)), 16), "#6a6252", "stone", M(LYC[0], 0, LYC[1]));
+        const p = at(K, LYC[0], LYC[1], 30, 179); p.box("#4a4a46", GL, 0, 0, 0, 7, 5, 11); p.gable("#3c3c38", GL, 0, 5, -5.5, 7.4, 2, 11); p.box("#4a4a46", GL, 0, 0, -7.5, 3, 9, 3);
+        for (let t = 0; t < 1; t += .012) { const a = t * TAU * 2.6, r = 250 - 225 * t; K.bulbs.push([LYC[0] + Math.sin(a) * r, 2 + 175 * Math.pow(t, .95), LYC[1] - Math.cos(a) * r, 4, 1.5, 1.0, .5]); } K.bulbs.push([LYC[0], 186, LYC[1], 26, 1.4, 1.3, 1.1]); await K.flush(); }
+      await garlands(K, e => plaka(e.pts[0][0], e.pts[0][1]) && e.rank < 3, { every: 22, most: 40, high: 5.2, seed: 21 }); // strings of lights across Plaka's lanes
+    },
+    async land(K) { K.put(new T.CircleGeometry(16000, 48).rotateX(-Math.PI / 2), "#0c0e14", "matte", M(0, -1.2, 0)); // the dark ground of the basin out to the hills
+     // the basin full of lights to the hills: Hymettus to the east, Parnitha to the north, Aigaleo to the west; Piraeus and the sea to the south-west
+      const r = dice(29), P = [], S = []; for (let i = 0; i < 2600; i++) { const a = r(0, TAU), d = r(1500, 9000); if (Math.sin(a) < -.5 && Math.cos(a) > .2 && d > 6000) continue; P.push(Math.sin(a) * d, r(4, 30) + d * .004, -Math.cos(a) * d); S.push(r(8, 18)); } lights(K, P, S, .36);
+      const far = []; for (let i = 0; i < 30; i++) { const a = r(0, TAU), d = r(1600, 3800); far.push([Math.sin(a) * d, -Math.cos(a) * d, r(18, 30), r(18, 50), r(0, 90)]); } await skyline(K, far, { seed: 9 });
+      await ridge(K, 0, 0, 60, 150, [7000, 7600, 8400, 9400, 10600, 12000], (x, z) => { const d = Math.hypot(x, z); return 880 * smooth(6600, 9000, d) * (.6 + .5 * n1(Math.atan2(x, -z) * 5, 2)); }, { top: 1050, veil: .5, body: "#1c2034" }); // Hymettus
+      await ridge(K, 0, 0, 300, 400, [9000, 10000, 11200, 12600, 14200], (x, z) => { const d = Math.hypot(x, z); return 1100 * smooth(8600, 12000, d) * (.5 + .6 * n1(Math.atan2(x, -z) * 4, 5)); }, { top: 1400, veil: .6, body: "#1a1e30" }); // Parnitha
+      await ridge(K, 0, 0, 255, 300, [5200, 5800, 6600, 7600], (x, z) => { const d = Math.hypot(x, z); return 420 * smooth(5000, 6800, d) * (.6 + .5 * n1(Math.atan2(x, -z) * 6, 8)); }, { top: 500, veil: .55, body: "#1c2034" }); // Aigaleo
+    }
+  };
+  // ---- the coast road to Sounion, by day -----------------------------------------------------------------------------
+  // Looked up (2026-12-21): about 70 km on Poseidonos and the Athinon-Souniou road, the Aegean beside it the whole way, twisting between hills and cliffs past Varkiza, Lagonissi and
+  // Saronida (OK Mobility, Discover Greece); the Temple of Poseidon on a craggy spur 65 m over the sea (Lonely Planet), Patroklos island off the cape. Attica in summer: dry golden grass,
+  // grey limestone, dark shrubs and Aleppo pines, white cubes of houses on the slopes.
+  const SEA = -21, CAPE = { s: 4760, o: 250 }, TIP = { s: 4800, o: 330 }, shoreAt = s => 26 + 60 * n1(s / 380, 3) + 80 * Math.max(0, Math.sin(s / 470 + 1)), beach = s => Math.max(1 - Math.abs(s - 1350) / 160, 1 - Math.abs(s - 2950) / 140, 0);
+  PLACES.sounion = ROADS.make({
+    title: "Athens Riviera to Sounion", go: "Drive the coast to Sounion", axis: 140, end: 4900, before: 4200, after: 6000, speed: 16, fast: 26, far: 16000, bend: [30, 320], seed: 47, half: 3.6, name: s => s > 4300 ? "Σούνιο" : "",
+    keys: [[-400, 130], [0, 132], [400, 152], [800, 118], [1200, 146], [1600, 126], [2000, 160], [2400, 134], [2800, 116], [3200, 150], [3600, 136], [4000, 122], [4400, 142], [4900, 132], [7000, 135]],
+    ease: () => 4, verge: "#8f7d5a", walk: .6, wall: {}, traffic: .65, lamps: () => 0, lamplight: .6,
+    sky: DAY([250, 40], { zenith: "#2f6bb5", mid: "#97b9d9", low: "#d5dde2", haze: "#c7d2da", dens: .00007, cover: .08 }), sea: [.02, .14, .27], // the afternoon sun from the west lights the sea side and the temple's face
+    tours: [[60, 4520, 1], [4600, 300, -1]], cols: [24, 40, 58, 80, 108, 144, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 320, 345, 380], // fine round the cape's cliffs
+    land(s, off, p) {
+      const a = Math.abs(off), rough = (n1(p.x / 26, p.z / 26) - .5) * 9 + (n1(p.x / 9, p.z / 9) - .5) * 2.5, cape = Math.hypot((s - CAPE.s) * .9, off - CAPE.o), tip = Math.hypot((s - TIP.s) * .9, off - TIP.o);
+      if (off > 0) { const shore = shoreAt(s) - 14 * beach(s), headland = SEA - 4 + 60 * (1 - smooth(60, 290, cape)) + 34 * (1 - smooth(20, 120, tip)) + rough * .6 * smooth(250, 200, cape);
+        if (a < shore || headland > SEA + .6) { const y = mix(-1, SEA + 1.4, Math.pow(smooth(5, shore, a), .8)) + rough * smooth(8, 30, a) * (1 - beach(s) * .8); return [Math.max(y, headland), a > shore - 14 && beach(s) > .2 && cape > 290 ? -2 : -6]; }
+        const d = a - shore; return [mix(SEA, SEA - 14, smooth(0, 140, d)), 2.05 + .35 * (1 - smooth(10, 380, d))]; } // turquoise over the sand and rock, deep blue further out
+      const hills = 170 * smooth(30, 750, a) * (.45 + .75 * n1(p.x / 900, p.z / 900)) + 60 * smooth(200, 900, a) * n1(p.x / 300 + 4, p.z / 300); return [9 * smooth(4, 24, a) + hills + rough * smooth(6, 30, a), -6]; },
+    plant(tree, r) { for (let i = 0; i < 2400; i++) { const s = r(-300, 5600), o = -r(9, 760) * (r() < .3 ? .25 : 1), pine = r() < .3; tree(s, o, pine ? 1 : 0, pine ? r(.55, .95) : r(.09, .2)); } for (let i = 0; i < 160; i++) tree(r(0, 4700), r(9, 22), 0, r(.1, .2)); for (let i = 0; i < 40; i++) tree(r(0, 4600), -r(12, 60), 2, r(.6, .9)); }, // Aleppo pines and shrubs on the hills, cypresses by the villas
+    async sights(K, R) {
+      const { road, heightAt, r } = R, m = K.mats.thing;
+      { // the Temple of Poseidon on the cape: Doric, white marble, fifteen columns standing, part of its beam
+        const c = road(TIP.s, TIP.o, 1), y = heightAt(TIP.s, TIP.o), p = at(K, c.x, c.z, 140 - 90, y - .3), W = 13.5, L = 31, mar = "#e8e2d4"; p.box("#d9d2c2", "marble", 0, -1.5, 0, W + 3, 2.4, L + 3);
+        const col = (x, z) => p(new T.CylinderGeometry(.42, .52, 6.1, 12).translate(0, 3.05, 0), mar, "marble", M(x, .9, z)); for (let i = 0; i < 13; i++) { if (i < 10) col(-W / 2 + .6, -L / 2 + .6 + i * (L - 1.2) / 12); if (i < 6) col(W / 2 - .6, -L / 2 + .6 + i * (L - 1.2) / 12); } col(-W / 2 + .6 + (W - 1.2) / 5, -L / 2 + .6); col(-W / 2 + .6 + 2 * (W - 1.2) / 5, -L / 2 + .6);
+        p.box(mar, "marble", -W / 2 + .6, 7, -L / 2 + 4, 1.3, 1.1, 18); p.box(mar, "marble", -W / 2 + 3, 7, -L / 2 + .6, 6, 1.1, 1.3); await K.flush(m); }
+      { // white houses on the slopes at Lagonissi and Saronida, flat roofs, a cypress or two
+        const L = []; for (const [a, b, n] of [[700, 1800, 70], [2600, 3500, 60]]) for (let i = 0; i < n; i++) { const s = r(a, b), off = r() < .7 ? -r(28, 260) : r(18, 40), q = road(s, off, 1), y = heightAt(s, off); if (off > 0 && off > shoreAt(s) - 12) continue; L.push([q.x, y, q.z, road(s).h / rad + r(-20, 20), r(8, 14), r(3.2, 7), r(8, 12)]); }
+        await climb(K, L, { colours: ["#f2efe8", "#ece6da", "#f4f1ea", "#e6dfd0"], lit: .03, floor: 3.1, balcony: .4, seed: 61, sink: 4, roof: "flat" }); }
+      { // boats in the bays, a ferry out at sea; Patroklos island off the cape
+        const L = []; for (let i = 0; i < 26; i++) { const s = r(400, 4600), o = shoreAt(s) + r(60, 900), q = road(s, o, 1); if (Math.hypot((s - CAPE.s) * .9, o - CAPE.o) < 360) continue; L.push([q.x, q.z, r(0, 360), r(5, 13), r() < .5]); } await boats(K, L, SEA + .05);
+        const P = road(5650, 1500, 1); await ridge(K, P.x, P.z, 0, 360, [0, 120, 260, 420, 600, 760], (x, z) => { const d = Math.hypot(x - P.x, z - P.z); return SEA + 150 * (1 - smooth(60, 700, d)) * (.75 + .5 * n1(x / 300, z / 300)) - 8 * smooth(600, 760, d); }, { step: 4, top: 160, veil: .25, body: "#8d7d5c" }); }
+      { // the signs: blue, white letters, Greek over English
+        for (const [s, t] of [[300, [["ΣΟΥΝΙΟ", "38"], ["Sounio"]]], [3400, [["ΣΟΥΝΙΟ", "9"], ["Sounio"]]]]) { const b = road(s, 6.2, 1); K.put(BOX, "#8b9194", "metal", M(b.x, heightAt(s, 6.2), b.z, .1, 2.6, .1)); LAND.board(K, t, 3.2, 1.6, b.x, heightAt(s, 6.2) + 2.6, b.z, road(s).h, { bg: "#1d4f8a", fg: "#ffffff" }); } await K.flush(m); }
+    }
+  });
+
+  CITIES.greece = { paint: "#0d5eaf", places: ["athens", "sounion"] };
+}

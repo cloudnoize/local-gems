@@ -33,6 +33,7 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
   <svg id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ray)"/></svg>
 </main>
 <section id="deck" role="dialog" aria-label="Radio" hidden></section>
+<div id="veil" aria-hidden="true"><b></b></div>
 <dialog id="how" aria-labelledby="how-title">
   <h2 id="how-title">How we choose</h2>
   <p>An artist gets in by passing two tests.</p>
@@ -41,7 +42,7 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
     <li><strong>You'd have to go looking.</strong> They may be stars at home or inside a niche, but if you live elsewhere your feed won't bring them to you by itself.</li>
   </ol>
   <p>Each station holds ten at most, number one first. A mix draws at random: a genre, then an artist, then a song. The world mix draws a country first.</p>
-  <p class="credit">Globe made with NASA's Blue Marble and city lights images, and Natural Earth borders.</p>
+  <p class="credit">Globe made with NASA's Blue Marble and city lights images, and Natural Earth borders. The streets of the cities come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © its contributors; stone, plaster and asphalt from Poly Haven; the people are made from Microsoft's Rocketbox figures.</p>
   <form method="dialog"><button class="solid">Back to the globe</button></form>
 </dialog>
 <script src="lib/three.min.js"></script>
@@ -78,8 +79,25 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
 <script src="scenes.js"></script>
 <script src="scenes2.js"></script>
 <script src="stage.js"></script>
+<script src="drive.js"></script>
+<script src="people.js"></script>
+<script src="cars.js"></script>
+<script src="city.js"></script>
+<script src="rome.js"></script>
+<script src="tuscany.js"></script>
+<script src="sights.js"></script>
+<script src="roads.js"></script>
+<script src="landmarks.js"></script>
+<script src="south.js"></script>
+<script src="trips/france.js"></script>
+<script src="trips/japan.js"></script>
+<script src="trips/israel.js"></script>
+<script src="trips/argentina.js"></script>
+<script src="trips/poland.js"></script>
+<script src="trips/greece.js"></script>
 <script src="sound.js"></script>
 <script src="tube.js"></script>
+<script src="videos.js"></script>
 <script src="app.js"></script>
 <script src="stats.js"></script>
 </body>
