@@ -74,7 +74,9 @@
       <button class="pill" id="station" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu"><i></i><span>Stations</span>${ICON.down}</button>
       <button class="pill" id="close" type="button" aria-label="Close the radio">${ICON.shut}</button></div>
     <ul id="menu" class="glass" role="listbox" aria-label="Station" tabindex="-1" hidden></ul>
-    <div class="view"><canvas id="stage" aria-hidden="true"></canvas><button id="where" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="spots" title="Go somewhere else"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="spots" role="menu" hidden></div><div id="real" hidden><div id="realtube"></div></div><div id="realbar" role="slider" tabindex="0" aria-label="Move through the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i><b></b></i><span></span></div><button id="big" type="button" aria-label="Full-screen drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true"></div>
+    <div class="view"><canvas id="stage" aria-hidden="true"></canvas><button id="where" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="spots" title="Go somewhere else"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="spots" role="menu" hidden></div><div id="real" hidden><div id="realtube"></div></div><div id="realbar" role="slider" tabindex="0" aria-label="Move through the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i><b></b></i><span></span></div><button id="big" type="button" aria-label="Full-screen drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="dash"><div class="cockpit" aria-hidden="true"><div class="gauges"><div class="gauge" id="speed"><svg viewBox="0 0 100 100"><path class="track" d="M13.6 71A42 42 0 1 1 86.4 71"/><path class="fill" pathLength="100" d="M13.6 71A42 42 0 1 1 86.4 71"/></svg><b>0</b><small>km/h</small></div><div class="gauge" id="rpm"><svg viewBox="0 0 100 100"><path class="track" d="M13.6 71A42 42 0 1 1 86.4 71"/><path class="fill" pathLength="100" d="M13.6 71A42 42 0 1 1 86.4 71"/></svg><b>0.8</b><small>rpm</small></div></div>
+      <svg class="wheel" viewBox="-150 -150 300 300"><g><circle class="rim" r="132"/><circle class="edge" r="141"/><circle class="edge" r="123"/><path class="spoke" d="M-126 -9H-40Q-30 -9 -26 -2V9H-126ZM126 -9H40Q30 -9 26 -2V9H126Z"/><path class="spoke" d="M-16 26H16L12 126H-12Z"/><circle class="hub" r="34"/><circle class="logo" r="7"/></g></svg></div>
+      <div class="screen"><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div></div></div><div class="dial" aria-hidden="true"></div>
       <div class="glass sheet" id="story" role="region" aria-label="Story" tabindex="0"></div><div class="glass sheet" id="list" role="region" aria-label="Playlist"></div></div>
     <div class="foot"><div class="now" aria-live="polite"></div>
       <div class="after" role="group" aria-label="What plays next" hidden><span>Up next</span><button type="button" data-stay="0"></button><button type="button" data-stay="1"></button><a class="pill" id="channel" target="_blank" rel="noopener"></a></div>
@@ -85,7 +87,7 @@
     <div id="band" role="radiogroup" aria-label="Station"></div>`;
   const ring = deck.querySelector(".dial"), list = () => genre === "mix" ? queue : stations[here + "-" + genre] || [];
   const chips = ring, kids = () => [...ring.children]; // the ring's buttons are made again for every country
-  try { stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
+  try { if (typeof makeStage === "function") stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
 
   const tab = id => { for (const b of deck.querySelectorAll("[data-tab]")) { const on = b.dataset.tab === id && b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); $("#" + b.dataset.tab).classList.toggle("on", on); } };
   for (const b of deck.querySelectorAll("[data-tab]")) b.onclick = () => tab(b.dataset.tab);
@@ -236,14 +238,23 @@
     if (real.on) realSync();
     if (car || ride) { if (!real.on) drive.frame(now, shown, bands, S.playing ? true : S.paused ? false : null); const at = drive.state.id; if (!real.on && at && at !== placed && PLACES[at]) { placed = at; where.querySelector("span").textContent = PLACES[at].title; if (!spots.hidden) showSpots(true); } if (car && drive.seated !== seated) seat(drive.seated); kids().forEach((b, i) => b.classList.toggle("at", genres[i].id === genre)); if (car) trek(); }
     else if (stage && !deck.classList.contains("ride")) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = kids()[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
-    drawWave(shown); side();
+    drawWave(shown); side(); if (deck.classList.contains("real")) dash(now);
   };
+  // the dashboard under the road: the wheel turns a little with the road, the dials follow the music (0 when it stops)
+  const dial$ = id => ({ fill: $(`#${id} .fill`), num: $(`#${id} b`), v: 0 }), SP = dial$("speed"), RP = dial$("rpm"), wheelG = $(".wheel g");
+  function dash(now) {
+    const go = !!S.playing, low = bands.length ? (bands[0] + bands[1] + bands[2] + bands[3]) / 4 : 0, lv = Math.max(shown, low);
+    SP.v += ((go ? 38 + Math.min(1, lv) * 72 : 0) - SP.v) * .04; RP.v += ((go ? 1.4 + Math.min(1, lv) * 3.8 : .8) - RP.v) * .12;
+    SP.fill.style.strokeDasharray = `${(SP.v / 160 * 100).toFixed(1)} 100`; SP.num.textContent = Math.round(SP.v);
+    RP.fill.style.strokeDasharray = `${(RP.v / 8 * 100).toFixed(1)} 100`; RP.num.textContent = RP.v.toFixed(1);
+    const t = now / 1000; wheelG.style.transform = `rotate(${go ? (Math.sin(t * .31) * 5 + Math.sin(t * .83) * 1.6).toFixed(2) : 0}deg)`;
+  }
   // with a real drive the song's name and station go beside the song's video, under the road, phone and desktop alike
-  const nowBox = $(".now"), foot = $(".foot"), side = () => { const on = innerHeight > 520 && deck.classList.contains("real") && !car, box = on ? $(".view") : foot; if (nowBox.parentNode !== box) { if (on) box.append(nowBox); else foot.prepend(nowBox); } nowBox.classList.toggle("side", on); };
+  const nowBox = $(".now"), foot = $(".foot"), side = () => { const on = innerWidth >= 860 && innerHeight > 520 && deck.classList.contains("real") && !car && $(".view").clientWidth >= 760, box = on ? $(".screen") : foot; if (nowBox.parentNode !== box) { if (on) box.append(nowBox); else foot.prepend(nowBox); } nowBox.classList.toggle("side", on); };
 
   // ---- opening and closing --------------------------------------------------------
   // A country with a road of its own opens as a drive. The world mix stays in the glass radio until every country has one.
-  const wheels = id => !!CITIES[id] && drive !== false && (!tour || countries.every(c => CITIES[c.id]));
+  const wheels = () => false; // the 3D drives are off (2026-12-22)
   const wait = ms => new Promise(ok => setTimeout(ok, calm ? 0 : ms));
   function fit() {
     if (!car) { if (ride) layRide(); return; } const p = $("#panel"), w = innerWidth, h = innerHeight, low = h <= 520, wide = w >= 860 && !low, dash = wide ? p.offsetTop - 18 : low ? h * .47 : p.offsetTop - 6; // offsets, so that the rising of the panel does not count
@@ -329,7 +340,7 @@
   function enter(id) {
     const from = here; here = id; genre = null; ticket++; hush(); dress(id); lit(id); world.classList.add("docked"); cancelAnimationFrame(loop);
     if (wheels(id) && big) { rideOut(); getIn(id); loop = requestAnimationFrame(run); return; } trip++; stepOut();
-    const up = () => { if (here === id) rise(from); }; if (globe) globe.dock(id, from ? null : up); if (from || !globe) up(); loop = requestAnimationFrame(run); if (films(id) && !tour) filmIn(id); else if (wheels(id)) rideIn(id); else rideOut();
+    const up = () => { if (here === id) rise(from); }; if (globe) globe.dock(id, from ? null : up); if (from || !globe) up(); loop = requestAnimationFrame(run); if (films(id)) filmIn(id); else rideOut();
   }
   function leave() {
     rideOut(); const was = here, drove = car || veil.classList.contains("on"); here = null; genre = null; tour = false; ticket++; trip++; hush(); cancelAnimationFrame(loop); document.title = "Other Countries"; world.classList.remove("docked"); deck.classList.remove("open"); lit(null); spot = null;
