@@ -24,7 +24,7 @@
 
   // ---- globe ------------------------------------------------------------------
   tags.innerHTML = countries.map(c => `<div class="tag" data-id="${c.id}" style="--c:${c.color}"><b>${esc(c.name)}</b><span dir="auto">${c.native === c.name ? "" : esc(c.native)}</span></div>`).join("");
-  $("#places").innerHTML = countries.map(c => `<a href="#${c.id}" data-id="${c.id}" style="--c:${c.color}"><i></i>${esc(c.name)}</a>`).join("");
+  $("#places").innerHTML = [...countries].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<a href="#${c.id}" data-id="${c.id}" style="--c:${c.color}"><i></i>${esc(c.name)}</a>`).join("");
   const named = new Set(), wide = {}, gauge = () => { for (const t of tags.children) wide[t.dataset.id] = t.firstElementChild.offsetWidth; }; gauge(); document.fonts.ready.then(gauge);
   const lit = id => { for (const a of $("#places").children) a.classList.toggle("on", a.dataset.id === (here || id)); };
   const rect = () => { const s = getComputedStyle(deck), px = k => parseFloat(s[k]) || 0; return { x: px("left"), y: px("top"), w: deck.offsetWidth, h: deck.offsetHeight }; };
@@ -56,7 +56,14 @@
     const on = () => globe && globe.hover(a.dataset.id), off = () => globe && !here && globe.hover(null);
     a.addEventListener("pointerenter", e => e.pointerType === "mouse" && on()); a.addEventListener("pointerleave", off); a.addEventListener("focus", on); a.addEventListener("blur", off);
   }
-  $("#how-open").onclick = () => $("#how").showModal();
+  $("#how-open").onclick = () => { shut(); $("#how").showModal(); };
+  // the country menu over the bottom bar
+  const drop = $("#drop"), chooser = $("#chooser"), shut = () => { drop.hidden = true; chooser.setAttribute("aria-expanded", "false"); if (globe && !here) globe.hover(null); };
+  chooser.onclick = e => { e.stopPropagation(); if (!drop.hidden) return shut(); drop.hidden = false; chooser.setAttribute("aria-expanded", "true"); drop.scrollTop = 0; if (!e.detail) $("#places a").focus({ preventScroll: true }); }; // the keyboard lands in the list; a tap only opens it
+  drop.addEventListener("click", e => { if (e.target.closest("a")) shut(); });
+  addEventListener("pointerdown", e => { if (!drop.hidden && !e.target.closest("#drop, #chooser")) shut(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !drop.hidden) { shut(); chooser.focus(); } });
+  drop.addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const A = [...drop.querySelectorAll("a, button")], i = A.indexOf(document.activeElement); A[Math.max(0, Math.min(A.length - 1, i + d))].focus(); });
   $("#how").addEventListener("click", e => { if (e.target === $("#how")) $("#how").close(); });
 
   // ---- the radio: built once, filled per country ---------------------------------
@@ -69,13 +76,13 @@
     <ul id="menu" class="glass" role="listbox" aria-label="Station" tabindex="-1" hidden></ul>
     <div class="view"><canvas id="stage" aria-hidden="true"></canvas><button id="where" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="spots" title="Go somewhere else"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="spots" role="menu" hidden></div><div id="real" hidden><div id="realtube"></div></div><div id="realbar" role="slider" tabindex="0" aria-label="Move through the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i><b></b></i><span></span></div><button id="big" type="button" aria-label="Full-screen drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div id="video" hidden><div id="tube"></div><p id="oops" role="alert" hidden></p></div><div class="dial" aria-hidden="true"></div>
       <div class="glass sheet" id="story" role="region" aria-label="Story" tabindex="0"></div><div class="glass sheet" id="list" role="region" aria-label="Playlist"></div></div>
-    <div id="band" role="radiogroup" aria-label="Station"></div>
     <div class="foot"><div class="now" aria-live="polite"></div>
       <div class="after" role="group" aria-label="What plays next" hidden><span>Up next</span><button type="button" data-stay="0"></button><button type="button" data-stay="1"></button><a class="pill" id="channel" target="_blank" rel="noopener"></a></div>
       <div class="wave"><span id="gone">0:00</span><canvas id="wave" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas><span id="left">0:00</span></div></div>
     <div class="keys"><label class="vol">${ICON.loud}<input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></label>
       <div class="move"><button id="back" type="button" aria-label="Previous">${ICON.back}</button><button id="play" type="button" aria-label="Play">${ICON.play}</button><button id="next" type="button" aria-label="Next">${ICON.next}</button></div>
-      <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story">Story</button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list">Playlist</button></div></div>`;
+      <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story" title="Story"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Story</span></button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list" title="Playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Playlist</span></button></div></div>
+    <div id="band" role="radiogroup" aria-label="Station"></div>`;
   const ring = deck.querySelector(".dial"), list = () => genre === "mix" ? queue : stations[here + "-" + genre] || [];
   const chips = ring, kids = () => [...ring.children]; // the ring's buttons are made again for every country
   try { stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
@@ -121,7 +128,10 @@
   function drawWave(level) {
     const w = wave.clientWidth, h = wave.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w) return; if (wave.width !== Math.round(w * r)) { wave.width = Math.round(w * r); wave.height = Math.round(h * r); }
     const g = wave.getContext("2d"), n = Math.floor(w / 5), all = S.length, at = S.time, done = all ? at / all : 0; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
-    for (let i = 0; i < n; i++) { const u = (i + .5) / n, near = Math.exp(-(((u - done) * n / 7) ** 2)), a = shape ? shape[Math.min(shape.length - 1, u * shape.length | 0)] : .06, k = Math.max(3, Math.min(h, (a * .62 + near * level * .45) * h)); g.fillStyle = shape && u <= done ? country(here).color : "#d8f4f54d"; g.beginPath(); g.roundRect(i * 5 + 1, (h - k) / 2, 3, k, 1.5); g.fill(); }
+    // a thin line: the played part in the station's colour, a dot where the song is (the user, 2026-12-22: cleaner)
+    const y = h / 2, x = Math.max(4, Math.min(w - 4, done * w)), col = getComputedStyle(deck).getPropertyValue("--c").trim() || "#fff"; void n; void level;
+    g.lineCap = "round"; g.lineWidth = 2; g.strokeStyle = "#d8f4f52e"; g.beginPath(); g.moveTo(4, y); g.lineTo(w - 4, y); g.stroke();
+    if (all) { g.strokeStyle = col; g.beginPath(); g.moveTo(4, y); g.lineTo(x, y); g.stroke(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }
     $("#gone").textContent = clock(at || 0); $("#left").textContent = clock(all || 0); wave.setAttribute("aria-valuenow", Math.round(done * 100));
   }
 
@@ -228,8 +238,8 @@
     else if (stage && !deck.classList.contains("ride")) { stage.frame(now, shown, bands, dial); stage.spots(G, dial).forEach(([x, y, f], i) => { const b = kids()[i], on = Math.round(dial) === i, half = b.offsetWidth / 2, wide = $("#stage").clientWidth, X = Math.max(half + 6, Math.min(wide - half - 6, x)), room = Math.max(0, 1 - Math.abs(X - x) / 46); b.style.transform = `translate(-50%,-50%) translate(${X.toFixed(1)}px,${Math.min(y, $("#stage").clientHeight - 19).toFixed(1)}px)`; const see = Math.max(0, Math.min(1, (f - .12) * 2.2) * room); b.style.opacity = see.toFixed(2); b.style.visibility = see < .3 ? "hidden" : ""; b.classList.toggle("at", on); }); }
     drawWave(shown); side();
   };
-  // a phone with a real drive: the song's name and station go beside the song's video, so the road keeps its height
-  const nowBox = $(".now"), foot = $(".foot"), side = () => { const on = innerWidth < 860 && innerHeight > 520 && deck.classList.contains("real") && !car, box = on ? $(".view") : foot; if (nowBox.parentNode !== box) { if (on) box.append(nowBox); else foot.prepend(nowBox); } nowBox.classList.toggle("side", on); };
+  // with a real drive the song's name and station go beside the song's video, under the road, phone and desktop alike
+  const nowBox = $(".now"), foot = $(".foot"), side = () => { const on = innerHeight > 520 && deck.classList.contains("real") && !car, box = on ? $(".view") : foot; if (nowBox.parentNode !== box) { if (on) box.append(nowBox); else foot.prepend(nowBox); } nowBox.classList.toggle("side", on); };
 
   // ---- opening and closing --------------------------------------------------------
   // A country with a road of its own opens as a drive. The world mix stays in the glass radio until every country has one.
@@ -272,6 +282,7 @@
   function goSmall() { if (!car) return; big = false; car = false; drive.release(); tip(false); deck.classList.remove("car", "seated", "settled"); world.prepend($("#globe")); if (globe) { globe.mini(false); globe.dock(here); } for (const b of kids()) b.classList.remove("at"); chips.setAttribute("aria-hidden", "true"); view.prepend(glass); deck.classList.add("ride"); ride = true; layRide(); }
   // where to drive: every place of the country, and the routes of the one you are in (keys 1-9 and shift+1-9 do the same)
   const where = $("#where"), spots = $("#spots"); let placed = "";
+  $(".bar h2").after(where); // the place sits under the country's name, off the road
   const legName = (d, n) => { const t = d.tours[n]; return t.name || (Array.isArray(t) ? (t[2] > 0 ? d.go || "There" : "The way back") : "Route " + (n + 1)); };
   function showSpots(on) {
     if (on && (drive && ride || films(here) || skies(here))) { const s = drive && ride ? drive.state : {}, row = (p, n, text, cls) => `<button type="button" role="menuitem" data-p="${p}" data-n="${n}"${cls ? ` class="${cls}"` : ""}>${esc(text)}</button>`;

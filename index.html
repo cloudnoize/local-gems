@@ -20,16 +20,14 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
   <canvas id="globe" aria-hidden="true"></canvas>
   <div id="tags" aria-hidden="true"></div>
   <header>
-    <p class="brand">Other Countries</p>
-    <button class="plain" id="how-open" type="button">How we choose</button>
+    <h1 class="brand">Other Countries</h1>
   </header>
-  <div class="intro">
-    <h1>Find pieces for your heart in other countries</h1>
-    <p>Spin the globe and pick a country. Its radio plays the artists your feed never will.</p>
-    <a id="shuffle" href="#mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H20M3 17h3.500c1.800 0 3-1.300 4-3M13.500 10c1-1.700 2.200-3 4-3H20M17.500 4l3 3-3 3M17.500 14l3 3-3 3"/></svg>World mix</a>
+  <!-- the landing: the globe, and one slim bar at the bottom (the user, 2026-12-22: "leave just the globe, a drop down menu of countries and the world mix as a small mix, at the bottom") -->
+  <div id="pick">
+    <button id="chooser" type="button" aria-expanded="false" aria-controls="drop">Choose a country<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+    <a id="shuffle" href="#mix" title="World mix: songs from every country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H20M3 17h3.500c1.800 0 3-1.300 4-3M13.500 10c1-1.700 2.200-3 4-3H20M17.500 4l3 3-3 3M17.500 14l3 3-3 3"/></svg>Mix</a>
   </div>
-  <nav id="places" aria-label="Countries with music"></nav>
-  <p class="small">Twenty-six countries, real music, played from YouTube.</p>
+  <div id="drop" hidden><nav id="places" aria-label="Countries with music"></nav><button id="how-open" type="button">How we choose</button></div>
   <svg id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ray)"/></svg>
 </main>
 <section id="deck" role="dialog" aria-label="Radio" hidden></section>

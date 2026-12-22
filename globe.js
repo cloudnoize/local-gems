@@ -25,11 +25,11 @@ function makeGlobe(canvas, countries, on) {
   const [day, r1] = image(EARTH.day), [aux, r2] = image(EARTH.aux);
   const n = countries.length;
   const shared = {
-    day: { value: day }, aux: { value: aux }, time: { value: 0 }, dim: { value: 0 },
+    day: { value: day }, aux: { value: aux }, time: { value: 0 }, dim: { value: 0 }, still: { value: 0 },
     sun: { value: new T.Vector3(-0.62, 0.42, 0.66).normalize() }
   };
   const common = `
-    uniform sampler2D day, aux; uniform float time, dim; uniform vec3 sun;
+    uniform sampler2D day, aux; uniform float time, dim, still; uniform vec3 sun;
     vec3 ground(vec3 d, float relief){
       float l = dot(d, vec3(.3,.6,.1));
       vec3 c = mix(vec3(l), d, 1.15) * vec3(1.28,1.12,.9) + vec3(.10,.075,.03);
@@ -94,11 +94,11 @@ function makeGlobe(canvas, countries, on) {
         o *= 1. - dim * .42;
         for (int i = 0; i < ${n}; i++) {
           float ang = acos(clamp(dot(normalize(vO), spot[i]), -1., 1.));
-          float idle = .16, e = ang - reach[i] * .55;
+          float idle = 0., e = ang - reach[i] * .55;
           float w = fract(ang * 7.5 - time * mix(.16, .42, glow[i]));
           float ring = smoothstep(.80,.94,w) * smoothstep(1.,.965,w);
           float far = mix(.16, .60, glow[i]);
-          ring *= smoothstep(far, 0., e) * smoothstep(-.01,.05,e);
+          ring *= smoothstep(far, 0., e) * smoothstep(-.01,.05,e) * (1. - still);
           o += mix(tint[i], vec3(1.), .25) * ring * mix(idle, .95, glow[i]);
           o += tint[i] * glow[i] * .34 * exp(-max(e,0.) * 9.);
         }
@@ -194,8 +194,9 @@ function makeGlobe(canvas, countries, on) {
     renderer.setPixelRatio(Math.max(1.5, Math.min(devicePixelRatio || 1, 2))); renderer.setSize(W, H, false);
     camera.aspect = W / H;
     const wide = W >= 860;
-    cx = wide ? W * .64 : W / 2; cy = wide ? H * .515 : H * .53;
-    R = wide ? Math.min(H * .425, W * .315) : Math.min(W * .45, H * .285);
+    // the globe alone in the middle; the slim bar at the bottom (2026-12-22)
+    cx = W / 2; cy = wide ? H * .48 : H * .49;
+    R = wide ? Math.min(H * .4, W * .3) : Math.min(W * .46, H * .32);
     // where the globe goes while a radio is open: a big curve at the left, or behind the top on phones
     DX = wide ? W * .09 : W * .34; DY = wide ? H * .52 : H * .2; DR = wide ? Math.min(H * .78, W * .44) : W * .64; aside = wide ? 20 : 12;
     if (small) { cx = DX = W / 2; cy = DY = H / 2; R = DR = Math.min(W, H) * .47; aside = 0; }
@@ -251,7 +252,7 @@ function makeGlobe(canvas, countries, on) {
       if (fly.t === 1) { const d = fly.done; fly = null; idleFor = 0; if (d) d(); }
     } else if (api.docked) {
       const c = target.c, t = shared.time.value;
-      lon += turn(c.lon - aside + Math.sin(t * .23) * 2.2 - lon) * (1 - Math.exp(-dt * .9)); lat += (c.lat * .6 + Math.sin(t * .17) * 1.2 - lat) * (1 - Math.exp(-dt * .9));
+      lon += turn(c.lon - aside - lon) * (1 - Math.exp(-dt * .9)); lat += (c.lat * .6 - lat) * (1 - Math.exp(-dt * .9)); void t;
     } else if (!drag) {
       lon += vLon * dt; lat += vLat * dt; const f = Math.exp(-dt * 2.6); vLon *= f; vLat *= f;
       idleFor += dt;
@@ -281,7 +282,7 @@ function makeGlobe(canvas, countries, on) {
       p.u.lift.value = Math.max(.002, p.lift); p.u.size.value = p.size;
       earthU.glow.value[i] += (up - earthU.glow.value[i]) * k;
     });
-    shared.dim.value += ((hot ? 1 : 0) - shared.dim.value) * k;
+    shared.dim.value += ((api.docked ? 1.45 : hot ? 1 : 0) - shared.dim.value) * k; shared.still.value += ((api.docked ? 1 : 0) - shared.still.value) * k;
     scene.updateMatrixWorld();
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
