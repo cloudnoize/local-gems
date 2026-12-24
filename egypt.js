@@ -1,4 +1,4 @@
-// egypt. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Egypt. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "egypt-rock": [
     { name: "كايروكي", latin: "Cairokee",
@@ -223,6 +223,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UC0nxReQw6W-zCBo3owU_coA"],
       sources: [["SceneNoise, Disco Misr, the trio turning archives into anthems", "https://scenenoise.com/Features/Artist-Spotlight-Disco-Misr-The-Trio-Turning-Archives-into-Anthems"], ["Masrawy, Wegz and Disco Misr on Spotify (2021)", "https://www.masrawy.com/arts/zoom/details/2021/12/4/2134898/"]],
       songs: [["2GcU37-IxdY", "الدنيا ريشة في هوا", "Life is a feather in the wind, with Sherine Abdo"], ["IfX_o-4ENOw", "مشاكس", "Troublemaker, with Ahmed Basyoni"], ["wSRmqAwvvZ0", "ألف ليلة وليلة", "A thousand and one nights"], ["6QID9Zs5hmQ", "بعد إذن نهاية العالم", "Excuse me, end of the world, with Hana Ghoneim"], ["voa8jFUA7Q4", "في عينه", "In his eyes, with Tul8te"], ["0i6mRThBxi0", "أحلى واحدة", "The prettiest one, with Aziz Maraka"]] },
+    { name: "ميستي", latin: "Misty",
+      why: "\"Sands Of Time\", warm club house with funk and disco in its groove.",
+      who: "A long-standing Cairo DJ and producer who works in a home studio in Heliopolis among old vinyl and analog gear, drawing on Italo-disco. His tracks have reached the top 10 of dance charts such as Traxsource, and he runs the label Love Attack Records. With Alan Dixon he made a house remix of Amr Diab's \"Wala Ala Balo\".",
+      channel: ["YouTube channel (automatic)", "https://www.youtube.com/channel/UCvL7XHZQlgFZNYppBQ-Or9w"],
+      sources: [["SceneNoise, Misty, Egypt's house maestro", "https://scenenoise.com/Features/Misty-Egypt-s-Beloved-House-Maestro"], ["SceneNoise and ADE, Crossfade Egypt", "https://scenenoise.com/Features/SceneNoise-x-Amsterdam-Dance-Event-Present-CROSSFADE-Egypt"], ["Ahram Online, electronic music in Egypt (2026)", "https://english.ahram.org.eg/News/573001.aspx"]],
+      songs: [["2NaI_lCMFFQ", "Sands Of Time", ""], ["Bfi9N_zNgJg", "Things", ""], ["RsQFwXJLY54", "Where Are You Now", ""], ["vAc-IoEe6Hg", "El Baile", "The dance"], ["y-M5wvF-sVQ", "Real Feeling", ""], ["QcG6qwY7vus", "Dopamine Dance", ""]] },
     { name: "Husa & Zeyada",
       why: "\"Long Way Home\", deep house with a singer's voice on top, from two musicians who met in Sinai.",
       who: "Zeyada, an Egyptian singer and songwriter from indie rock, and Adam Husa, a DJ and producer of deep house, met in Dahab, a town on the Red Sea coast of Sinai, after moving there during COVID. They sing in English and Arabic over hypnotic house, and became a staple of Egypt's dance scene, playing festivals such as Sandbox.",
