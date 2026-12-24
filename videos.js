@@ -342,6 +342,27 @@ const VIDEOS = {
     {"title": "Cairo and Giza", "video": "-SBL49z4yJk", "start": 60, "by": "GoldenBoy", "light": "day"},
     {"title": "Sinai: Sharm el-Sheikh to Dahab", "video": "TNsLhCZa-GY", "start": 10, "by": "ensan gamel", "light": "day"},
   ],
+  mali: [
+    {"title": "Bamako", "video": "8ePfDog32dE", "start": 30, "by": "Somewhere in the World 4K", "light": "day"},
+    {"title": "Bamako: over the Niger by motorbike", "video": "iRrsiZUt-ko", "start": 5, "by": "Sortir à Bamako", "light": "day"},
+    {"title": "Bamako: across the city", "video": "J5ee2hvQFr8", "start": 5, "by": "Somewhere in the World 4K", "light": "day"},
+    {"title": "Ségou", "video": "Hw-zPDaFdkc", "start": 5, "by": "Malik Diallo", "light": "day"},
+    {"title": "Bamako by motorbike", "video": "JJgEyHJgoqI", "start": 20, "by": "Skybender", "light": "day"},
+    {"title": "Ségou to Djenné by bus", "video": "vZEKt7QUO14", "start": 10, "by": "georeiser", "light": "day"},
+    {"title": "Dogon Country", "video": "mbYwH9ZuZ_8", "start": 5, "by": "MarkeeyMark", "light": "day"},
+  ],
+  vietnam: [
+    {"title": "Hanoi by night", "video": "YQl9c5gCjhg", "start": 60, "by": "Vietnam Silent Routes", "light": "night"},
+    {"title": "Saigon by night", "video": "J14aJluir3s", "start": 60, "by": "NightDriverRelax", "light": "night"},
+    {"title": "Hai Van Pass to Da Nang", "video": "tbqs9UjjHiU", "start": 20, "by": "Drive with Kiet", "light": "day"},
+    {"title": "Ma Pi Leng Pass to Dong Van", "video": "Z3A-SxsIAu8", "start": 10, "by": "VN POV", "light": "day"},
+    {"title": "Hanoi: the Old Quarter", "video": "t5Q8tvO3Ijg", "start": 30, "by": "Raw Hanoi Sounds", "light": "day"},
+    {"title": "Da Nang by night: the Dragon Bridge", "video": "2kI0tqWezuM", "start": 20, "by": "Drive with Kiet", "light": "night"},
+    {"title": "Hanoi: West Lake by night", "video": "5ZmBcTIr5o4", "start": 120, "by": "Khám Phá Đường Phố Hà Nội | HB Driving [4K]", "light": "night"},
+    {"title": "Ho Chi Minh City", "video": "gZWiLrQnb10", "start": 120, "by": "World Driving Tours", "light": "day"},
+    {"title": "Ha Long: Bai Chay coast road", "video": "nYV4Wj4KjE0", "start": 20, "by": "Raw Hanoi Sounds", "light": "day"},
+    {"title": "Hanoi on a sunny winter day", "video": "6JuxWcAf-wM", "start": 60, "by": "Vietnam Silent Routes", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -580,5 +601,20 @@ const DRONES = {
     {"title": "The Nile", "video": "l3xVbrDy5mA", "start": 8, "by": "Drone Snap", "light": "day"},
     {"title": "Luxor: balloons over the West Bank", "video": "6tQSxcaaLgc", "start": 5, "by": "The Drone Destinations (Official)", "light": "dusk"},
     {"title": "Alexandria", "video": "C2LutvE6YEo", "start": 8, "by": "Drone Snap", "light": "day"},
+  ],
+  mali: [
+    {"title": "Bamako and the Niger", "video": "Lp21jHwPUKE", "start": 10, "by": "Somewhere in the World 4K", "light": "day"},
+    {"title": "Bamako", "video": "n8R1q0LS2dg", "start": 8, "by": "BeemFlights", "light": "day"},
+    {"title": "Bamako: the bridges over the Niger", "video": "EXYlRAR7_cM", "start": 5, "by": "African Drone", "light": "day"},
+    {"title": "Bamako, green capital on the river", "video": "dwzl5I6_3kM", "start": 3, "by": "Tidiane SARR 🇲🇱", "light": "day"},
+    {"title": "Bamako from the Niger", "video": "oNZdFQbzvFY", "start": 10, "by": "Safi Drone", "light": "day"},
+  ],
+  vietnam: [
+    {"title": "Hanoi", "video": "wRVmyHY9zwU", "start": 8, "by": "Ace Travel", "light": "day"},
+    {"title": "Ho Chi Minh City at sunset", "video": "16iMaSYLNZ0", "start": 5, "by": "OziTraveler", "light": "dusk"},
+    {"title": "Hai Van Pass", "video": "RLcblhrp22E", "start": 5, "by": "Gabriel Takata", "light": "day"},
+    {"title": "Ma Pi Leng Pass", "video": "geHNjSddRms", "start": 10, "by": "Drones and Relaxing Music", "light": "day"},
+    {"title": "Ha Long Bay", "video": "h3Uy0-wDqeo", "start": 8, "by": "Drone Snap", "light": "day"},
+    {"title": "Ho Chi Minh City by night", "video": "U5oLTFActAA", "start": 10, "by": "Exploropia", "light": "night"},
   ],
 };

@@ -47,6 +47,8 @@ const CONTENT = {
       local: "Naples, Sardinia, Sicily and pizzica" },
     { id: "japan", name: "Japan", native: "日本", lon: 138, lat: 37.5, color: "#ff85b8", lift: .062, size: [1.01, 1.3], grab: 5, reach: 8,
       local: "Okinawan songs, shamisen and ballads" },
+    { id: "mali", name: "Mali", native: "Mali", lon: -4, lat: 17.6, color: "#ffb347", lift: .046, size: [1, 1.08], grab: 5.5, reach: 10,
+      local: "Wassoulou, griot songs, desert blues and balani" },
     { id: "mexico", name: "Mexico", native: "México", lon: -102, lat: 23.6, color: "#ff5fa2", lift: .046, size: [1, 1.08], grab: 6, reach: 14,
       local: "Son jarocho, huapango, banda and trova yucateca" },
     { id: "morocco", name: "Morocco", native: "المغرب", lon: -6.5, lat: 31.6, color: "#c58cff", lift: .055, size: [1.01, 1.3], grab: 4.5, reach: 6,
@@ -78,7 +80,9 @@ const CONTENT = {
     { id: "turkey", name: "Turkey", native: "Türkiye", lon: 35.3, lat: 39, color: "#2fe0c8", lift: .062, size: [1.01, 1.35], grab: 4, reach: 7,
       local: "Bards, saz, clarinet and Istanbul classics" },
     { id: "ukraine", name: "Ukraine", native: "Україна", lon: 31.3, lat: 49, color: "#ffe04a", lift: .062, size: [1.01, 1.3], grab: 4, reach: 7,
-      local: "Village voices, bandura and kobza" }
+      local: "Village voices, bandura and kobza" },
+    { id: "vietnam", name: "Vietnam", native: "Việt Nam", lon: 106, lat: 16, color: "#ffd166", lift: .055, size: [1.01, 1.3], grab: 4.5, reach: 7,
+      local: "Bolero, cải lương, quan họ and nhạc vàng" }
   ],
   stations: {}
 };
