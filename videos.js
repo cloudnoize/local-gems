@@ -262,6 +262,28 @@ const VIDEOS = {
     {"title": "Carpathians to Lake Synevyr", "video": "RRqumFkqavA", "start": 20, "by": "Beauty of the roads", "light": "day"},
     {"title": "Kamianets-Podilskyi", "video": "VK8wgn5Y5B8", "start": 1500, "by": "Ataman Drives", "light": "day"},
     {"title": "Yaremche to Bukovel", "video": "NNc2QgN6etc", "start": 60, "by": "Ataman Drives", "light": "day"}],
+  peru: [
+    {"title": "Lima by night", "video": "XetJxnfbQYE", "start": 30, "by": "Beautiful Views", "light": "night"},
+    {"title": "Lima: Miraflores to the Costa Verde", "video": "L2PRkdKcb-Q", "start": 60, "by": "Daily Morinzhi", "light": "day"},
+    {"title": "Sacred Valley of the Incas", "video": "ubE0WB1cTng", "start": 120, "by": "Wander Drive & Walks", "light": "day"},
+    {"title": "Costanera Sur: the desert coast", "video": "jZKvUDdXa3g", "start": 120, "by": "CivilDesing", "light": "day"},
+    {"title": "Cusco to Puno: the Ruta del Sol", "video": "X4z6OGKc_wA", "start": 300, "by": "Piero Franco", "light": "day"},
+    {"title": "Lima by night: Javier Prado", "video": "1sRjn97I4fE", "start": 60, "by": "Perustreetviews1", "light": "night"},
+    {"title": "Los Libertadores: over the Andes to Ayacucho", "video": "Q9HpLN7KSHk", "start": 1500, "by": "Manu Explora", "light": "day"},
+    {"title": "Road to the Colca Canyon", "video": "kEHFnpRWYWY", "start": 30, "by": "Leonid Andronov", "light": "day"},
+    {"title": "Arequipa", "video": "AngylZEER4Y", "start": 60, "by": "Edison M.", "light": "day"},
+    {"title": "Cusco to Ollantaytambo", "video": "qsYLb_g4Wb4", "start": 600, "by": "Dash Cam International", "light": "day"},
+  ],
+  ethiopia: [
+    {"title": "Addis Ababa by night", "video": "bD0Z3ajj-f4", "start": 60, "by": "4K Trip Zone", "light": "night"},
+    {"title": "Addis Ababa: Bole and downtown", "video": "e3AJEdhJCtg", "start": 60, "by": "4K Trip Zone", "light": "day"},
+    {"title": "Addis Ababa at golden hour", "video": "Qmy4KQpSIJI", "start": 60, "by": "4K Trip Zone", "light": "dusk"},
+    {"title": "Up Entoto Hill", "video": "9tAwpVfSOG0", "start": 20, "by": "BergTube", "light": "day"},
+    {"title": "Simien Mountains road: Zarima to Debark", "video": "bwT1snmMJZA", "start": 60, "by": "John Williams", "light": "day"},
+    {"title": "Addis Ababa: the new boulevards", "video": "71L1XNnWCos", "start": 120, "by": "ZeABAY 🎭", "light": "day"},
+    {"title": "Gondar to the Simien Mountains", "video": "voYF0oE8btI", "start": 30, "by": "Miez Production", "light": "day"},
+    {"title": "Lalibela", "video": "k0-K2Ob0ZYE", "start": 5, "by": "Egon Wegh", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -447,4 +469,19 @@ const DRONES = {
     {"title": "Carpathians", "video": "KiM427E2LmU", "start": 5, "by": "Denisenkos Spot", "light": "day"},
     {"title": "Kamianets-Podilskyi", "video": "J_9eu4NPxbI", "start": 5, "by": "lextimo", "light": "dusk"},
     {"title": "Bukovel", "video": "_JsLYFunOqo", "start": 10, "by": "Trips On Couch", "light": "day"}],
+  peru: [
+    {"title": "Lima by night", "video": "V04EjG6rfQ8", "start": 10, "by": "DelvisD", "light": "night"},
+    {"title": "Sacred Valley and Cusco", "video": "DVFXx4mJUDw", "start": 8, "by": "Winsome Photo & Film", "light": "day"},
+    {"title": "Cordillera Blanca: Laguna Parón", "video": "Kl6iIL_ZxeA", "start": 15, "by": "Louco Por Drones", "light": "day"},
+    {"title": "Cordillera Huayhuash", "video": "O9t_FGLc0kI", "start": 8, "by": "Enrique Dibos", "light": "day"},
+    {"title": "Paracas", "video": "7EF0voROanw", "start": 15, "by": "The TMax Drones", "light": "day"},
+    {"title": "Huacachina", "video": "D58KaBoWmSU", "start": 5, "by": "Kevin Eassa", "light": "day"},
+  ],
+  ethiopia: [
+    {"title": "Simien Mountains", "video": "rnecYp2Pa44", "start": 5, "by": "Interface Tourism Netherlands", "light": "day"},
+    {"title": "Gondar and the north", "video": "IGNYp3CflLg", "start": 8, "by": "Stef Hoffer", "light": "day"},
+    {"title": "Addis Ababa", "video": "l6Dh7HTUWG0", "start": 5, "by": "Clairmont", "light": "day"},
+    {"title": "Lalibela", "video": "wBEuf4XZeuY", "start": 8, "by": "Maleda Media - ማለዳ ሚዲያ", "light": "day"},
+    {"title": "Addis Ababa by night", "video": "dnUv9lbqM8g", "start": 5, "by": "DinoLearningWorld", "light": "night"},
+  ],
 };
