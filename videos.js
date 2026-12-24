@@ -330,6 +330,18 @@ const VIDEOS = {
     {"title": "Manali to Baralacha La", "video": "8CTPlkBSruw", "start": 3000, "by": "Driving in Superb", "light": "day"},
     {"title": "Jaipur", "video": "cTO1Yg9gVfw", "start": 60, "by": "Incredible Indian Roads", "light": "day"},
   ],
+  egypt: [
+    {"title": "Cairo by night", "video": "86pZTI5gJQM", "start": 60, "by": "J Utah", "light": "night"},
+    {"title": "Cairo: the Nile Corniche by night", "video": "ReGottWrKP8", "start": 60, "by": "Egypt vlog", "light": "night"},
+    {"title": "Cairo: the Pyramid road at sunrise", "video": "7skHUIkbQac", "start": 30, "by": "J Utah", "light": "dusk"},
+    {"title": "The Nile road: Aswan to Luxor", "video": "OVQStKZROYU", "start": 600, "by": "Scenic Drive", "light": "day"},
+    {"title": "Alexandria: the Corniche", "video": "bWqhiyLkXjY", "start": 30, "by": "Go with Me", "light": "day"},
+    {"title": "Cairo at rush hour", "video": "Esyp2P0uJu4", "start": 60, "by": "J Utah", "light": "day"},
+    {"title": "Sinai: the mountain road", "video": "ag5CtFW4eV8", "start": 5, "by": "smilepharaoh", "light": "day"},
+    {"title": "Alexandria: El Gaish Road", "video": "Hzn_7luOAJM", "start": 20, "by": "Kwame The Wanderer", "light": "day"},
+    {"title": "Cairo and Giza", "video": "-SBL49z4yJk", "start": 60, "by": "GoldenBoy", "light": "day"},
+    {"title": "Sinai: Sharm el-Sheikh to Dahab", "video": "TNsLhCZa-GY", "start": 10, "by": "ensan gamel", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -561,5 +573,12 @@ const DRONES = {
     {"title": "Kerala backwaters and Alleppey", "video": "EwDiNj_5PEg", "start": 10, "by": "Amazing Places on Our Planet", "light": "day"},
     {"title": "Ladakh", "video": "ZFLsBXFK3Pc", "start": 5, "by": "4K Cinematic India", "light": "day"},
     {"title": "Varanasi and the Ganges", "video": "lqMBBy-dZ6Y", "start": 5, "by": "StoriesByKishan", "light": "day"},
+  ],
+  egypt: [
+    {"title": "Cairo and the Nile", "video": "uz23AE-oemU", "start": 8, "by": "Drone Snap", "light": "day"},
+    {"title": "Pyramids of Giza", "video": "u1S9p3IfCV0", "start": 8, "by": "Drone Snap", "light": "day"},
+    {"title": "The Nile", "video": "l3xVbrDy5mA", "start": 8, "by": "Drone Snap", "light": "day"},
+    {"title": "Luxor: balloons over the West Bank", "video": "6tQSxcaaLgc", "start": 5, "by": "The Drone Destinations (Official)", "light": "dusk"},
+    {"title": "Alexandria", "video": "C2LutvE6YEo", "start": 8, "by": "Drone Snap", "light": "day"},
   ],
 };
