@@ -1,4 +1,4 @@
-// portugal. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Portugal. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "portugal-rock": [
     { name: "Xutos & Pontapés", year: 1988,
@@ -148,6 +148,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCXXpuIK_zL7071Rz3wKGwJA"],
       sources: [["Portuguese Wikipedia", "https://pt.wikipedia.org/wiki/Slow_J"], ["Wikipedia", "https://en.wikipedia.org/wiki/Slow_J"], ["RTP, Slow J: Tata", "https://mundo.rtp.pt/musica/9293"]],
       songs: [["WFHxGUjASb0", "Tata", ""], ["8RN-f3vZVRo", "Teu Eternamente", "Yours forever"], ["_Z32Ptnksyg", "Também Sonhar", "To dream too, with Sara Tavares"], ["3rkrDyNTFIo", "Só Queria Sorrir", "I just wanted to smile"], ["1rETsKuw2Hk", "Vida Boa", "Good life"], ["knSqF8rwnBk", "CorDaPele", "Skin colour"], ["rmFhzghjB3M", "Where U @", ""]] },
+    { name: "Plutónio",
+      why: "\"Somos Iguais\" (We are the same), produced by Dj Dadda: his most watched video, with over 38 million views.",
+      who: "João Ricardo Azevedo Colaço, born in Cascais in 1985 to Mozambican parents, raps and sings. In 2024 his fifth album, Carta de Alforria (the paper that set a slave free), became the most streamed album by a Portuguese artist in a single day on Spotify. He then sold out two concerts at Lisbon's MEO Arena in early 2025. Portuguese Wikipedia counts him among the most successful Portuguese artists of the 2020s.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCmnGphzR3J2LCpB9PPRFjiQ"],
+      sources: [["Portuguese Wikipedia", "https://pt.wikipedia.org/wiki/Plut%C3%B3nio_(rapper)"], ["Wikipedia", "https://en.wikipedia.org/wiki/Plut%C3%B3nio"]],
+      songs: [["tIxS_SYGBhE", "Somos Iguais", "We are the same"], ["2bLrQ8hnwx8", "Meu Deus", "My God"], ["6uiiG7M5Ea4", "1 de Abril", "April 1st"], ["LdaS7-Qza0Y", "Dramas & Dilemas", "Dramas and dilemmas"], ["lsBmNKMTrtw", "Interestelar", "Interstellar"], ["_sCo_t0Y8ts", "Carta De Alforria", "Letter of freedom"], ["1ZCRht684Oo", "Conversas", "Conversations"]] },
     { name: "Bárbara Bandeira", year: 2022,
       why: "\"Como Tu\" (Like you), a duet with Ivandro from 2022. By early 2025 it was nine times platinum, with tens of millions of views.",
       who: "Born in Azeitão in 2001, daughter of the singer Rui Bandeira, who sang for Portugal at Eurovision in 1999, and a Brazilian dance teacher. She was on a children's talent show at nine and on The Voice Kids at 13, and began making records at 14. In 2023 she opened Coldplay's four concerts in Coimbra, and she has twice won best Portuguese act at the MTV Europe Music Awards.",
@@ -197,13 +203,7 @@ Object.assign(CONTENT.stations, {
       who: "Joaquim Ivandro Paulo was born in Benguela, Angola, in 1997. He tried two TV talent shows in Portugal, in 2015 and 2017, and was out before the finals; his songs took off on social media instead. In 2022 he was the most streamed Portuguese artist on Spotify in Portugal, made \"Como Tu\" with Bárbara Bandeira and played his first concert in Angola, the country he was born in. His first album, Trovador (Troubadour), came out in 2024.",
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCKqblVijM6tlIY0v4L-PU3w"],
       sources: [["Portuguese Wikipedia", "https://pt.wikipedia.org/wiki/Ivandro"]],
-      songs: [["PUtNnf1yZ-A", "Lua", "Moon"], ["B7IZMb7VOtU", "Chakras", "with Julinho KSD"], ["Vr1VJYN8-FE", "Moça", "Girl"], ["wqKlaeHmoyM", "Barco", "Boat, with Bispo"], ["kg1YQIUw4tE", "Mais Velho", "Elder"], ["5CsK5FaAARI", "Trovador", "Troubadour"], ["qE-V4pgg2Pg", "Equilíbrio", "Balance, with Slow J"]] },
-    { name: "Da Weasel", year: 2004,
-      why: "\"Re-Tratamento\" (Re-treatment), first single from Re-Definições (2004). It took them into the mainstream and won song of the year at Portugal's Golden Globes.",
-      who: "A hip-hop band born in 1993 in the Nobre brothers' bedroom in Almada, rapping in English at first, with Dead Kennedys, Iron Maiden and Public Enemy as models. Unusually for rap, they played as a full live band. The DJ Yen Sung was an early backing singer. They stopped in 2010, came back in 2022 at the NOS Alive festival, and won a Golden Globe for that show.",
-      channel: ["YouTube channel (automatic)", "https://www.youtube.com/channel/UC3d_07vDu6DvRsimI1iNhXQ"],
-      sources: [["Portuguese Wikipedia", "https://pt.wikipedia.org/wiki/Da_Weasel"], ["Wikipedia", "https://en.wikipedia.org/wiki/Da_Weasel"]],
-      songs: [["langBiTd0LA", "Re-Tratamento", "Re-treatment"], ["kfGjElgd1_g", "Dialectos de Ternura", "Dialects of tenderness"], ["W8eiCS3vB1M", "Casa (Vem Fazer de Conta)", "House (come and pretend)"], ["ASNlga0d3t0", "Força (Uma Página de História)", "Strength (a page of history)"], ["gdqc_Q0TRBo", "Toda a Gente", "Everybody"], ["yxLDzHGPxnc", "Tás na Boa", ""], ["qKGm3jUnasg", "Toque Toque", ""]] }
+      songs: [["PUtNnf1yZ-A", "Lua", "Moon"], ["B7IZMb7VOtU", "Chakras", "with Julinho KSD"], ["Vr1VJYN8-FE", "Moça", "Girl"], ["wqKlaeHmoyM", "Barco", "Boat, with Bispo"], ["kg1YQIUw4tE", "Mais Velho", "Elder"], ["5CsK5FaAARI", "Trovador", "Troubadour"], ["qE-V4pgg2Pg", "Equilíbrio", "Balance, with Slow J"]] }
   ],
 
   "portugal-electronic": [

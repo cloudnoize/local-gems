@@ -1,4 +1,4 @@
-// morocco. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Morocco. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "morocco-rock": [
     { name: "Hoba Hoba Spirit",
@@ -130,6 +130,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCrxhKhYl9OTW_ARPvmqvnXQ"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/L'Morphine"]],
       songs: [["x_Oz5OBSYEk", "Lmorphiniya 17", ""], ["kSXt_zQn9Yc", "Sucré Salé", "Sweet and salty"], ["DU7i9jeQ9js", "We9tna", "Our time"], ["VDo2Bo10PQY", "Dragon", ""], ["2C9BEfwU60E", "Gourou", "Guru"], ["H5s5V2PZS4o", "Veto", ""], ["daGpTlirY0I", "Passé simple", ""]] },
+    { name: "سعد لمجرد", latin: "Saad Lamjarred", year: 2015,
+      why: "\"LM3ALLEM\" (The master), sung in Moroccan Darija. Its video passed a billion views, the most watched Arabic music video on YouTube.",
+      who: "Born in Rabat in 1985, the son of the singer Bachir Abdou and the actress Nezha Regragui. He came second on the Arab TV talent show SuperStar in 2007 and was the first to make pop in Moroccan dialect, long thought too hard to follow in the Middle East, a hit across the Arab world. French courts convicted him of aggravated rape in Paris in 2023 (ten years on appeal in 2026) and of a 2018 rape in the Var in 2026, which he has appealed.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UC9hJ5XcjHXYjwDOqrlQUuow"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Saad_Lamjarred"], ["French Wikipedia", "https://fr.wikipedia.org/wiki/Saad_Lamjarred"], ["Arabic Wikipedia", "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF"], ["TelQuel, Saad Lamjarred condamné en appel à 10 ans de réclusion pour viol à Paris (2026)", "https://telquel.ma/instant-t/2026/09/26/saad-lamjarred-condamne-en-appel-a-10-ans-de-reclusion-pour-viol-a-paris_2010067/"]],
+      songs: [["_Fwf45pIAtM", "لمعلم", "The master"], ["ucNF2GHhk2k", "انا ماشي ساهل", "I'm not easy"], ["ZulwKDO-6B4", "غلطانة", "You're wrong"], ["6tVcbbMcVuw", "مال حبيبي مالو", "What's wrong with my darling"], ["lhnmVSB-Rxc", "غزالي", "My gazelle"], ["fMA_fyqPeEg", "سالينا سالينا", ""]] },
     { name: "منال", latin: "Manal",
       why: "\"NTA\", \"You\", one of the big songs of the singer Spotify chose as a face of new Moroccan pop.",
       who: "Manal Benchlikha, born in 1993, grew up in Marrakesh and studied business while posting covers on YouTube. In 2017 she was one of the first Moroccan artists to sign with a major label in the Arab world. In 2018 \"Taj\" (\"Crown\"), a rap song whose video mocks the harassment of women, caused a buzz. In 2022 she sang on \"Light the Sky\", a song for the football World Cup in Qatar.",
@@ -175,13 +181,7 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCT1V9yrD20tpY39d-cnAU1g"],
       sources: [["DimaTOP, top 10 Moroccan rap albums, voted by 300+ insiders", "https://dimatopmagazine.com/top10-list/top-10-moroccan-rap-albums/"]],
       tips: [["DimaTOP, top 10 Moroccan rap albums, voted by 300+ insiders", "https://dimatopmagazine.com/top10-list/top-10-moroccan-rap-albums/", "\"earning an impressive 8.3/10 score from DimaTOP and a \\\"timeless classic\\\" designation\""]],
-      songs: [["5KD3CdIHENw", "3310", ""], ["V-AFAo13-04", "Ey Ey Ey", ""], ["Vo9mccXTVlE", "Stylo", ""], ["bb8VqPozIU4", "Sacrifice", ""], ["wkMvkdH2G7U", "Games", "with ElGrandeToto"], ["iMQYRyu4rhw", "Karma", ""], ["8xL9gO_k9_U", "Black", ""]] },
-    { name: "Dizzy DROS", year: 2023,
-      why: "\"M3a L3echrane\" (2023), a video full of impressions of public figures, with sharp political and social jabs.",
-      who: "Omar Souhaili, born in Casablanca in 1989, grew up in Bine El-Mdoune. DROS stands for Da Rhymes Of Streets. His first album, 3azzy 3ando Stylo (2013), about young city life, is voted one of the best in Moroccan rap. In 2019 his answer to Don Bigg, \"Moutanabbi\", passed a million views in a day. He also voiced a character in the video game Disco Elysium.",
-      channel: ["YouTube channel", "https://www.youtube.com/channel/UCy3aXKl3MmWXGj2mmxT9AsA"],
-      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Dizzy_DROS"], ["Arabic Wikipedia", "https://ar.wikipedia.org/wiki/%D8%AF%D9%8A%D8%B2%D9%8A_%D8%AF%D8%B1%D9%88%D8%B3"], ["DimaTOP, top 10 Moroccan rap albums, voted by 300+ insiders", "https://dimatopmagazine.com/top10-list/top-10-moroccan-rap-albums/"]],
-      songs: [["Nlw6a-qhKEI", "M3a L3echrane", ""], ["kNU350b8Q_A", "Cazafonia", ""], ["r-NvQEIvDso", "Moutanabbi", "Al-Mutanabbi"], ["F74mo1A0MNA", "Sality Wla Ba9i", ""], ["QLycZyG_xGA", "Nota", ""], ["uZOhUFCrPzQ", "Moul Ballon", ""], ["HCnOaO7QOE4", "Lamara", "with Inkonnu"]] }
+      songs: [["5KD3CdIHENw", "3310", ""], ["V-AFAo13-04", "Ey Ey Ey", ""], ["Vo9mccXTVlE", "Stylo", ""], ["bb8VqPozIU4", "Sacrifice", ""], ["wkMvkdH2G7U", "Games", "with ElGrandeToto"], ["iMQYRyu4rhw", "Karma", ""], ["8xL9gO_k9_U", "Black", ""]] }
   ],
 
   "morocco-electronic": [

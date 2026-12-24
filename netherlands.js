@@ -1,4 +1,4 @@
-// netherlands. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Netherlands. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "netherlands-rock": [
     { name: "De Dijk",
@@ -146,6 +146,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCPkhqfVHZMrUZ9FEhODaXxQ"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Suzan_%26_Freek"], ["Dutch Wikipedia", "https://nl.wikipedia.org/wiki/Suzan_%26_Freek"]],
       songs: [["nBmhCIW7KCA", "Als Het Avond Is", "When it is evening"], ["keYF1D0LVQk", "Blauwe Dag", "Blue day"], ["MlBQ8-B99iw", "Goud", "Gold"], ["9Ycl5xtHzxo", "De Overkant", "The other side; with Snelle"], ["F9yNtEVAyWo", "Onderweg Naar Later", "On the way to later"], ["8Hl-JjawaA0", "Honderd Keer", "A hundred times"], ["YRYRM8IAFR0", "Weg Van Jou", ""]] },
+    { name: "Frenna", year: 2018,
+      why: "\"Verleden Tijd\" (Past tense), with Lil Kleine: it broke the Dutch record for Spotify streams on a first day and spent six weeks at number one.",
+      who: "Francis Edusei, born in The Hague in 1991, of Ghanaian descent. He started in the rap group SFB, four friends who freestyled in the car and made up their choruses the same way. By the end of 2019 he was the most streamed Dutch artist on Spotify. In 2016 he was convicted in Suriname of sex with an underage girl and of sharing a video of it online; his custody before trial was longer than the sentence.",
+      channel: ["YouTube channel (automatic)", "https://www.youtube.com/channel/UCiBLVMuiqkuM8TzltIEekiA"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Frenna"], ["Dutch Wikipedia", "https://nl.wikipedia.org/wiki/Frenna"], ["ANP via Welingelichte Kringen, Celstraf Frenna was koning onbekend (2024)", "https://www.welingelichtekringen.nl/samenleving/celstraf-frenna-was-koning-onbekend-onacceptabel-maar-gestraft"]],
+      songs: [["x4sMrc0p70k", "Verleden Tijd", "Past tense, with Lil Kleine"], ["4JEDPCBHOps", "Achtbaan", "Rollercoaster"], ["HSsb1f5byqA", "Only You", "with Philly Moré"], ["zHHbRbrqDJY", "Pretty Girls", ""], ["J2ehMsHHtK0", "ZAAZAA", "with Shallipopi"], ["Jt8mvodh2rY", "My Love", ""]] },
     { name: "De Jeugd van Tegenwoordig", year: 2005,
       why: "\"Watskeburt?!\" (2005), named after an Amsterdam slang word for roughly \"what's happening?\". Radio found it, and within weeks it was a number one.",
       who: "An Amsterdam hip hop group: the producer Bas Bron with the rappers Vjèze Fur, Faberyayo and Willie Wartaal, known for jokes, wordplay and words they make up. The name means \"Kids these days\" and came from a T-shirt worn by a member's brother; it was ironic, since they were already in their twenties. At the start they told the press tall tales, like finding the lyrics of their first hit in the subway.",
@@ -158,6 +164,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UC1UpMwmB1UlqJXC9nRwQ4Rg"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Roxy_Dekker"], ["Dutch Wikipedia", "https://nl.wikipedia.org/wiki/Roxy_Dekker"]],
       songs: [["AsWcssoECUE", "Sugardaddy", ""], ["zhWMnQijR8I", "Satisfyer", ""], ["52u4NREAkDU", "Ga Dan!", "Go on then!"], ["qAaSNkTWSw8", "Anne-Fleur Vakantie", "Anne-Fleur holiday"], ["0iHRKJ2EmvE", "Gaan We Weg?", "Are we leaving?; with Ronnie Flex"], ["-zusRk7qwZE", "Jouw Idee", "Your idea"], ["Ekx43PWVuU8", "SUPERSTAR", ""]] },
+    { name: "Broederliefde", year: 2016,
+      why: "\"Jungle\", the most-streamed song in the Netherlands on Spotify in 2016.",
+      who: "Five rappers from the Spangen district of Rotterdam, old football friends with roots in Cape Verde, the Dominican Republic and Curaçao; the name means brotherly love. In 2016 their Hard Work Pays Off 2 stayed at number one longer than any album in 13 years. For a TV show they recorded \"Kom dichterbij me\" (Come closer to me) with the singer Jan Smit.",
+      channel: ["YouTube channel (automatic)", "https://www.youtube.com/channel/UCjs8F5640OFZQKK8xaTHf7Q"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Broederliefde"], ["Dutch Wikipedia", "https://nl.wikipedia.org/wiki/Broederliefde"]],
+      songs: [["Lqzl7XMgKMc", "Jungle", ""], ["PjOsnE0GIKo", "Mi No Lob", ""], ["eNJ5uhDvOCo", "Officieel", "Official"], ["AIvRuIABGKQ", "Proost", "Cheers"], ["RJmHtM6Fg7U", "#JM", ""], ["ZMhTEtAIjGk", "Qu'est Qu'il Ya", ""], ["w0C9sBe98rc", "Brasa Mi", ""]] },
     { name: "Snelle", year: 2019,
       why: "\"Reünie\" (Reunion), his first number one, in 2019. It is about the bullying he took as a child for his cleft lip.",
       who: "Lars Bos, born in 1995 and from Gorssel, in Gelderland. He took the name Snelle, \"the fast one\", because he gets drunk quickly. In 2020 he recorded \"17 miljoen mensen\" (17 million people) with Davina Michelle in an empty Rotterdam Ahoy at the start of the pandemic; at 1 minute 47 it is the shortest number one in Dutch history. His duet \"Blijven slapen\" with Maan spent ten weeks at number one.",

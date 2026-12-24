@@ -1,4 +1,4 @@
-// indonesia. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Indonesia. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "indonesia-rock": [
     { name: "Slank", year: 2004,
@@ -182,12 +182,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UC6CRezCe1QhJfNpdTOXx5Sg"],
       sources: [["Indonesian Wikipedia", "https://id.wikipedia.org/wiki/Raim_Laode"], ["Antara, Komang tells the story of Raim Laode and his wife (2025)", "https://babel.antaranews.com/berita/474569/komang-angkat-kisah-perjuangan-raim-laode-dan-istrinya"]],
       songs: [["vl_3mZx88zw", "Komang", ""], ["mJE0ROBWPvY", "Lesung Pipi", "Dimples"], ["awWKxGftWh4", "Dunia Yang Nanti", "The world to come"], ["9WHWkEJLKJM", "IQRO'", "Read"], ["jmvX6XyvCy0", "Bersenja Gurau", "Joking at dusk"]] },
-    { name: "Happy Asmara", year: 2019,
-      why: "\"Tak Ikhlasno\" (I let you go), her first hit, from 2019, which spread across Java, above all East Java.",
-      who: "Heppy Rismanda Hendranata was born in 1999 near Kediri, East Java. She sang at weddings, festivals and as a sinden, the singer in a shadow puppet show, and fronted a local indie band in punk clothes, before her own Javanese songs took off. She sings koplo, a fast, drum-driven East Java style of dangdut, and the press calls her \"The Queen of Ambyar\", ambyar being Javanese for shattered.",
-      channel: ["YouTube channel", "https://www.youtube.com/channel/UCqcH6VSGv95siQHyKhyqVhQ"],
-      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Happy_Asmara"], ["Indonesian Wikipedia", "https://id.wikipedia.org/wiki/Happy_Asmara"], ["Detik Jatim, nine famous dangdut singers from East Java", "https://www.detik.com/jatim/berita/d-6252259/9-pedangdut-terkenal-asal-jawa-timur-idolamu-yang-mana-rek"], ["Wikipedia", "https://en.wikipedia.org/wiki/Koplo"]],
-      songs: [["E3dZs0kJ4w4", "Tak Ikhlasno", "I let you go"], ["uc63QU-k1yA", "Kembang Wangi", "Fragrant flower"], ["S-pDTsEhg4M", "Wes Tatas", "It's over"], ["Nt3qWVkvelw", "Balik Kanan Wae", "Just turn around"], ["0r_qR-wOjq0", "Semata Karenamu", "Only because of you"], ["xEIGvcibxeA", "Salah", "Wrong"]] },
+    { name: "Juicy Luicy", year: 2020,
+      why: "\"Lantas\" (So then), from 2020. In 2022 it made them the first Indonesian band to pass 100 million plays on Spotify.",
+      who: "A pop and R&B band from Bandung, started in 2010 by the siblings Denis and Julian, who first sang at friends' birthday parties. The name comes from the film 50 First Dates: its heroine Lucy has juicy lips. Their album Sentimental was sold on CD in KFC restaurants and sold 600,000 copies in a year. In 2024 their song \"Sialan\" topped Indonesia's Top 200 chart and they reached number one among the country's artists for the first time.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCbctSuCowVV5nyQqlHSY9ZA"],
+      sources: [["Indonesian Wikipedia", "https://id.wikipedia.org/wiki/Juicy_Luicy"]],
+      songs: [["pagiHshKe_0", "Lantas", "So then"], ["aN7LR5Yem-8", "Tampar", "Slap"], ["Ki4suUlzDWw", "Tanpa Tergesa", "Without hurry"], ["Q-FaATfcWac", "Bukan Orangnya", "Not the one"], ["eLXHX9GYCKk", "Asing", "Strangers"], ["YCLJz0TANaA", "Lampu Kuning", "Yellow light"]] },
     { name: "Lyodra",
       why: "\"Pesan Terakhir\" (Last message), the song that won her best new Asian artist for Indonesia at the 2021 MAMA Awards; her most watched video.",
       who: "Lyodra Margareta Ginting was born in Medan in 2003 and sang in local contests from the age of four. She taught herself the whistle register, the highest range of the voice, and hurt her vocal cords practising it. In 2017 she won her age group at Sanremo Junior in Italy, and at 16 she became the youngest winner of Indonesian Idol.",
