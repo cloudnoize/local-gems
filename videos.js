@@ -296,6 +296,18 @@ const VIDEOS = {
     {"title": "Santiago downtown", "video": "f7kZ_22pPic", "start": 20, "by": "Joy4walk", "light": "day"},
     {"title": "Carretera Austral, the whole road", "video": "7P7U7J-EEZg", "start": 120, "by": "The Roadtrip Archive", "light": "day"},
   ],
+  newzealand: [
+    {"title": "Wellington", "video": "0H5xbuUe8a0", "start": 30, "by": "FernzDrive", "light": "day"},
+    {"title": "Auckland by night: CBD to Ponsonby", "video": "TWgvQHgi0ZU", "start": 60, "by": "Lonely Southern Hemisphere孤单南半球", "light": "night"},
+    {"title": "Milford Road", "video": "i5fqV9Ddg3s", "start": 120, "by": "Dashcam Roadshow", "light": "day"},
+    {"title": "Lake Pukaki to Aoraki/Mount Cook", "video": "iU7oi368Rr4", "start": 60, "by": "Loctus", "light": "dusk"},
+    {"title": "Queenstown to Glenorchy", "video": "fIM7TQr0Auw", "start": 90, "by": "Dashcam Roadshow", "light": "day"},
+    {"title": "Haast Pass", "video": "eAiL_bhqDtk", "start": 2400, "by": "Dashcam Roadshow", "light": "day"},
+    {"title": "Lindis Pass", "video": "NUcTaW12qS4", "start": 10, "by": "LaoPTongXue", "light": "day"},
+    {"title": "Wellington: around the harbour", "video": "zWzEVnTc1JU", "start": 30, "by": "Driving and Filming", "light": "day"},
+    {"title": "Kaikōura coast", "video": "hHUvgwbgCtQ", "start": 30, "by": "Two Lanes North", "light": "day"},
+    {"title": "Great Coast Road", "video": "31poS6rcCzc", "start": 300, "by": "Sigis Travel Videos", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -503,5 +515,13 @@ const DRONES = {
     {"title": "Carretera Austral", "video": "g4Kw-lrS7Hk", "start": 10, "by": "Carlos Valera", "light": "day"},
     {"title": "Torres del Paine", "video": "Sf6erEfBiz8", "start": 5, "by": "Tom Trips", "light": "day"},
     {"title": "Santiago", "video": "bYQ_a8JnREw", "start": 8, "by": "MTI Aerials", "light": "day"},
+  ],
+  newzealand: [
+    {"title": "Wellington", "video": "LB_aN56haNg", "start": 8, "by": "Drone Travel", "light": "day"},
+    {"title": "Auckland", "video": "LdjJWYf6dbc", "start": 10, "by": "Exploropia", "light": "day"},
+    {"title": "Aoraki/Mount Cook", "video": "_2PuBMRXq3A", "start": 5, "by": "CoronaViking", "light": "day"},
+    {"title": "Milford Sound", "video": "Lo_bnnL169c", "start": 10, "by": "Amazing Places on Our Planet", "light": "day"},
+    {"title": "Queenstown and Lake Wakatipu", "video": "SuZC7cfXl_k", "start": 5, "by": "Birds Lenses", "light": "day"},
+    {"title": "Auckland: the Sky Tower and the harbour", "video": "kYC6lbGIsFM", "start": 5, "by": "AV FLY", "light": "day"},
   ],
 };

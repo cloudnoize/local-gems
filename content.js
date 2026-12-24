@@ -47,6 +47,8 @@ const CONTENT = {
       local: "Chaabi, gnawa, aita and Amazigh songs" },
     { id: "netherlands", name: "Netherlands", native: "Nederland", lon: 5.3, lat: 52.2, color: "#ff9a3c", lift: .062, size: [1.2, 2.2], grab: 3, reach: 2,
       local: "Levenslied, dialect rock, Frisian songs and kaseko" },
+    { id: "newzealand", name: "New Zealand", native: "Aotearoa", lon: 172.5, lat: -41.5, color: "#3fd0c9", lift: .055, size: [1.01, 1.3], grab: 4.5, reach: 7,
+      local: "Waiata, Polynesian pop and Pacific reggae" },
     { id: "nigeria", name: "Nigeria", native: "Nigeria", lon: 8.7, lat: 9.1, color: "#3ee08f", lift: .055, size: [1.01, 1.3], grab: 5, reach: 7,
       local: "Fuji, jùjú, apala, highlife and Hausa praise songs" },
     { id: "norway", name: "Norway", native: "Norge", lon: 14, lat: 64.5, color: "#b99aff", lift: .055, size: [1.01, 1.25], grab: 3.5, reach: 7,
