@@ -284,6 +284,18 @@ const VIDEOS = {
     {"title": "Gondar to the Simien Mountains", "video": "voYF0oE8btI", "start": 30, "by": "Miez Production", "light": "day"},
     {"title": "Lalibela", "video": "k0-K2Ob0ZYE", "start": 5, "by": "Egon Wegh", "light": "day"},
   ],
+  chile: [
+    {"title": "Santiago at sunset", "video": "g63DvTXrk_E", "start": 60, "by": "J Utah", "light": "dusk"},
+    {"title": "Valparaíso to Viña del Mar", "video": "g_d2m9niuGY", "start": 30, "by": "Seven Ways", "light": "day"},
+    {"title": "Atacama: Calama to San Pedro", "video": "NA-XFSizPk0", "start": 30, "by": "rushinroulette", "light": "day"},
+    {"title": "Carretera Austral from Cerro Castillo", "video": "887N7TIaR-4", "start": 120, "by": "MG Sea & Land", "light": "day"},
+    {"title": "Los Caracoles: up to the Andes pass", "video": "TJBMlXchtRE", "start": 30, "by": "Seven Ways", "light": "day"},
+    {"title": "Atacama: San Pedro to El Tatio", "video": "DoA27neBSNU", "start": 30, "by": "rushinroulette", "light": "day"},
+    {"title": "Lake District: to Ensenada under Osorno", "video": "HXsqNclrEzc", "start": 60, "by": "Peter T", "light": "day"},
+    {"title": "Santiago: Costanera Norte", "video": "tdiRwCJQYiY", "start": 20, "by": "Seven Ways", "light": "day"},
+    {"title": "Santiago downtown", "video": "f7kZ_22pPic", "start": 20, "by": "Joy4walk", "light": "day"},
+    {"title": "Carretera Austral, the whole road", "video": "7P7U7J-EEZg", "start": 120, "by": "The Roadtrip Archive", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -483,5 +495,13 @@ const DRONES = {
     {"title": "Addis Ababa", "video": "l6Dh7HTUWG0", "start": 5, "by": "Clairmont", "light": "day"},
     {"title": "Lalibela", "video": "wBEuf4XZeuY", "start": 8, "by": "Maleda Media - ማለዳ ሚዲያ", "light": "day"},
     {"title": "Addis Ababa by night", "video": "dnUv9lbqM8g", "start": 5, "by": "DinoLearningWorld", "light": "night"},
+  ],
+  chile: [
+    {"title": "Santiago and the Andes", "video": "yc6qBp23Emc", "start": 5, "by": "Drone Snap", "light": "day"},
+    {"title": "Valparaíso", "video": "xIn5MpFJr6Y", "start": 15, "by": "The TMax Drones", "light": "day"},
+    {"title": "Atacama Desert", "video": "o5JfmFSBDgE", "start": 5, "by": "Nevin Xavier", "light": "day"},
+    {"title": "Carretera Austral", "video": "g4Kw-lrS7Hk", "start": 10, "by": "Carlos Valera", "light": "day"},
+    {"title": "Torres del Paine", "video": "Sf6erEfBiz8", "start": 5, "by": "Tom Trips", "light": "day"},
+    {"title": "Santiago", "video": "bYQ_a8JnREw", "start": 8, "by": "MTI Aerials", "light": "day"},
   ],
 };
