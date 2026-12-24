@@ -7,7 +7,7 @@
 // Opened as a file, the page can't play YouTube. If the site is already on at its address, go there at once, same station.
 if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode: "no-cors" }).then(() => location.replace("http://localhost:8123/" + location.hash), () => {});
 </script>
-<meta name="claude:search" content="A music discovery site shown as a turning globe. Countries with music light up and rise under the pointer; clicking one raises a glass touchscreen radio out of the globe with a living 3D scene of that country, where you choose a genre station and step through a ranked playlist of hard-to-find local artists. Twenty-six countries, from Argentina to Thailand, hold real artists and songs, played from YouTube.">
+<meta name="claude:search" content="A music discovery site shown as a turning globe. Countries with music light up and rise under the pointer; clicking one raises a glass touchscreen radio out of the globe with a living 3D scene of that country, where you choose a genre station and step through a ranked playlist of hard-to-find local artists. Thirty-nine countries, from Argentina to Vietnam, hold real artists and songs, played from YouTube.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Find pieces for your heart in other countries. Spin the globe, pick a country, and hear the artists your feed will never bring you.">
 <!-- the card X, WhatsApp, Facebook and LinkedIn show for a link (2026-12-24) -->
@@ -97,6 +97,9 @@ if (location.protocol === "file:") fetch("http://localhost:8123/tube.js", { mode
 <script src="mali.js"></script>
 <script src="vietnam.js"></script>
 <script src="russia.js"></script>
+<script src="finland.js"></script>
+<script src="denmark.js"></script>
+<script src="iceland.js"></script>
 <script src="globe.js"></script>
 <!-- no 3D drives or scenes (the user, 2026-12-22: "remove the 3d animations"); their files stay in the repository -->
 <script>var CITIES = {}, PLACES = {};</script>
