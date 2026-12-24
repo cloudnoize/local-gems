@@ -1,4 +1,4 @@
-// india. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// India. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "india-rock": [
     { name: "Indian Ocean", year: 2000,
@@ -65,6 +65,12 @@ Object.assign(CONTENT.stations, {
   ],
 
   "india-songwriters": [
+    { name: "अनुव जैन", latin: "Anuv Jain", year: 2018,
+      why: "\"Baarishein\" (Rains), his first recorded song, which he wrote at 17 for a girl he was in love with. It grew slowly into a huge hit.",
+      who: "A songwriter from Ludhiana in Punjab. He lost his father at 17 and had begun writing songs a year earlier, to say what he felt. Most of his songs are just his voice with an acoustic guitar or a ukulele, no drums. \"Husn\" and \"Jo Tum Mere Ho\" both went to number one on Spotify India. He names Joji as his main inspiration.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCafUh796DToiY2U3s7X_WTw"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Anuv_Jain"], ["Hindi Wikipedia", "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5_%E0%A4%9C%E0%A5%88%E0%A4%A8"]],
+      songs: [["PJWemSzExXs", "Baarishein", "Rains"], ["vA86QFrXoho", "Alag Aasmaan", "Different skies"], ["SmaY7RfBgas", "Gul", "Flower"], ["gJLVTKhTnog", "Husn", "Beauty"], ["ilNt2bikxDI", "Jo Tum Mere Ho", "If you were mine"], ["9et5qzuzbQM", "Riha", "Set free"], ["0P3Gt-60yLc", "Mishri", "Sugar candy"]] },
     { name: "Lucky Ali",
       why: "\"O Sanam\" (O beloved), from his first album Sunoh. The song launched his career and the album stayed in the top three of the MTV Asia charts for 60 weeks.",
       who: "One of the faces of Indian pop in the 1990s, born in 1958, the second of the eight children of the Bollywood actor Mehmood. Besides music he has bred horses, worked on an oil rig off Pondicherry and cleaned and sold carpets. Today he lives on a farm outside Bengaluru and believes in growing things organically.",
@@ -89,6 +95,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCmkWj7Sft1lt1VHX43BbAfA"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Jasleen_Royal"]],
       songs: [["_jJZZFPQOvI", "Din Shagna Da", "The day of the wedding rites"], ["BJXl0kO0YC0", "Preet", "Love"], ["7YbfDiCC-qk", "Nit Nit", ""], ["RLzC55ai0eo", "Heeriye", "with Arijit Singh"], ["V7LwfY5U5WI", "Ranjha", ""], ["NW6Dgax2d6I", "Sahiba", ""], ["yG6vKp9SwCo", "Assi Sajna", ""]] },
+    { name: "কবীর সুমন", latin: "Kabir Suman", year: 1992,
+      why: "\"Tomake Chai\" (I want you), the title song of the 1992 album that made him famous across Bengal.",
+      who: "Born Suman Chattopadhyay in 1949. He worked for the Bengali radio of Voice of Germany and then Voice of America, and reported from Nicaragua during its revolution. In 1999 he became a Muslim in protest at the killing of a Christian missionary, and took the name Kabir from a Bengali poet. From 2009 to 2014 he sat in India's parliament.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCCEV8T2-vqAMxQwkc6G--gA"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Kabir_Suman"], ["Bengali Wikipedia", "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%AC%E0%A7%80%E0%A6%B0_%E0%A6%B8%E0%A7%81%E0%A6%AE%E0%A6%A8"]],
+      songs: [["JZ1CReueASQ", "তোমাকে চাই", "I want you"], ["_vP7lB2rOSA", "পেটকাটি চাঁদিয়াল", ""], ["CIsNYA4ZMuo", "জাতিস্মর", "One who remembers past lives"], ["b1Gv0xCcV94", "সাড়া দাও", "Answer me"], ["ca6YMAruqX4", "এ তুমি কেমন তুমি", ""], ["laEt4ee262M", "কে বেশি পাগল", "Who is madder"]] },
     { name: "ਰੱਬੀ ਸ਼ੇਰਗਿੱਲ", latin: "Rabbi Shergill", year: 2004,
       why: "\"Bulla Ki Jana\", a poem by the Punjabi Sufi saint Bulleh Shah set to rock. With only word of mouth and one video, it topped the charts in 2004.",
       who: "A Punjabi singer-songwriter born in 1972. His father was a Sikh preacher, his mother a college principal and a Punjabi poet. After college he had a band called Kaffir and wrote jingles for motorbike ads and a radio station before his first album. The title of his hit means \"I don't know who I am\".",
