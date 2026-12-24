@@ -67,6 +67,8 @@ const CONTENT = {
       local: "Village fiddles and mazurkas" },
     { id: "portugal", name: "Portugal", native: "Portugal", lon: -8.1, lat: 39.6, color: "#6fe36a", lift: .062, size: [1.1, 2], grab: 3, reach: 3,
       local: "Fado, cante alentejano and batuque" },
+    { id: "russia", name: "Russia", native: "Россия", lon: 95, lat: 62, dock: 54, color: "#5ee6a8", lift: .04, size: [1, 1.04], grab: 10, reach: 30,
+      local: "Bard songs, estrada, chanson and folk song" },
     { id: "southafrica", name: "South Africa", native: "South Africa", lon: 24.7, lat: -28.5, color: "#ffcf3f", lift: .05, size: [1, 1.15], grab: 5.5, reach: 9,
       local: "Maskandi, mbaqanga, kwaito and boeremusiek" },
     { id: "korea", name: "South Korea", native: "대한민국", lon: 127.8, lat: 36.3, color: "#7ee6ff", lift: .062, size: [1.1, 1.8], grab: 4, reach: 3,

@@ -363,6 +363,18 @@ const VIDEOS = {
     {"title": "Ha Long: Bai Chay coast road", "video": "nYV4Wj4KjE0", "start": 20, "by": "Raw Hanoi Sounds", "light": "day"},
     {"title": "Hanoi on a sunny winter day", "video": "6JuxWcAf-wM", "start": 60, "by": "Vietnam Silent Routes", "light": "day"},
   ],
+  russia: [
+    {"title": "Moscow by night: Red Square to Moscow City", "video": "F4VlN7waMJo", "start": 60, "by": "Livingstone in Russia", "light": "night"},
+    {"title": "St Petersburg by night: to the Strelka", "video": "w24CQ6oD_1w", "start": 90, "by": "Cozy Night Driving", "light": "night"},
+    {"title": "Moscow: the Kremlin and the Stalin towers", "video": "HFqiwjxpQAU", "start": 30, "by": "RussianPlus", "light": "dusk"},
+    {"title": "St Petersburg: white nights", "video": "YXGRyozRhL8", "start": 120, "by": "CHALÉNBRI - Driving Tour 4K", "light": "day"},
+    {"title": "St Petersburg: canals and Nevsky", "video": "vKD8_m88tuk", "start": 120, "by": "walking4k", "light": "day"},
+    {"title": "Moscow City by night", "video": "Jc0B84fzSxA", "start": 60, "by": "Livingstone in Russia", "light": "night"},
+    {"title": "Moscow: Tverskaya and the Garden Ring", "video": "WxnbGKFjyAA", "start": 60, "by": "Moscow Walks Without Talks", "light": "day"},
+    {"title": "Karelia: Sortavala to Ruskeala", "video": "IhuzunGrCZU", "start": 60, "by": "WalkMode", "light": "dusk"},
+    {"title": "Dagestan: a mountain road", "video": "Ef6oVMs-uI4", "start": 60, "by": "Follow Me To Magic World - Travel channel", "light": "day"},
+    {"title": "Lake Baikal: Listvyanka to Irkutsk", "video": "-enMWfHL0uQ", "start": 20, "by": "Dmitry Shytsko", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -616,5 +628,13 @@ const DRONES = {
     {"title": "Ma Pi Leng Pass", "video": "geHNjSddRms", "start": 10, "by": "Drones and Relaxing Music", "light": "day"},
     {"title": "Ha Long Bay", "video": "h3Uy0-wDqeo", "start": 8, "by": "Drone Snap", "light": "day"},
     {"title": "Ho Chi Minh City by night", "video": "U5oLTFActAA", "start": 10, "by": "Exploropia", "light": "night"},
+  ],
+  russia: [
+    {"title": "Moscow", "video": "vfUrK9pFfUg", "start": 10, "by": "Drone Snap", "light": "day"},
+    {"title": "St Petersburg", "video": "SUff9wXxlfE", "start": 10, "by": "Drone Snap", "light": "day"},
+    {"title": "St Petersburg: white nights", "video": "eMEH6LG9_iQ", "start": 5, "by": "Timelab Pro", "light": "dusk"},
+    {"title": "Moscow at dusk", "video": "S_dfq9rFWAE", "start": 5, "by": "Timelab Pro", "light": "dusk"},
+    {"title": "Lake Baikal", "video": "tlxQGcm3_uk", "start": 10, "by": "Drone Snap", "light": "day"},
+    {"title": "Lake Baikal in winter", "video": "3OLn7XpaxJ0", "start": 8, "by": "Explore The World 4K", "light": "day"},
   ],
 };

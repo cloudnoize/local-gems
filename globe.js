@@ -252,7 +252,7 @@ function makeGlobe(canvas, countries, on) {
       if (fly.t === 1) { const d = fly.done; fly = null; idleFor = 0; if (d) d(); }
     } else if (api.docked) {
       const c = target.c, t = shared.time.value;
-      lon += turn(c.lon - aside - lon) * (1 - Math.exp(-dt * .9)); lat += (c.lat * .6 - lat) * (1 - Math.exp(-dt * .9)); void t;
+      lon += turn(c.lon - aside - lon) * (1 - Math.exp(-dt * .9)); lat += ((c.dock ?? c.lat * .6) - lat) * (1 - Math.exp(-dt * .9)); void t; // dock: the latitude the globe stops at while the window is open (Russia's body is far north)
     } else if (!drag) {
       lon += vLon * dt; lat += vLat * dt; const f = Math.exp(-dt * 2.6); vLon *= f; vLat *= f;
       idleFor += dt;

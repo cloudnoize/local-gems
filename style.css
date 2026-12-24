@@ -372,3 +372,6 @@ dialog::backdrop { background: #06222acc; } dialog h2 { font: 400 28px/1.1 var(-
 }
 @media (max-height: 520px) { .ride .dash { display: contents; } .ride .cockpit { display: none; } .ride .screen { display: contents; } }
 .wheel .rim { stroke: #1b262c; } .wheel .spoke { fill: #1b262c; } .wheel .hub { fill: #162026; } .wheel .edge { stroke: #ffffff1f; }
+
+/* the country's name never gives way to a long place name (Russia on a phone, 2026-12-24) */
+.bar h2 { flex: none; } .bar #where { min-width: 0; flex: 0 1 auto; }
