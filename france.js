@@ -1,6 +1,12 @@
 // France. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "france-rock": [
+    { name: "Noir Désir", year: 2001,
+      why: "\"The wind will carry us\", their most popular song. In 2001 it reached number three in France and number one in Italy.",
+      who: "Two school friends in Bordeaux, Bertrand Cantat and Serge Teyssot-Gay, started the band in 1980. Cantat played no instrument, so he sang. Their label said selling 1,500 copies of the first record would be very good. \"Tostaky\" (1992) made them a leading name of French rock. In 2004 a court in Lithuania convicted Cantat of manslaughter for the death of his partner, the actress Marie Trintignant, and sentenced him to eight years in prison. The band split in 2010.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCi-QBtnQ_pccd3NOwJhqwog"],
+      sources: [["French Wikipedia", "https://fr.wikipedia.org/wiki/Noir_D%C3%A9sir"], ["Wikipedia", "https://en.wikipedia.org/wiki/Noir_D%C3%A9sir"]],
+      songs: [["NrgcRvBJYBE", "Le vent nous portera", "The wind will carry us"], ["by1RRP9wa_Y", "L'homme pressé", "The man in a hurry"], ["65ifb1Sj6sY", "Aux sombres héros de l'amer", "To the dark heroes of the bitter sea"], ["EPMqeEElqik", "Tostaky", ""], ["61WDzXefQcU", "Comme elle vient", "As it comes"], ["BFQLqbZpOOQ", "À ton étoile", "To your star"], ["r02plQXUQXk", "Lost", ""]] },
     { name: "Téléphone", year: 1984,
       why: "\"Another world\", the title song of their last album. It became a hit at the end of 1984 and stayed in the French chart for 25 weeks in a row.",
       who: "In 1976 Jean-Louis Aubert and Richard Kolinka had a concert booked in Paris and no band. They found two friends just in time, meaning to split up after that night, and stayed together for ten years. They sang rock in French in the spirit of The Rolling Stones, and later opened for them. Their free concert in a metro station blocked the whole line. From 2015 to 2017 three of them toured again as Les Insus, without the bass player Corine Marienneau.",
@@ -59,13 +65,7 @@ Object.assign(CONTENT.stations, {
       who: "A Paris punk band that began as a singer, a guitarist and a drum machine nicknamed Dédé. In 1983 they played a farewell concert, and it only got them going. Soon there were masks, clown noses, acrobats and a fire-eater on stage. For a big Paris show they insisted on tickets at 50 francs at most, in protest at high prices. Their chant against the far right became famous. They split in 1989 and returned from 2003 to 2006. The singer became a historian.",
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCTKfJgHlxmdqlRciQ7Ww1rA"],
       sources: [["French Wikipedia", "https://fr.wikipedia.org/wiki/B%C3%A9rurier_noir"], ["Wikipedia", "https://en.wikipedia.org/wiki/B%C3%A9rurier_Noir"]],
-      songs: [["z1zfRh0eNn4", "Salut à toi", "Greetings to you"], ["ZJ5YOxwY8tI", "Porcherie", "Pigsty"], ["GclDwwl_w-o", "Vivre libre ou mourir", "Live free or die"], ["g0IvyoymA9Q", "Vive le feu", "Long live fire"], ["1FKedj-ryAY", "S.O.S.", ""], ["8LGliBxcSAE", "Et hop !", ""], ["bQTpMPQLtgQ", "Le renard", "The fox"]] },
-    { name: "Ange", year: 1974,
-      why: "The title song of their 1974 album, nine minutes long: theatrical, poetic rock inspired by medieval texts and fantasy. The name means \"Beyond delirium\".",
-      who: "Brothers Christian and Francis Décamps, from the east of France, merged their two bands in 1969. Ange made its name with a three-hour opera about a certain General Machin. In 1973 they played to 30,000 people at the Reading festival in England, but singing in French held them back there. A year later Christian broke both heels falling on stage. The injury followed him for life: in 2025, at 78, he gave up concerts, and now his son Tristan sings up front.",
-      channel: ["YouTube channel (automatic)", "https://www.youtube.com/channel/UCZWPOW57NEmIA4-BAlCPU8A"],
-      sources: [["French Wikipedia", "https://fr.wikipedia.org/wiki/Ange_(groupe)"], ["Wikipedia", "https://en.wikipedia.org/wiki/Ange_(band)"]],
-      songs: [["I4F6SrdsaGA", "Au-delà du délire", "Beyond delirium"], ["RSC-MvXW7Y4", "Godevin le vilain", ""], ["6WbhYY5x4KQ", "Les longues nuits d'Isaac", "Isaac's long nights"], ["YWv-80Hxpb4", "Fils de lumière", "Son of light"], ["JC2btPa9yHA", "Si j'étais le messie", "If I were the messiah"], ["InzaLlEBNYc", "Ces gens-là", "Those people, a Jacques Brel song"], ["MQqs0tQ1ETA", "Sur la trace des fées", "On the trail of the fairies"]] }
+      songs: [["z1zfRh0eNn4", "Salut à toi", "Greetings to you"], ["ZJ5YOxwY8tI", "Porcherie", "Pigsty"], ["GclDwwl_w-o", "Vivre libre ou mourir", "Live free or die"], ["g0IvyoymA9Q", "Vive le feu", "Long live fire"], ["1FKedj-ryAY", "S.O.S.", ""], ["8LGliBxcSAE", "Et hop !", ""], ["bQTpMPQLtgQ", "Le renard", "The fox"]] }
   ],
 
   "france-songwriters": [
@@ -171,6 +171,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCEnFzIYw3BrndPCddyQ6c5A"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Orelsan"], ["French Wikipedia", "https://fr.wikipedia.org/wiki/Orelsan"]],
       songs: [["rXF1Si3LEEU", "La quête", "The quest"], ["2bjk26RwjyU", "Basique", "Basic"], ["37StRy0LEbI", "La pluie", "The rain, with Stromae"], ["dq6G2YWoRqA", "Tout va bien", "All is well"], ["oGdhZyS2ozo", "La Terre est ronde", "The Earth is round"], ["wRQEfN8PGYI", "Défaite de famille", "Family defeat"], ["zFknl7OAV0c", "L'odeur de l'essence", "The smell of petrol"]] },
+    { name: "Nekfeu", year: 2015,
+      why: "\"We'll see\", from his first solo album, \"Feu\" (Fire). So many people came to the concert on the day it was released that it had to be called off.",
+      who: "Ken Samaras was born near Nice in 1990, to a father with Greek roots and a mother with Scottish roots, and moved to Paris at eleven. He came up through open mics and rap battles, in groups such as S-Crew and 1995. His stage name is made from his childhood nicknames. In 2019 his third album came out on the same day as a film about how it was made, shown once, in about 200 cinemas. He has sold over 2 million albums.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCvuoyvO5ae3EpxQoLErgR2Q"],
+      sources: [["French Wikipedia", "https://fr.wikipedia.org/wiki/Nekfeu"], ["Wikipedia", "https://en.wikipedia.org/wiki/Nekfeu"]],
+      songs: [["YltjliK0ZeA", "On verra", "We'll see"], ["JndFEKht7co", "Tempête", "Storm"], ["yEyTe-QzyfQ", "Égérie", "Muse"], ["fUElA8dYbto", "Princesse", "Princess, with Nemir"], ["y8ay_H5UBSI", "Martin Eden", ""], ["Z68u6dJqoI0", "Ma dope", "with S.Pri Noir"], ["ViCL1jMZNHc", "Galatée", "Galatea"]] },
     { name: "Theodora", year: 2024,
       why: "Her breakthrough, built on bouyon, a Caribbean dance music. It teases those who mock her lyrics, and on TikTok it became an anthem for being happy with your body.",
       who: "Born in Switzerland in 2003 to Congolese parents in exile, she lived in Greece, Congo and on Réunion Island before France, where she arrived speaking Greek but not yet French. At first the five of them shared a small studio flat. She put out her first single at 15 with her older brother, Jeez Suave, still her main producer, and paid for an early video with money from a job at McDonald's. In 2026 she won four of the French music awards in one night.",
@@ -231,6 +237,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCnrdCEpUwsDKyXxzNRAwEJg"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/DJ_Mehdi"], ["French Wikipedia", "https://fr.wikipedia.org/wiki/DJ_Mehdi"]],
       songs: [["bOyU_OzRXnM", "Signatune", "Thomas Bangalter's edit"], ["slnu6yArwLA", "I Am Somebody", "with Chromeo"], ["5PDoQgXhlF4", "Pocket Piano", ""], ["2_fsjir4e20", "Lucky Boy", "Outlines remix"], ["9XAna5XqqCA", "Tunisia Bambaata", ""], ["5R7COv8jHbY", "Along the Way", ""], ["QbXoFxsFCvE", "Naja", "with Zdar"]] },
+    { name: "Arnaud Rebotini",
+      why: "The title music of Robin Campillo's film \"120 battements par minute\" (120 beats per minute). Its score won him the César for best original music in 2018.",
+      who: "Born in Nancy in 1970, he once played in a death metal band. In 1997 he and Ivan Smagghe, both selling records at the Rough Trade shop in Paris, formed the duo Black Strobe. His solo album \"Music Components\" (2008) was made only on analogue machines, such as the Roland TR-808 drum machine. He is known for his live shows.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCcF4lLqt-f64L4phRBRpzlw"],
+      sources: [["French Wikipedia", "https://fr.wikipedia.org/wiki/Arnaud_Rebotini"], ["Wikipedia", "https://en.wikipedia.org/wiki/Arnaud_Rebotini"]],
+      songs: [["VtuSplByc9U", "120 battements par minute", "120 beats per minute"], ["XXVcP1lifwE", "Personal Dictator", ""], ["Ow6Xxk5FYCs", "All You Need Is Techno", ""], ["14fvGc3Zyds", "Another Time, Another Place", ""], ["h59T7DEQYCY", "12345678", "with Christian Zanési"], ["KiDvcOjNFYU", "Shiny Black Leather", ""]] },
     { name: "Flavien Berger", year: 2015,
       why: "Dreamy, playful electronic songs, with the sea never far away.",
       who: "Flavien Berger was born in Paris in 1986. He made his first music on a PlayStation, with a game called Music 2000, and later studied sound design. La fête noire is from his first album, Léviathan. Two more followed, and together the three play with past, present and future. He likes to take his time: the title piece of Léviathan lasts almost 16 minutes.",
