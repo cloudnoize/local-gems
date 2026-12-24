@@ -1,4 +1,4 @@
-// nigeria. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Nigeria. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "nigeria-rock": [
     { name: "Majek Fashek", year: 1988,
@@ -68,6 +68,13 @@ Object.assign(CONTENT.stations, {
   ],
 
   "nigeria-songwriters": [
+    { name: "Brymo", year: 2011,
+      why: "\"Ara\" (2011): a slang word that loosely means wonder. He wrote it while his label was pressing him for a single.",
+      who: "Olawale Ashimi grew up in Okokomaiko, Lagos, the only child of a carpenter and a petty trader, and learned to recite the whole Qur'an at an Islamic school. His mother's fuji singing made him want to make music. After a bitter split with his label in 2013 he left the mainstream, and critics hailed two of his next albums.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCuo3nSeDZpkDfTqnBHztKww"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Brymo"], ["Zikoko, the 10 best Nigerian albums of the 2010s", "https://www.zikoko.com/pop/the-10-best-nigerian-albums-of-the-2010s/"]],
+      tips: [["Zikoko, the 10 best Nigerian albums of the 2010s", "https://www.zikoko.com/pop/the-10-best-nigerian-albums-of-the-2010s/", "\"his magnum opus comes in the form of his fourth studio album, Tabula Rasa\""]],
+      songs: [["1_bq1F9hV8g", "Ara", "Wonder"], ["pKOcAzZyrEg", "Heya!", ""], ["n4pS-2P1wiQ", "Fe Mi", ""], ["ucz452rlQrI", "Ọlánrewájú", ""], ["ViSg46mxJRA", "Méjì Méjì", ""], ["IvMJ1WkOCIY", "Alajọ Ṣomolu", ""]] },
     { name: "Johnny Drille", year: 2015,
       why: "\"Wait for Me\" (2015), his debut single, nominated for best alternative song at the Headies, Nigeria's music awards.",
       who: "John Ighodaro grew up in Edo State, the son of a school principal and clergyman, and began singing in his father's church. He studied English and literature in Benin City. In 2015 his cover of a song by Di'Ja caught the ear of Don Jazzy, head of Mavin Records, who signed him in 2017. His songs blend folk, soul and African sounds, and his first album came out in 2021.",
@@ -81,6 +88,13 @@ Object.assign(CONTENT.stations, {
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Onyeka_Onwenu"], ["Daily Trust, greatest Nigerian songs of all time", "https://dailytrust.com/greatest-nigerian-songs-of-all-time/"]],
       tips: [["Daily Trust, greatest Nigerian songs of all time", "https://dailytrust.com/greatest-nigerian-songs-of-all-time/", "\"“One Love” is a soulful melody that has become a classic in Nigerian music history.\""]],
       songs: [["5QkeHOllD5c", "One Love", ""], ["PZXLH29oFL0", "Wait for Me", "with King Sunny Adé"], ["Z0b6C7Lzq2o", "You and I", ""], ["aT3t2Te3jes", "Ekwe", ""], ["UdJESqCK2Qo", "Iyogogo", ""], ["G2ZMqdHn_wo", "Onye Bu Nwannem", ""]] },
+    { name: "Simi", year: 2017,
+      why: "\"Joromi\" (2017), a love song from her album Simisola, which Zikoko counts among the ten best Nigerian albums of the 2010s.",
+      who: "Simisola Ogunleye was born in 1988 in Ojuelegba, Lagos, the last of four children. She sang in her church choir and wrote her first song at ten. She began in gospel and made her name with \"Tiff\" in 2014. She is also a sound engineer: she mixed and mastered the first album of Adekunle Gold, whom she married in 2019. She runs her own label, Studio Brat.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UC9VQ6w1h8WzqJlxX8OwdYEA"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Simi_(singer)"], ["Zikoko, the 10 best Nigerian albums of the 2010s", "https://www.zikoko.com/pop/the-10-best-nigerian-albums-of-the-2010s/"]],
+      tips: [["Zikoko, the 10 best Nigerian albums of the 2010s", "https://www.zikoko.com/pop/the-10-best-nigerian-albums-of-the-2010s/", "\"Simi is one of Nigeria's greatest songwriters, and her eponymous sophomore album is all the proof you need.\""]],
+      songs: [["sRS8Afj3dOM", "Joromi", ""], ["1mj7N_b1Bc4", "Jamb Question", ""], ["EhQlIgBTp3w", "Logba Logba", ""], ["YEJOxmA8j60", "Duduke", ""], ["I2I_5eraBPo", "By You", "with Adekunle Gold"], ["udnkr-pMRa8", "Woman", ""]] },
     { name: "Chike",
       why: "\"Roju\", by a singer who came second on The Voice Nigeria, left his record label within a year and went his own way.",
       who: "Chike Osebuka, born in 1993 and from Onitsha, studied computer engineering. He reached the top ten of Project Fame West Africa, then came second on the first season of The Voice Nigeria with covers from James Arthur to Bob Marley. In 2017 he left Universal to work on his own, and in 2020 he released his first album during a performance on the Big Brother TV show. He also acts in TV dramas.",
@@ -143,6 +157,12 @@ Object.assign(CONTENT.stations, {
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCGCmhbMffOb80CIF8ACTfBA"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Bnxn"]],
       songs: [["7fhtbd5NxW0", "Gwagwalada", "with Kizz Daniel and Seyi Vibez"], ["PVZykiMB5qQ", "Pray", ""], ["3A3MiNlX6II", "Outside", ""], ["ADsF45DvzaA", "POE", "with Ruger"], ["DxV4Yt1vmg0", "In My Mind", ""], ["PpnlnMq2S3I", "Kenkele", "with Wande Coal"], ["f06lrH0KhJQ", "Pidgin & English", ""]] },
+    { name: "ODUMODUBLVCK", year: 2023,
+      why: "\"Declan Rice\" (2023), released just after a surgery that nearly killed him. Nigerians sang the footballer's name, and Arsenal used the song to announce his signing.",
+      who: "Tochukwu Ojogwu was born in Lagos in 1993 and moved with his family to Abuja at seven; he got the name Odumodu at school there. He mixes Afrobeats with drill and grime, raps in Nigerian Pidgin, and on stage often wears the Okpu Agu, a hat worn by warriors in Igboland. He belongs to the collective Anti World Gangstars, and his mixtape Eziokwu topped Nigeria's album chart.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCyqE49G2TuxKVRN9clEtMiw"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Odumodublvck"]],
+      songs: [["eB7Ayp1kOc8", "Declan Rice", ""], ["pr5YwkazQbw", "Blood on the Dance Floor", "with Bloody Civilian and Wale"], ["fbCWwLQr1BM", "Wotowoto Seasoning", "with Black Sherif"], ["ZKh4Koq0zzo", "Picanto", "with Zlatan and Ecko Miles"], ["SNoS_RauCw8", "Dog Eat Dog II", "with Cruel Santino and Bella Shmurda"], ["RcBHxnu5xOc", "Pity This Boy", "with Victony"]] },
     { name: "Qing Madi", year: 2023,
       why: "\"Ole\" (2023), with BNXN, which spread on TikTok after her first viral hit, \"See Finish\".",
       who: "Chimamanda Chukwuma was born in 2006 and grew up in Benin City, raised with her siblings by her mother; as a child she sang in her church's adult choir. She wrote two songs of her first EP at 14, and \"See Finish\" took off on TikTok when she was 16. In 2024 Apple Music named her in its Rising Class, with Tyla. She has since left her first label and started her own.",
@@ -178,13 +198,7 @@ Object.assign(CONTENT.stations, {
       who: "Oseremen Ukanigbe was born in Ekpoma, Edo State, in 2003 and spent part of his childhood in Warri. At boarding school he joined the music club, which met on Fridays, and got the nickname Mavo there. He put out his first track on his 20th birthday. While his songs topped Nigerian charts he was in his last year of optometry studies. He is known for his unusual slang.",
       channel: ["YouTube channel", "https://www.youtube.com/channel/UCiR-EDBpE0T6HfU2OM5zuEQ"],
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Mavo_(musician)"], ["The FADER, Nigeria's underground scene", "https://www.thefader.com/2026/10/05/nigeria-ug-scene-list-danpapa-gta-scottyolorin"]],
-      songs: [["bYYjCa3Jztw", "Tumo Weto", ""], ["Ut6_veYYRa4", "Escaladizzy", "with Wave$tar"], ["FiWklAVZldY", "Shakabulizzy", ""], ["Sx_mlTy6qQg", "Mofe", ""], ["4zSCEObxOnE", "Money Constant", "with DJ Maphorisa, DJ Tunez and Wizkid"], ["_ttQ4Lb8pHw", "Shooting Star", ""]] },
-    { name: "Zinoleesky",
-      why: "\"Kilofeshe\", a street-pop hit laced with South Africa's amapiano by the producer Niphkeys, from his debut Chrome Eccentric (2020).",
-      who: "Oniyide Azeez was born in Lagos in 2000 and raised in Agege. He started out with freestyle raps and comedy skits online with his childhood friend Lil Frosh, and his videos went viral in 2017. Reports say he turned down a deal with Davido's label to stay independent; in 2019 he signed to Naira Marley's Marlian Records instead.",
-      channel: ["YouTube channel", "https://www.youtube.com/channel/UChIrS2dMwWHj3cWAUv8Tl8Q"],
-      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Zinoleesky"], ["Mixmag, the new age of Nigerian electronic music", "https://mixmag.net/feature/new-age-of-nigeria-electronic-dance-pop-afropop-music-lagos"]],
-      songs: [["_FtuXxKikNk", "Kilofeshe", ""], ["qdo1E-qsCoQ", "Many Things", ""], ["JkeZZytewsg", "Personal", ""], ["gMChLgtZ1J8", "YanYanYan", ""], ["JzY8PQ_WKCw", "Sunny Ade", ""], ["Vv4OfhY23eg", "A1 (Feeling Disorder)", ""]] }
+      songs: [["bYYjCa3Jztw", "Tumo Weto", ""], ["Ut6_veYYRa4", "Escaladizzy", "with Wave$tar"], ["FiWklAVZldY", "Shakabulizzy", ""], ["Sx_mlTy6qQg", "Mofe", ""], ["4zSCEObxOnE", "Money Constant", "with DJ Maphorisa, DJ Tunez and Wizkid"], ["_ttQ4Lb8pHw", "Shooting Star", ""]] }
   ],
 
   "nigeria-electronic": [

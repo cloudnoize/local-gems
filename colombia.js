@@ -1,4 +1,4 @@
-// colombia. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// Colombia. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "colombia-rock": [
     { name: "La Pestilencia",
@@ -145,6 +145,12 @@ Object.assign(CONTENT.stations, {
   ],
 
   "colombia-pop": [
+    { name: "Blessd", year: 2021,
+      why: "\"Medallo\", with Justin Quiles and Lenny Tavárez, the best-known song of his first album, Hecho en Medellín (Made in Medellín): it went to number one in Colombia.",
+      who: "Stiven Mesa Londoño was born in 2000 in Itagüí, next to Medellín. As a teenager in Bogotá he spent a short time in a detention centre for minors after a fight, and went back to Medellín, where he worked at the wholesale market before dawn to pay for studio time. He began as a rapper and turned to reggaeton; by 2026 he had several times been the most streamed Colombian artist on Spotify and Apple Music.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCb164jMdHd94O34bASFbI3Q"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Blessd"], ["Spanish Wikipedia", "https://es.wikipedia.org/wiki/Blessd"]],
+      songs: [["hMhR6T7EEfQ", "Medallo", "with Justin Quiles and Lenny Tavárez"], ["W_JGEniYINM", "Una", "One"], ["mZNQPMUok6Y", "Quien TV (Remix)", "with Ryan Castro"], ["zcw8NlHljF4", "Mírame", "Look at me (with Ovy on the Drums)"], ["CHXzLUzzW5c", "Yogurcito", "Little yoghurt"], ["Lf566pMNCOw", "Amista", "with Ovy on the Drums"], ["--NSkksdvV0", "Window Shopper", ""]] },
     { name: "Ryan Castro",
       why: "\"Jordan\", a hit whose video passed 400 million views: a singer from Medellín who mixes reggaeton with dancehall and reggae.",
       who: "Bryan David Castro Sosa, born in Bello in 1994 and raised in the Pedregal neighbourhood of Medellín. After school, at 17, he sang on city buses to help keep his family. He calls himself \"El Cantante del Ghetto\" (the singer from the ghetto). Years living on Curaçao fed his Caribbean sound, down to words of the island's language, Papiamento, on his album Sendé. In 2026 two of his albums were nominated for the Grammys.",

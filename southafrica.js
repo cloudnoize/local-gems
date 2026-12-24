@@ -1,4 +1,4 @@
-// southafrica. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
+// South Africa. The form is explained at the top of israel.js; tips: who recommends them [label, address, what they say].
 Object.assign(CONTENT.stations, {
   "southafrica-rock": [
     { name: "Springbok Nude Girls",
@@ -239,6 +239,12 @@ Object.assign(CONTENT.stations, {
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Dlala_Thukzin"], ["Music In Africa, the winners of the 31st South African Music Awards", "https://www.musicinafrica.net/node/379172"], ["Afrocritik, the top 50 African music projects of 2025", "https://afrocritik.com/afrocritik-top-50-african-music-projects-of-2025/"]],
       tips: [["Afrocritik, the top 50 African music projects of 2025", "https://afrocritik.com/afrocritik-top-50-african-music-projects-of-2025/", "On Mayvis: \"deep bass lines, rolling percussion, and atmospheric synths\""]],
       songs: [["GYqqye2uwkQ", "Mahlalela", "with Zee Nxumalo, Funky Qla, MK Productions and JayJayy"], ["qX8a8tR90Kg", "iPlan", "with Zaba and Sykes"], ["P-9YFy7GIJo", "Mali", "Money, with Zee Nxumalo and Sykes"], ["mTrxJh34XvM", "Ama Gear", "with Funky Qla, Zee Nxumalo and MK Productions"], ["XkOhhsIH5SY", "Sohlala Sisonke", "with Zeh McGeba and MK Productions"], ["W-ajyDftaCE", "Phuze (Remix)", "with Zaba, Sir Trill, Mpura and Rascoe Kaos"], ["i59MPcNTy0c", "Muthi", "with Kabza De Small, MK Productions, Zeh McGeba and Masuda"]] },
+    { name: "DJ Maphorisa",
+      why: "\"Abantwana Bakho\" (Your children), with Xduppy, Kabza De Small and the singer Nkosazana Daughter: his most played song on Spotify in South Africa.",
+      who: "Themba Sekowe was born in 1987 and grew up in Soshanguve; Maphorisa means \"the police\" in Tsonga. He made his name producing hits for others, such as Uhuru's \"Y-Tjukuta\" and Kwesta's \"Ngud'\", and has worked with Wizkid, Drake and Major Lazer. With Kabza De Small he has made a run of amapiano records, and \"Banyana\", with Tyler ICU, went double platinum. The DJ Myztro is his brother.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCFXyVm03fMlzI4B4sQkDtBA"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/DJ_Maphorisa"]],
+      songs: [["l0AHt0UF3V8", "Abantwana Bakho", "Your children, with Xduppy, Kabza De Small and Nkosazana Daughter"], ["f0PRbO_Afbw", "Izolo", "Yesterday, with Tyler ICU, Madumane, Mpura, Daliwonga and Visca"], ["c-WrCqrrc2I", "Banyana", "with Tyler ICU, Sir Trill, Daliwonga and Kabza De Small"], ["b1wVpFCHeyM", "Midnight Starring", "with Moonchild Sanelly, DJ Tira and Busiswa"], ["oaYJbNkIrNk", "Soweto Baby", "with Wizkid and DJ Buckz"], ["u2V08RBLOdM", "Hello", "Kabza De Small and DJ Maphorisa, with Madumane"]] },
     { name: "Babes Wodumo", year: 2015,
       why: "\"Wololo\", with Mampintsha, released in December 2015: it made her name and was nominated for song of the year at the MTV Africa Music Awards.",
       who: "Bongekile Simelane was born in 1994 in Lamontville, Durban; her father is a bishop. Called the gqom queen, she sang over Durban's raw, heavy club sound, and her first album, Gqom Queen Vol. 1 (2016), went platinum. She sings on \"Redemption\" from Kendrick Lamar's Black Panther album. In 2019 her manager and boyfriend Mampintsha was arrested on suspicion of assaulting her; they married in 2020, and he died in December 2022.",
@@ -309,6 +315,12 @@ Object.assign(CONTENT.stations, {
       sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Sun-El_Musician"], ["Dummy, the 10 best kwaito releases according to Sun-El Musician (2021)", "https://www.dummymag.com/10-best/the-10-best-kwaito-releases-according-to-sun-el-musician/"]],
       tips: [["Dummy, the 10 best kwaito releases according to Sun-El Musician (2021)", "https://www.dummymag.com/10-best/the-10-best-kwaito-releases-according-to-sun-el-musician/", "\"one of South Africa’s most coveted producers and most loved figureheads\""]],
       songs: [["kg-EWtuF-n8", "Akanamali", "with Samthing Soweto"], ["cFr81MqoTKw", "Sonini", "with Simmy and Lelo Kamau"], ["ecbcwjCzppc", "Ubomi Abumanga", "with Msaki"], ["EKaCbh8dqC8", "Into Ingawe", "with Ami Faku"], ["PeBCa2by480", "Bamthathile", "with Mlindo The Vocalist"], ["2sT-vtIOnSc", "Best Friend", "with Msaki"], ["aZkcF5lzN3k", "Higher", "with Simmy"]] },
+    { name: "Oscar Mbo",
+      why: "\"Vuka\" (Wake up), with Jazzworx and Thukuthela: his most played song on Spotify in South Africa.",
+      who: "Oscar Mbongeni Ndlovu was born in Pretoria and grew up in Kriel, Mpumalanga. He makes house with deep house, deep tech, nu jazz, broken beat and lounge in it, and is also known for his podcast, The Ashmed Hour. His first album, Golden Power, came out in 2019; For The Groovists (2020), with Kabza De Small on it, was nominated for best dance album. In 2019 his first tour abroad took him to the club Djoon in Paris.",
+      channel: ["YouTube channel", "https://www.youtube.com/channel/UCoWpksGVscgB3gsz4NbxUFw"],
+      sources: [["Wikipedia", "https://en.wikipedia.org/wiki/Oscar_Mbo"]],
+      songs: [["oxQ16k30e_E", "Vuka", "Wake up, with Jazzworx and Thukuthela"], ["1bFIkEDffuk", "Yes God", "with KG Smallz, Dearson, Mörda and Mhaw Keys"], ["qneZajJXaE4", "Asambeni", "Let's go, with C-Blak"], ["4DJzE61ozVQ", "Ulele", "with C-Blak"], ["MfBrH85sDVU", "Mohigan Sun", "Mörda with Oscar Mbo and Murumba Pitch"], ["h0ZWoovsy8I", "Moya Wami", "with MaWhoo"], ["tUQJA7lScAE", "Fallin", ""]] },
     { name: "Da Capo",
       why: "\"Found You\", one of the songs on his own channel.",
       who: "Nicodimas Mogashoa was born in 1992 and grew up in Seshego, a township of Polokwane. He began as a rapper, then turned to house, inspired by Jimpster and Nick Holder; he left his media studies at the University of Limpopo. His remix of Moneoa's \"Pretty Disaster\" made his name, and Black Coffee's label Soulistic Music signed him. His first album, Indigo Child (2017), went double platinum; his EP Bakone mixes afro house with afro tech and deep house.",
