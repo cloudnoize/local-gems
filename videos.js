@@ -308,6 +308,28 @@ const VIDEOS = {
     {"title": "Kaikōura coast", "video": "hHUvgwbgCtQ", "start": 30, "by": "Two Lanes North", "light": "day"},
     {"title": "Great Coast Road", "video": "31poS6rcCzc", "start": 300, "by": "Sigis Travel Videos", "light": "day"},
   ],
+  drcongo: [
+    {"title": "Kinshasa: Sunday morning", "video": "lBSHYMxkjFw", "start": 30, "by": "KORA MIKORA KOZA TV", "light": "day"},
+    {"title": "Kinshasa: downtown to Maluku", "video": "1MQy9W3KUfY", "start": 60, "by": "Partout Au Pays", "light": "day"},
+    {"title": "Kinshasa: Boulevard du 30 Juin", "video": "pfAe_UFs_nM", "start": 5, "by": "doutube", "light": "day"},
+    {"title": "Kinshasa by night", "video": "Zxri8WtWkpk", "start": 30, "by": "Travel vlogs by Lasarian.", "light": "night"},
+    {"title": "Downtown Kinshasa", "video": "j7xUNMZ_l2w", "start": 5, "by": "Francis Perron", "light": "day"},
+    {"title": "Kinshasa: 25 km across the city", "video": "PHuyOtGbqB4", "start": 120, "by": "Explore with Bertin", "light": "day"},
+    {"title": "The road to Matadi", "video": "IZXjQsn9RXs", "start": 10, "by": "Roads of Kinshasa", "light": "day"},
+    {"title": "Bukavu, South Kivu", "video": "YKj32_IhU_A", "start": 15, "by": "OyeGeo", "light": "day"},
+  ],
+  india: [
+    {"title": "Mumbai at blue hour: the Coastal Road", "video": "XbnZWt7D0-w", "start": 30, "by": "Wander World Unfold", "light": "dusk"},
+    {"title": "Delhi by night", "video": "g-c3K8plBxo", "start": 60, "by": "J Utah", "light": "night"},
+    {"title": "Mumbai by night: Marine Drive to Bandra", "video": "9SUoeRvuzw8", "start": 30, "by": "Roaming Sarathi", "light": "night"},
+    {"title": "Kerala backwaters: Changanassery to Alappuzha", "video": "saN_FQQcsKE", "start": 60, "by": "Road Tour Vision", "light": "day"},
+    {"title": "Munnar hills in the mist", "video": "Y7-sHk1D6AI", "start": 30, "by": "The Indian Ambience", "light": "day"},
+    {"title": "Manali-Leh Highway", "video": "G2KkEIkLIvY", "start": 20, "by": "The Moving Memories", "light": "day"},
+    {"title": "New Delhi at sunset", "video": "QZPqluJA0OY", "start": 60, "by": "J Utah", "light": "dusk"},
+    {"title": "Munnar: through the tea estates", "video": "VRPSzd0Yr50", "start": 30, "by": "The Indian Ambience", "light": "day"},
+    {"title": "Manali to Baralacha La", "video": "8CTPlkBSruw", "start": 3000, "by": "Driving in Superb", "light": "day"},
+    {"title": "Jaipur", "video": "cTO1Yg9gVfw", "start": 60, "by": "Incredible Indian Roads", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -523,5 +545,21 @@ const DRONES = {
     {"title": "Milford Sound", "video": "Lo_bnnL169c", "start": 10, "by": "Amazing Places on Our Planet", "light": "day"},
     {"title": "Queenstown and Lake Wakatipu", "video": "SuZC7cfXl_k", "start": 5, "by": "Birds Lenses", "light": "day"},
     {"title": "Auckland: the Sky Tower and the harbour", "video": "kYC6lbGIsFM", "start": 5, "by": "AV FLY", "light": "day"},
+  ],
+  drcongo: [
+    {"title": "Kinshasa", "video": "qN6FQ7bdOA0", "start": 10, "by": "Tsumbu Umba", "light": "day"},
+    {"title": "Kinshasa at sunset", "video": "zvF-SVypdVU", "start": 10, "by": "African Drone", "light": "dusk"},
+    {"title": "Kinshasa, the megacity", "video": "ZbmEfrFRn9Y", "start": 30, "by": "African Drone", "light": "day"},
+    {"title": "The Congo at Kinshasa", "video": "zHcqDkQzAGE", "start": 5, "by": "Joël Musonda", "light": "day"},
+    {"title": "Kinshasa la belle", "video": "gSkUHQcs494", "start": 15, "by": "L'Ambassadeur du Congo", "light": "day"},
+    {"title": "DR Congo from above", "video": "ANrg9XRy6q0", "start": 5, "by": "Bake Roaming", "light": "day"},
+  ],
+  india: [
+    {"title": "Mumbai", "video": "vMg3vwkGUxU", "start": 5, "by": "Drone Snap", "light": "day"},
+    {"title": "Delhi", "video": "l-5rGi8_A_4", "start": 15, "by": "Exploropia", "light": "day"},
+    {"title": "Kerala backwaters", "video": "RU7ne5245xM", "start": 5, "by": "Venice Media", "light": "day"},
+    {"title": "Kerala backwaters and Alleppey", "video": "EwDiNj_5PEg", "start": 10, "by": "Amazing Places on Our Planet", "light": "day"},
+    {"title": "Ladakh", "video": "ZFLsBXFK3Pc", "start": 5, "by": "4K Cinematic India", "light": "day"},
+    {"title": "Varanasi and the Ganges", "video": "lqMBBy-dZ6Y", "start": 5, "by": "StoriesByKishan", "light": "day"},
   ],
 };
