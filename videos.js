@@ -443,6 +443,18 @@ const VIDEOS = {
     {"title": "Samaná to Las Galeras", "video": "-suwZUzWa18", "start": 60, "by": "Travelcrazycouple", "light": "day"},
     {"title": "Cabarete at sunset", "video": "eK1VHKfOP3M", "start": 120, "by": "NY Best DJ", "light": "dusk"},
   ],
+  cuba: [
+    {"title": "Havana at dusk: the Malecón and Vedado", "video": "77A6VffISlw", "start": 30, "by": "Manejando por Cuba", "light": "dusk"},
+    {"title": "Havana", "video": "GzBPHZw8j18", "start": 120, "by": "Just Driving 4K", "light": "day"},
+    {"title": "The Malecón and the harbour tunnel", "video": "qCT6bmxG4Mc", "start": 30, "by": "Redskull", "light": "day"},
+    {"title": "Havana: Centro to the Malecón", "video": "xuiCPyx6_T0", "start": 20, "by": "Million Miles", "light": "day"},
+    {"title": "Viñales among the mogotes", "video": "65tzokgVjfg", "start": 60, "by": "Manejando por Cuba", "light": "day"},
+    {"title": "Trinidad", "video": "cbocYysKxOc", "start": 120, "by": "Just Driving 4K", "light": "day"},
+    {"title": "Cienfuegos", "video": "sPPc5yUKzi0", "start": 120, "by": "Just Driving 4K", "light": "day"},
+    {"title": "Varadero to Havana on the Vía Blanca", "video": "vCywf9saDlY", "start": 300, "by": "World Watcher", "light": "day"},
+    {"title": "Santiago de Cuba", "video": "XID_fMGwU_c", "start": 60, "by": "GermanOsorio", "light": "day"},
+    {"title": "Santiago to Baracoa over La Farola", "video": "63QdubMtm1A", "start": 30, "by": "Xandra Dekker", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -751,5 +763,12 @@ const DRONES = {
     {"title": "Dominican Republic", "video": "kvoeVFHGoXs", "start": 5, "by": "Drone Snap", "light": "day"},
     {"title": "Jarabacoa", "video": "fjk1xgm5K9g", "start": 10, "by": "RussellFilm", "light": "day"},
     {"title": "Las Terrenas, Samaná", "video": "d4CRZqx3WN0", "start": 10, "by": "Travel Droner", "light": "day"},
+  ],
+  cuba: [
+    {"title": "Havana", "video": "hGg92N5-oM8", "start": 8, "by": "MTI Aerials", "light": "day"},
+    {"title": "Havana from above", "video": "YQhsvoWE6cI", "start": 5, "by": "Traveling Tyler", "light": "day"},
+    {"title": "Havana by day and night", "video": "jE910XajR-I", "start": 10, "by": "Exploropia", "light": "dusk"},
+    {"title": "Cayo Santa María", "video": "JF02dl7Iv50", "start": 8, "by": "Roman Čimbora", "light": "day"},
+    {"title": "Trinidad and the Valle de los Ingenios", "video": "iF0gqCI8X7w", "start": 5, "by": "Terence Swee", "light": "day"},
   ],
 };

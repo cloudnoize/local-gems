@@ -21,6 +21,8 @@ const CONTENT = {
       local: "Cueca, Nueva Canción and cumbia ranchera" },
     { id: "colombia", name: "Colombia", native: "Colombia", lon: -73, lat: 4.1, color: "#ffb02e", lift: .05, size: [1, 1.12], grab: 5, reach: 9,
       local: "Vallenato, cumbia, champeta and Pacific marimba" },
+    { id: "cuba", name: "Cuba", native: "Cuba", lon: -79.5, lat: 21.6, color: "#4fc3f7", lift: .062, size: [1.05, 1.6], grab: 3.5, reach: 6,
+      local: "Son, rumba, música campesina and changüí" },
     { id: "czech", name: "Czech Republic", native: "Česko", lon: 15.5, lat: 49.8, color: "#62a8ff", lift: .062, size: [1.05, 1.8], grab: 3.2, reach: 2.6,
       local: "Moravian cimbalom bands, brass and tramp songs" },
     { id: "denmark", name: "Denmark", native: "Danmark", lon: 9.5, lat: 56.1, color: "#ff5d8f", lift: .062, size: [1.2, 2.2], grab: 3, reach: 2.2,
