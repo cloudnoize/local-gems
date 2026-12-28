@@ -465,6 +465,17 @@ const VIDEOS = {
     {"title": "Boutilliers, on the heights", "video": "eAjKAxRrFSA", "start": 90, "by": "Randolph Ascencio", "light": "day"},
     {"title": "Cap-Haïtien to Port-de-Paix", "video": "q_BV-iTEu6Q", "start": 20, "by": "Andrej Nowakowski", "light": "day"},
   ],
+  capeverde: [
+    {"title": "Mindelo by night", "video": "PyKt57PXi7E", "start": 60, "by": "Joey Jersey", "light": "night"},
+    {"title": "Praia by night", "video": "hrmoqDp_1ms", "start": 150, "by": "Joey Jersey", "light": "night"},
+    {"title": "Santo Antão: Ponta do Sol to Fontainhas", "video": "PWgw1rl8SIY", "start": 120, "by": "Virtual Relaxation - Scenic Drives", "light": "day"},
+    {"title": "Santo Antão: the Estrada da Corda", "video": "iPP_Z7x7SFw", "start": 30, "by": "Hors Frontières", "light": "day"},
+    {"title": "Santo Antão's east coast: Paúl to Janela", "video": "IqCX5e_YLvI", "start": 300, "by": "Virtual Relaxation - Scenic Drives", "light": "day"},
+    {"title": "Santo Antão: up the Ribeira da Torre", "video": "4n0UtFmEJeI", "start": 300, "by": "Virtual Relaxation - Scenic Drives", "light": "day"},
+    {"title": "São Vicente: Mindelo and around the island", "video": "uPxDzfOtXCU", "start": 500, "by": "One Man Wolf Pack", "light": "day"},
+    {"title": "Santiago: Praia to Tarrafal", "video": "aPCE8-hyTSQ", "start": 60, "by": "longua Travel & Music", "light": "day"},
+    {"title": "Sal: the road to Espargos", "video": "vnj7yAQo4g0", "start": 60, "by": "Hors Frontières", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -786,5 +797,13 @@ const DRONES = {
     {"title": "Haiti's north coast", "video": "oaFOQUZdKgs", "start": 5, "by": "cavadov", "light": "day"},
     {"title": "Haiti", "video": "kBbpe0ERYUc", "start": 10, "by": "The Fuzz FPV", "light": "day"},
     {"title": "Port-au-Prince and the island", "video": "iyfq-9S1F2o", "start": 60, "by": "SeeJeanty", "light": "day"},
+  ],
+  capeverde: [
+    {"title": "Mindelo", "video": "V70WWp9tlxw", "start": 10, "by": "Impressions from Everywhere", "light": "day"},
+    {"title": "Praia", "video": "vR1f3wCt_so", "start": 5, "by": "Chronicles Connect", "light": "day"},
+    {"title": "Santo Antão", "video": "SATD3cVnB4c", "start": 5, "by": "Joe Fly", "light": "day"},
+    {"title": "Santo Antão's villages", "video": "Vkun59HeFAs", "start": 10, "by": "Dams Travels", "light": "day"},
+    {"title": "The Fogo volcano", "video": "I4Kq5S1KLkk", "start": 10, "by": "Impressions from Everywhere", "light": "day"},
+    {"title": "Cape Verde", "video": "BGjykRAA88E", "start": 15, "by": "SkySymphony", "light": "day"},
   ],
 };

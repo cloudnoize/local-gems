@@ -17,6 +17,8 @@ const CONTENT = {
       local: "Tango, milonga and folklore" },
     { id: "brazil", name: "Brazil", native: "Brasil", lon: -53, lat: -11, color: "#43d97b", lift: .046, size: [1, 1.05], grab: 6, reach: 18,
       local: "Samba, carimbó and Amazon guitar" },
+    { id: "capeverde", name: "Cape Verde", native: "Cabo Verde", lon: -23.8, lat: 15.6, color: "#26c6da", lift: .062, size: [1.35, 3.1], grab: 3.5, reach: 2.4,
+      local: "Morna, coladeira, funaná and batuku" },
     { id: "chile", name: "Chile", native: "Chile", lon: -71, lat: -33, color: "#a78bfa", lift: .046, size: [1, 1.07], grab: 5, reach: 14,
       local: "Cueca, Nueva Canción and cumbia ranchera" },
     { id: "colombia", name: "Colombia", native: "Colombia", lon: -73, lat: 4.1, color: "#ffb02e", lift: .05, size: [1, 1.12], grab: 5, reach: 9,
