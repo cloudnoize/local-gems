@@ -476,6 +476,18 @@ const VIDEOS = {
     {"title": "Santiago: Praia to Tarrafal", "video": "aPCE8-hyTSQ", "start": 60, "by": "longua Travel & Music", "light": "day"},
     {"title": "Sal: the road to Espargos", "video": "vnj7yAQo4g0", "start": 60, "by": "Hors Frontières", "light": "day"},
   ],
+  puertorico: [
+    {"title": "San Juan by night: Isla Verde", "video": "0CRV4avgh6Y", "start": 400, "by": "NY Best DJ", "light": "night"},
+    {"title": "San Juan's beaches by night", "video": "dUixDd6X3RA", "start": 60, "by": "Pasitos", "light": "night"},
+    {"title": "Old San Juan", "video": "0KvRhIwbSPo", "start": 60, "by": "Backpacker Travel", "light": "day"},
+    {"title": "Old San Juan in the sun", "video": "ycUPEA23-sY", "start": 60, "by": "Land of Enchantment", "light": "day"},
+    {"title": "Christmas lights in San Juan", "video": "sPsWV2jz9dE", "start": 300, "by": "Pasitos", "light": "night"},
+    {"title": "Ruta Panorámica at Aibonito", "video": "IHiQkW61FTQ", "start": 400, "by": "Pasitos", "light": "day"},
+    {"title": "El Yunque rainforest road", "video": "ZL1FUkzZxnM", "start": 60, "by": "Beyond the Bustle", "light": "day"},
+    {"title": "Ponce to Arecibo over the Cordillera", "video": "MF37taWQkzk", "start": 1500, "by": "AlFoco PR", "light": "day"},
+    {"title": "Rincón and the west coast", "video": "ssOIKyFe6Zc", "start": 300, "by": "Mapnerdo", "light": "day"},
+    {"title": "Ponce", "video": "uwNlKS65Umk", "start": 60, "by": "NY Best DJ", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -805,5 +817,11 @@ const DRONES = {
     {"title": "Santo Antão's villages", "video": "Vkun59HeFAs", "start": 10, "by": "Dams Travels", "light": "day"},
     {"title": "The Fogo volcano", "video": "I4Kq5S1KLkk", "start": 10, "by": "Impressions from Everywhere", "light": "day"},
     {"title": "Cape Verde", "video": "BGjykRAA88E", "start": 15, "by": "SkySymphony", "light": "day"},
+  ],
+  puertorico: [
+    {"title": "San Juan", "video": "pQgD3TX5-fI", "start": 10, "by": "Exploropia", "light": "day"},
+    {"title": "Puerto Rico", "video": "KgM-KWs9K8c", "start": 5, "by": "Kevin Eassa", "light": "day"},
+    {"title": "Puerto Rico's coasts", "video": "CuZqSLPBbS0", "start": 15, "by": "MrUniqueOnTour", "light": "day"},
+    {"title": "Ponce and the south", "video": "VmCu0SstV3U", "start": 10, "by": "Aerial Videos Photos", "light": "day"},
   ],
 };
