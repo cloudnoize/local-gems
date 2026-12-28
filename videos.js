@@ -455,6 +455,16 @@ const VIDEOS = {
     {"title": "Santiago de Cuba", "video": "XID_fMGwU_c", "start": 60, "by": "GermanOsorio", "light": "day"},
     {"title": "Santiago to Baracoa over La Farola", "video": "63QdubMtm1A", "start": 30, "by": "Xandra Dekker", "light": "day"},
   ],
+  haiti: [
+    {"title": "Pétion-Ville by night", "video": "rayOx8TISrE", "start": 120, "by": "Randolph Ascencio", "light": "night"},
+    {"title": "Port-au-Prince", "video": "k5NawsokS-8", "start": 30, "by": "Driving Through the Streets of Haiti", "light": "day"},
+    {"title": "Cap-Haïtien", "video": "WSI9znnLzCI", "start": 30, "by": "Info Tube", "light": "day"},
+    {"title": "Over the mountains to Jacmel", "video": "g6Ed4hGej7w", "start": 60, "by": "Hors Frontières", "light": "day"},
+    {"title": "Port-au-Prince to Jacmel", "video": "e1S9PoS8F_c", "start": 10, "by": "Andrej Nowakowski", "light": "day"},
+    {"title": "Kenscoff and Montagne Noire", "video": "hFWYChcij9A", "start": 120, "by": "SeeJeanty", "light": "day"},
+    {"title": "Boutilliers, on the heights", "video": "eAjKAxRrFSA", "start": 90, "by": "Randolph Ascencio", "light": "day"},
+    {"title": "Cap-Haïtien to Port-de-Paix", "video": "q_BV-iTEu6Q", "start": 20, "by": "Andrej Nowakowski", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -770,5 +780,11 @@ const DRONES = {
     {"title": "Havana by day and night", "video": "jE910XajR-I", "start": 10, "by": "Exploropia", "light": "dusk"},
     {"title": "Cayo Santa María", "video": "JF02dl7Iv50", "start": 8, "by": "Roman Čimbora", "light": "day"},
     {"title": "Trinidad and the Valle de los Ingenios", "video": "iF0gqCI8X7w", "start": 5, "by": "Terence Swee", "light": "day"},
+  ],
+  haiti: [
+    {"title": "Haiti from above", "video": "bAkl7yYm7WM", "start": 5, "by": "Clairmont", "light": "day"},
+    {"title": "Haiti's north coast", "video": "oaFOQUZdKgs", "start": 5, "by": "cavadov", "light": "day"},
+    {"title": "Haiti", "video": "kBbpe0ERYUc", "start": 10, "by": "The Fuzz FPV", "light": "day"},
+    {"title": "Port-au-Prince and the island", "video": "iyfq-9S1F2o", "start": 60, "by": "SeeJeanty", "light": "day"},
   ],
 };

@@ -43,6 +43,8 @@ const CONTENT = {
       local: "Liedermacher, old folk songs and dialect" },
     { id: "greece", name: "Greece", native: "Ελλάδα", lon: 23, lat: 38.8, color: "#5cc4ff", lift: .062, size: [1.02, 1.5], grab: 4.2, reach: 4.5,
       local: "Rebetiko and island songs" },
+    { id: "haiti", name: "Haiti", native: "Ayiti", lon: -72.6, lat: 18.9, color: "#ff7f50", lift: .062, size: [1.35, 3.1], grab: 1.8, reach: 2,
+      local: "Twoubadou, rara, mizik rasin and vodou songs" },
     { id: "iceland", name: "Iceland", native: "Ísland", lon: -19, lat: 64.9, color: "#6fe3ff", lift: .055, size: [1.05, 1.5], grab: 3.5, reach: 3,
       local: "Dægurlög, rímur, choirs and Christmas songs" },
     { id: "india", name: "India", native: "भारत", lon: 79, lat: 22, color: "#ff9f43", lift: .046, size: [1, 1.06], grab: 7, reach: 16,
