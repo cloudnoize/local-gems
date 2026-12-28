@@ -423,6 +423,16 @@ const VIDEOS = {
     {"title": "Across the island: Montego Bay to Kingston", "video": "Gm-Xaaf_X5k", "start": 3000, "by": "Island Max", "light": "day"},
     {"title": "Port Antonio to Buff Bay", "video": "BZBdhX1NoHo", "start": 60, "by": "Ackeem Sterling", "light": "day"},
   ],
+  trinidad: [
+    {"title": "Port of Spain by night", "video": "obigmnxKXXQ", "start": 1200, "by": "D&J Drives", "light": "night"},
+    {"title": "Port of Spain's streets at night", "video": "O7uUYVcwatk", "start": 30, "by": "TRINIDAD SP3CIAL", "light": "night"},
+    {"title": "North Coast Road to Maracas Bay", "video": "zgXZv2fGQ_I", "start": 150, "by": "DriveThru", "light": "day"},
+    {"title": "Port of Spain", "video": "VDTCTDqtsxw", "start": 120, "by": "D&J Drives", "light": "day"},
+    {"title": "Lady Young Road into Port of Spain", "video": "_4X7TbB36Jk", "start": 120, "by": "D&J Drives", "light": "day"},
+    {"title": "Tobago", "video": "nIRDa__yv0g", "start": 120, "by": "D&J Drives", "light": "day"},
+    {"title": "Tobago: Pigeon Point to Castara Bay", "video": "iwPkghUXmHc", "start": 120, "by": "Travel More 4K", "light": "day"},
+    {"title": "Tobago: Buccoo to Pigeon Point", "video": "ppgXjuyF1sA", "start": 60, "by": "Drive the World", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -716,5 +726,12 @@ const DRONES = {
     {"title": "Montego Bay and the north coast", "video": "Ivak3k4maBA", "start": 30, "by": "Drone View Jamaica", "light": "day"},
     {"title": "Ocho Rios", "video": "vdTYYiOGLnk", "start": 20, "by": "Jamaica Drone Shots", "light": "day"},
     {"title": "Negril", "video": "_-bYp_Bp1es", "start": 15, "by": "Amazing Beach Walks", "light": "day"},
+  ],
+  trinidad: [
+    {"title": "Port of Spain", "video": "hxnmTvA4L9U", "start": 15, "by": "Travel More 4K", "light": "day"},
+    {"title": "Maracas Bay", "video": "h7DuCk9djEY", "start": 8, "by": "Antonio Cumberbatch", "light": "day"},
+    {"title": "Trinidad", "video": "2hZfT0bNPBc", "start": 10, "by": "Trini Weekes", "light": "day"},
+    {"title": "Tobago", "video": "ZQ9_O74EkB4", "start": 10, "by": "Travel Drone", "light": "day"},
+    {"title": "Tobago's beaches", "video": "5yTAkrfoPcw", "start": 10, "by": "Explorable Places", "light": "day"},
   ],
 };

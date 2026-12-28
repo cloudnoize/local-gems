@@ -87,6 +87,8 @@ const CONTENT = {
       local: "Folk fiddles, joik and troubadours" },
     { id: "thailand", name: "Thailand", native: "ประเทศไทย", lon: 101, lat: 14.5, color: "#d6a4ff", lift: .055, size: [1.01, 1.3], grab: 4.5, reach: 7,
       local: "Luk thung, mor lam and songs for life" },
+    { id: "trinidad", name: "Trinidad and Tobago", native: "Trinidad and Tobago", lon: -61.3, lat: 10.6, color: "#f06292", lift: .062, size: [1.35, 3.1], grab: 3, reach: 1.2,
+      local: "Calypso, chutney, parang and rapso" },
     { id: "turkey", name: "Turkey", native: "Türkiye", lon: 35.3, lat: 39, color: "#2fe0c8", lift: .062, size: [1.01, 1.35], grab: 4, reach: 7,
       local: "Bards, saz, clarinet and Istanbul classics" },
     { id: "ukraine", name: "Ukraine", native: "Україна", lon: 31.3, lat: 49, color: "#ffe04a", lift: .062, size: [1.01, 1.3], grab: 4, reach: 7,
