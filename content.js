@@ -25,6 +25,8 @@ const CONTENT = {
       local: "Moravian cimbalom bands, brass and tramp songs" },
     { id: "denmark", name: "Denmark", native: "Danmark", lon: 9.5, lat: 56.1, color: "#ff5d8f", lift: .062, size: [1.2, 2.2], grab: 3, reach: 2.2,
       local: "Dansktop, viser, revue songs and spillemandsmusik" },
+    { id: "dominican", name: "Dominican Republic", native: "República Dominicana", lon: -70.3, lat: 18.8, color: "#b388ff", lift: .062, size: [1.35, 3.1], grab: 2, reach: 2.2,
+      local: "Merengue típico, bachata, salve and palos" },
     { id: "drcongo", name: "DR Congo", native: "RD Congo", lon: 23.5, lat: -3, color: "#6f9bff", lift: .046, size: [1, 1.07], grab: 6, reach: 12,
       local: "Rumba, ndombolo, soukous and Luba songs" },
     { id: "egypt", name: "Egypt", native: "مصر", lon: 30.5, lat: 26.8, color: "#f5e663", lift: .046, size: [1, 1.08], grab: 5.5, reach: 9,

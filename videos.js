@@ -433,6 +433,16 @@ const VIDEOS = {
     {"title": "Tobago: Pigeon Point to Castara Bay", "video": "iwPkghUXmHc", "start": 120, "by": "Travel More 4K", "light": "day"},
     {"title": "Tobago: Buccoo to Pigeon Point", "video": "ppgXjuyF1sA", "start": 60, "by": "Drive the World", "light": "day"},
   ],
+  dominican: [
+    {"title": "Santo Domingo by night", "video": "KNF3sBoFIQw", "start": 30, "by": "Street Driving RD", "light": "night"},
+    {"title": "Santo Domingo: Piantini at night", "video": "jJ0B0qfj9tw", "start": 60, "by": "Walking Couple", "light": "night"},
+    {"title": "Santo Domingo", "video": "J7ONuy3XSd4", "start": 60, "by": "4K DRIVING VIDEOS", "light": "day"},
+    {"title": "The Malecón of Santo Domingo", "video": "_KFwZWPaHEs", "start": 60, "by": "RODANDO TOUR", "light": "day"},
+    {"title": "Constanza to Jarabacoa", "video": "2clZgzkMQZc", "start": 600, "by": "RODANDO TOUR", "light": "day"},
+    {"title": "Las Terrenas to Samaná", "video": "soKi377qmIY", "start": 30, "by": "Travelcrazycouple", "light": "day"},
+    {"title": "Samaná to Las Galeras", "video": "-suwZUzWa18", "start": 60, "by": "Travelcrazycouple", "light": "day"},
+    {"title": "Cabarete at sunset", "video": "eK1VHKfOP3M", "start": 120, "by": "NY Best DJ", "light": "dusk"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -733,5 +743,13 @@ const DRONES = {
     {"title": "Trinidad", "video": "2hZfT0bNPBc", "start": 10, "by": "Trini Weekes", "light": "day"},
     {"title": "Tobago", "video": "ZQ9_O74EkB4", "start": 10, "by": "Travel Drone", "light": "day"},
     {"title": "Tobago's beaches", "video": "5yTAkrfoPcw", "start": 10, "by": "Explorable Places", "light": "day"},
+  ],
+  dominican: [
+    {"title": "Santo Domingo's Zona Colonial", "video": "ymFKOWPqsMU", "start": 5, "by": "Aimee Albright", "light": "day"},
+    {"title": "Santo Domingo", "video": "pQAqIoiUY_4", "start": 10, "by": "Exploropia", "light": "day"},
+    {"title": "The Malecón", "video": "9MrDI7UCdlE", "start": 15, "by": "DSHCK", "light": "day"},
+    {"title": "Dominican Republic", "video": "kvoeVFHGoXs", "start": 5, "by": "Drone Snap", "light": "day"},
+    {"title": "Jarabacoa", "video": "fjk1xgm5K9g", "start": 10, "by": "RussellFilm", "light": "day"},
+    {"title": "Las Terrenas, Samaná", "video": "d4CRZqx3WN0", "start": 10, "by": "Travel Droner", "light": "day"},
   ],
 };
