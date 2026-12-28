@@ -51,6 +51,8 @@ const CONTENT = {
       local: "Piyut, Mizrahi and Yemenite songs" },
     { id: "italy", name: "Italy", native: "Italia", lon: 12.5, lat: 42.6, color: "#57dba0", lift: .062, size: [1.01, 1.4], grab: 3.5, reach: 5,
       local: "Naples, Sardinia, Sicily and pizzica" },
+    { id: "jamaica", name: "Jamaica", native: "Jamaica", lon: -77.3, lat: 18.1, color: "#7ee081", lift: .062, size: [1.35, 3.1], grab: 3, reach: 1.6,
+      local: "Mento, ska, rocksteady, Nyabinghi and folk songs" },
     { id: "japan", name: "Japan", native: "日本", lon: 138, lat: 37.5, color: "#ff85b8", lift: .062, size: [1.01, 1.3], grab: 5, reach: 8,
       local: "Okinawan songs, shamisen and ballads" },
     { id: "mali", name: "Mali", native: "Mali", lon: -4, lat: 17.6, color: "#ffb347", lift: .046, size: [1, 1.08], grab: 5.5, reach: 10,

@@ -412,6 +412,17 @@ const VIDEOS = {
     {"title": "Þingvellir in winter", "video": "tcT_2P7Aoxo", "start": 90, "by": "Gabriel Latiş' World", "light": "dusk"},
     {"title": "Midnight sun: Hvolsvöllur to Hella", "video": "W4Ar17xct74", "start": 30, "by": "Pinoy Viking in Iceland", "light": "dusk"},
   ],
+  jamaica: [
+    {"title": "Kingston by night", "video": "YSyvwxsotCY", "start": 30, "by": "Rush Raymore Reviews-Jamaica", "light": "night"},
+    {"title": "Montego Bay to Ocho Rios", "video": "gYV7k55b1Lk", "start": 120, "by": "InJamaica", "light": "day"},
+    {"title": "The north coast road", "video": "X6X89wr5UiM", "start": 300, "by": "Wha Di Rass", "light": "day"},
+    {"title": "Blue Mountains from Papine", "video": "5crp815_CSo", "start": 1200, "by": "Driving Jamaica", "light": "day"},
+    {"title": "Fern Gully", "video": "Ks4V9AyxgAA", "start": 30, "by": "InJamaica", "light": "day"},
+    {"title": "Buff Bay to Port Antonio", "video": "1taqx_xBnyU", "start": 60, "by": "Ackeem Sterling", "light": "day"},
+    {"title": "Ocho Rios to Montego Bay", "video": "9LLfusJuHx4", "start": 2500, "by": "Island Max", "light": "day"},
+    {"title": "Across the island: Montego Bay to Kingston", "video": "Gm-Xaaf_X5k", "start": 3000, "by": "Island Max", "light": "day"},
+    {"title": "Port Antonio to Buff Bay", "video": "BZBdhX1NoHo", "start": 60, "by": "Ackeem Sterling", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -697,5 +708,13 @@ const DRONES = {
     {"title": "Fire and ice", "video": "YJGbH1LeVAY", "start": 10, "by": "Explore The World 4K", "light": "day"},
     {"title": "Iceland", "video": "4OfD10P6OXc", "start": 5, "by": "Gaëtan Piolot", "light": "day"},
     {"title": "Iceland in winter", "video": "5DJ5qpKA27I", "start": 10, "by": "Dream World Scenic Relaxation 4K", "light": "day"},
+  ],
+  jamaica: [
+    {"title": "Kingston", "video": "BKhIwAayZQs", "start": 8, "by": "MTI Aerials", "light": "day"},
+    {"title": "New Kingston", "video": "9ZMUbRYtD8I", "start": 10, "by": "Altitude Media JA", "light": "day"},
+    {"title": "Blue Mountains: Holywell", "video": "ZtXuWFHEVwY", "start": 15, "by": "Inked Drone", "light": "day"},
+    {"title": "Montego Bay and the north coast", "video": "Ivak3k4maBA", "start": 30, "by": "Drone View Jamaica", "light": "day"},
+    {"title": "Ocho Rios", "video": "vdTYYiOGLnk", "start": 20, "by": "Jamaica Drone Shots", "light": "day"},
+    {"title": "Negril", "video": "_-bYp_Bp1es", "start": 15, "by": "Amazing Beach Walks", "light": "day"},
   ],
 };
