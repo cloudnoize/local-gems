@@ -22,7 +22,7 @@
   let tour = false, queue = [], fails = 0; // tour: the world mix is on. queue: what a mix has played, and the next one
   let drive = null, car = false, ride = false, big = false, trip = 0; const veil = $("#veil");
   let dial = 0, aim = 0, turning = null, spot = null, shown = 0; const bands = new Float32Array(48);
-  let want = null, arrived = null; // want: what a shared link asks for, until the radio has it
+  let want = null, arrived = null, pend = null; // want: what a shared link asks for, until the radio has it. pend: a song picked from all the songs
 
   // ---- globe ------------------------------------------------------------------
   tags.innerHTML = countries.map(c => `<div class="tag" data-id="${c.id}" style="--c:${c.color}"><b>${esc(c.name)}</b><span dir="auto">${c.native === c.name ? "" : esc(c.native)}</span></div>`).join("");
@@ -91,6 +91,8 @@
   const ring = deck.querySelector(".dial"), list = () => genre === "mix" ? queue : stations[here + "-" + genre] || [];
   const chips = ring, kids = () => [...ring.children]; // the ring's buttons are made again for every country
   try { if (typeof makeStage === "function") stage = makeStage($("#stage")); } catch (e) { console.warn("No 3D scene here.", e); }
+  // the playlist panel: this station, or every song of the country (the user, 2027-01-01: A to Z by the song's name, then the artist, in sections by genre)
+  $("#list").innerHTML = `<div class="seg" role="tablist" aria-label="Which songs"><button type="button" role="tab" data-mode="st" aria-selected="true">Station</button><button type="button" role="tab" data-mode="all" aria-selected="false">All songs</button></div><div id="pane-st"></div><div id="pane-all" hidden></div>`;
 
   const tab = id => { for (const b of deck.querySelectorAll("[data-tab]")) { const on = b.dataset.tab === id && b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); $("#" + b.dataset.tab).classList.toggle("on", on); } };
   for (const b of deck.querySelectorAll("[data-tab]")) b.onclick = () => tab(b.dataset.tab);
@@ -146,6 +148,7 @@
     ring.innerHTML = genres.map((g, i) => `<button type="button" tabindex="${car ? 0 : -1}" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
     band.innerHTML = genres.map((g, i) => `<button type="button" role="radio" aria-checked="false" tabindex="${i ? -1 : 0}" data-i="${i}">${esc(i || !tour ? g.name : "World mix")}</button>`).join("");
     $("#land").textContent = c.name; $("#native").textContent = c.native === c.name ? "" : c.native; if (stage && !wheels(id)) stage.show(id, c.color);
+    if (!$("#pane-all").hidden) allSongs(); // the list of all songs follows the country
     menu.innerHTML = genres.map(g => `<li role="option" id="o-${g.id}" aria-selected="false"><span>${esc(g.name)}${g.id === "local" ? `<small>${esc(c.local)}</small>` : g.id === "mix" ? "<small>All stations, in random order</small>" : ""}</span>${ICON.eq}</li>`).join(""); return c;
   }
   function dress(id) {
@@ -171,7 +174,7 @@
     const w = g !== "mix" && want && want.song, n = w ? list().findIndex(t => t.songs && t.songs.some(s => s[0] === w)) : -1;
     hush(); SOUND.tuning(); index = 0; if (n >= 0) go(n, 620, list()[n].songs.findIndex(s => s[0] === w)); else go(0, 620);
   }
-  const lines = (title, L, note) => { $("#list").innerHTML = `<h3>${esc(title)}</h3><ol>${L.map((t, i) => `<li><button type="button" data-n="${i}"><em>${i + 1}</em><span><b dir="auto">${esc(t.latin || t.name)}</b><small dir="auto">${esc(t.songs ? t.songs[t.first || 0][1] : t.songLatin || t.song)}</small></span>${note(t)}${ICON.eq}</button></li>`).join("")}</ol>`; };
+  const lines = (title, L, note) => { $("#pane-st").innerHTML = `<h3>${esc(title)}</h3><ol>${L.map((t, i) => `<li><button type="button" data-n="${i}"><em>${i + 1}</em><span><b dir="auto">${esc(t.latin || t.name)}</b><small dir="auto">${esc(t.songs ? t.songs[t.first || 0][1] : t.songLatin || t.song)}</small></span>${note(t)}${ICON.eq}</button></li>`).join("")}</ol>`; };
 
   // ---- the mixes: a random genre, then a random artist who has not been on yet, then any of their songs ----------
   const any = a => a[Math.random() * a.length | 0], who = t => t.latin || t.name, kind = t => kinds.find(k => k.id === t.kind).name, fresh = {}; let unseen = [];
@@ -191,7 +194,27 @@
   // the world mix visits every country once, in random order, before any comes round again
   const abroad = () => { const last = queue.length ? queue[queue.length - 1].country : null; if (!unseen.length) unseen = countries.map(c => c.id); const c = any(unseen.length > 1 ? unseen.filter(c => c !== last) : unseen); unseen = unseen.filter(x => x !== c); return c; };
   const fill = n => { while (queue.length <= n) queue.push(deal(tour ? abroad() : here)); };
-  $("#list").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.n); };
+  $("#list").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.mode) pane(b.dataset.mode); else if (b.dataset.id) hear(b.dataset.g, b.dataset.id); else if (b.dataset.n) go(+b.dataset.n); };
+  // every song of the country: titles as written, in their own alphabet's order (Latin first, then Greek, Cyrillic, Hebrew, Arabic and so on), then by artist
+  const coll = new Intl.Collator("en", { sensitivity: "base", numeric: true, ignorePunctuation: true }), fold = s => String(s || "").toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
+  let allFor = null;
+  function pane(m) { for (const b of $("#list").querySelectorAll("[data-mode]")) b.setAttribute("aria-selected", b.dataset.mode === m); $("#pane-st").hidden = m !== "st"; $("#pane-all").hidden = m !== "all"; if (m === "all") allSongs(); $("#list").scrollTop = 0; }
+  function allSongs() {
+    if (allFor === here) return; allFor = here; const c = country(here), box = $("#pane-all"), say = n => n + " songs, A to Z in each genre";
+    const parts = has(here).map(g => { const rows = []; for (const t of stations[here + "-" + g.id] || []) for (const s of t.songs || []) rows.push({ id: s[0], title: s[1], gloss: s[2], t }); rows.sort((a, b) => coll.compare(a.title, b.title) || coll.compare(who(a.t), who(b.t))); return { g, rows }; });
+    const n = parts.reduce((k, p) => k + p.rows.length, 0);
+    box.innerHTML = `<h3>All songs from ${esc(c.name)}</h3><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Find a song or an artist" aria-label="Find a song or an artist" autocomplete="off"></label><p class="count">${say(n)}</p>`
+      + parts.map(({ g, rows }) => `<section><h4>${esc(g.name)} <small>${rows.length}</small></h4><ol>${rows.map(r => `<li data-k="${esc(fold([r.title, r.gloss, r.t.name, r.t.latin].join(" ")))}"><button type="button" data-id="${esc(r.id)}" data-g="${g.id}"><span><b dir="auto">${esc(r.title)}</b><small><bdi>${esc(r.t.name)}</bdi>${r.t.latin ? " · " + esc(r.t.latin) : ""}</small>${r.gloss ? `<small class="gl">${esc(r.gloss)}</small>` : ""}</span>${ICON.eq}</button></li>`).join("")}</ol></section>`).join("")
+      + `<p class="none" hidden>No song or artist by that name in ${esc(c.name)}.</p>`;
+    box.querySelector("input").oninput = e => { const q = fold(e.target.value.trim()); let shown = 0; for (const s of box.querySelectorAll("section")) { let k = 0; for (const li of s.querySelectorAll("li")) { const on = !q || li.dataset.k.includes(q); li.hidden = !on; k += on; } s.hidden = !k; shown += k; } box.querySelector(".none").hidden = shown > 0; box.querySelector(".count").textContent = q ? shown + (shown === 1 ? " song" : " songs") + " found" : say(n); };
+    markAll();
+  }
+  const markAll = () => { const s = songs()[song], id = s && s[0], box = $("#pane-all"); for (const x of box.querySelectorAll("[aria-current]")) x.removeAttribute("aria-current"); const b = id && box.querySelector(`[data-id="${CSS.escape(id)}"]`); if (b) b.setAttribute("aria-current", "true"); };
+  // a song picked there plays in its own station; the drive in the window stays
+  function hear(g, id) {
+    if (genre === g && !tour) { const L = list(), n = L.findIndex(t => t.songs && t.songs.some(s => s[0] === id)); if (n >= 0) go(n, 0, L[n].songs.findIndex(s => s[0] === id)); return; }
+    pend = id; location.hash = here + "-" + g;
+  }
   // in the car a long name gets smaller letters instead of being cut
   const snug = () => { const a = $(".now .a"); a.style.fontSize = ""; if (car && a.scrollWidth > a.clientWidth) a.style.fontSize = Math.max(15, parseFloat(getComputedStyle(a).fontSize) * a.clientWidth / a.scrollWidth * .97) + "px"; };
   // what the screen says about the artist and the song that is on
@@ -199,7 +222,7 @@
     const t = list()[index], s = t.songs && t.songs[song], now = $(".now"); now.style.setProperty("--from", from);
     const mix = genre === "mix", title = s ? s[1] : t.song, gloss = s ? [t.latin, s[2]].filter(Boolean).join(", ") : t.latin ? t.latin + ", " + t.songLatin : "";
     now.innerHTML = `<p class="n">${mix ? "" : index + 1}</p><div><p class="a" dir="auto">${esc(t.name)}</p><p class="b">${mix ? `<i class="kind">${esc(kind(t))}</i>` : ""}<bdi>${esc(title)}</bdi>${gloss ? `<small>${esc(gloss)}</small>` : ""}</p></div>`; now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap"); snug();
-    deck.querySelectorAll("#list button").forEach((b, j) => { if (j === index) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    deck.querySelectorAll("#pane-st button").forEach((b, j) => { if (j === index) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); markAll();
   }
   const out = (label, to) => `<a href="${esc(to)}" target="_blank" rel="noopener">${esc(label)}</a>`, short = t => t.latin || t.name;
   function story() {
@@ -366,17 +389,18 @@
   function route() {
     // a shared link: remember what it asks for, and keep only the station in the address
     const raw = location.hash.slice(1), q = raw.indexOf("?"), h = decodeURIComponent(q < 0 ? raw : raw.slice(0, q)), ask = new URLSearchParams(q < 0 ? "" : raw.slice(q + 1));
-    want = ask.get("song") || ask.get("drive") ? { song: ask.get("song"), drive: ask.get("drive"), t: Math.max(0, +ask.get("t") || 0) } : null; if (want) { arrived = arrived || want; history.replaceState(null, "", "#" + h); }
+    want = ask.get("song") || ask.get("drive") ? { song: ask.get("song"), drive: ask.get("drive"), t: Math.max(0, +ask.get("t") || 0) } : pend ? { song: pend, keep: true } : null; pend = null;
+    if (want && !want.keep) { arrived = arrived || want; history.replaceState(null, "", "#" + h); }
     try { routeTo(h); } finally { want = null; }
   }
   function routeTo(h) {
     if (h === "mix") { if (tour && !want) return; tour = true; queue = []; unseen = []; const f = want && want.song && found(want.song); if (f) { queue.push(seed(f)); unseen = countries.map(c => c.id).filter(c => c !== f.c); } else fill(0); enter(queue[0].country); tune("mix"); return; }
     const been = tour; tour = false; const c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && offer(c.id).find(g => h === c.id + "-" + g.id);
     if (!c) { if (here) leave(); return; }
-    if (here !== c.id || been || want) enter(c.id);
+    if (here !== c.id || been || (want && !want.keep)) enter(c.id); // a song from the list keeps the radio and its drive
     // a country opens on its mix and plays at once (the user, 2026-12-22); the address says so without a new step in the history
     if (!g) { history.replaceState(null, "", "#" + c.id + "-mix"); if (genre !== "mix") tune("mix"); return; }
-    if (genre !== g.id) tune(g.id);
+    if (genre !== g.id || want) tune(g.id);
   }
   // sharing what is on: the song, its station and the drive in the window, from where the drive is now
   const note = (text, ms = 2600) => { const p = $("#note"); p.textContent = text; p.hidden = false; p.classList.remove("on"); void p.offsetWidth; p.classList.add("on"); clearTimeout(note.t); note.t = setTimeout(() => { p.classList.remove("on"); p.hidden = true; }, ms); };

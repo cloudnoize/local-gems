@@ -383,3 +383,16 @@ dialog::backdrop { background: #06222acc; } dialog h2 { font: 400 28px/1.1 var(-
   .keys { grid-template-columns: 1fr auto 1fr; column-gap: 8px; } .keys .tabs { display: contents; }
   .keys .tabs .pill { grid-row: 1; } .keys #share { grid-column: 1; justify-self: start; } .keys [data-tab] { grid-column: 3; justify-self: end; } .keys [data-tab=story] { margin-right: 46px; }
 }
+/* the playlist panel's two lists: this station, or all the country's songs by title (2027-01-01) */
+#list .seg { display: flex; gap: 4px; margin: 0 4px 14px; padding: 4px; border-radius: 14px; background: #d8f4f50f; }
+#list .seg button { flex: 1; justify-content: center; min-height: 38px; padding: 0 10px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--soft); }
+#list .seg [aria-selected=true], #list .seg [aria-selected=true]:hover { background: #f2fbfb; color: #06222a; }
+#pane-all .find { display: flex; align-items: center; gap: 10px; margin: 10px 4px 6px; padding: 0 14px; min-height: 46px; border-radius: 14px; background: #d8f4f514; }
+#pane-all .find svg { flex: none; width: 18px; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; }
+#pane-all .find input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; outline: none; }
+#pane-all .find:focus-within { box-shadow: 0 0 0 2px var(--c); }
+#pane-all .count, #pane-all .none { padding: 2px 12px 4px; font-size: 13px; color: var(--soft); } #pane-all .none { font-size: 15px; padding-top: 12px; }
+#pane-all h4 { position: sticky; top: -16px; z-index: 1; margin: 10px 0 0; padding: 10px 12px 6px; background: #0a1f27; }
+#pane-all h4 small { display: inline; margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--soft); }
+#pane-all button { min-height: 52px; } #pane-all small.gl { font-style: italic; }
+@media (max-height: 700px) { #list .seg { margin-bottom: 8px; } #list .seg button { min-height: 34px; } #pane-all h3 { display: none; } #pane-all .find { margin-top: 0; min-height: 40px; } }
