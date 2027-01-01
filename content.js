@@ -87,6 +87,8 @@ const CONTENT = {
       local: "Plena, bomba, seis and aguinaldo" },
     { id: "russia", name: "Russia", native: "Россия", lon: 95, lat: 62, dock: 54, color: "#5ee6a8", lift: .04, size: [1, 1.04], grab: 10, reach: 30,
       local: "Bard songs, estrada, chanson and folk song" },
+    { id: "serbia", name: "Serbia", native: "Србија", lon: 20.9, lat: 44.2, color: "#ff9a3c", lift: .062, size: [1.05, 1.8], grab: 3.2, reach: 2.4,
+      local: "Kafana songs, starogradska, izvorna and trubači" },
     { id: "southafrica", name: "South Africa", native: "South Africa", lon: 24.7, lat: -28.5, color: "#ffcf3f", lift: .05, size: [1, 1.15], grab: 5.5, reach: 9,
       local: "Maskandi, mbaqanga, kwaito and boeremusiek" },
     { id: "korea", name: "South Korea", native: "대한민국", lon: 127.8, lat: 36.3, color: "#7ee6ff", lift: .062, size: [1.1, 1.8], grab: 4, reach: 3,

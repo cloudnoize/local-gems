@@ -488,6 +488,18 @@ const VIDEOS = {
     {"title": "Rincón and the west coast", "video": "ssOIKyFe6Zc", "start": 300, "by": "Mapnerdo", "light": "day"},
     {"title": "Ponce", "video": "uwNlKS65Umk", "start": 60, "by": "NY Best DJ", "light": "day"},
   ],
+  serbia: [
+    {"title": "Belgrade by night", "video": "6-qbUDOtl3c", "start": 120, "by": "City Vibes Explorer", "light": "night"},
+    {"title": "Belgrade at sunset", "video": "Csz2vccrWog", "start": 120, "by": "Drive & Travel", "light": "dusk"},
+    {"title": "Novi Sad by night", "video": "dv5TvryB3YA", "start": 5, "by": "dRU book", "light": "night"},
+    {"title": "The Danube through the Đerdap gorge", "video": "BUygM15o-Ek", "start": 1200, "by": "J Drives", "light": "day"},
+    {"title": "Tara: Mitrovac down to Bajina Bašta", "video": "PFrvGe9x0Q8", "start": 300, "by": "solo traveler uae", "light": "day"},
+    {"title": "Tara in snow: Mitrovac to Kaluđerske Bare", "video": "20z9H-FSZcA", "start": 120, "by": "Pixel Predator", "light": "day"},
+    {"title": "Zlatibor to Mokra Gora", "video": "ZfM-rBLQfkw", "start": 900, "by": "Djuro Brzi", "light": "day"},
+    {"title": "Fruška Gora", "video": "ObFrhyc7jC8", "start": 900, "by": "Roaming Explorations", "light": "day"},
+    {"title": "Niš", "video": "1BKyNSKXlkU", "start": 120, "by": "Drive & Travel", "light": "day"},
+    {"title": "New Belgrade by day", "video": "Bf2ZTOJ2k4A", "start": 60, "by": "Cinematic Escapes", "light": "day"},
+  ],
 };
 
 // From above: real drone films of the same places, up to 6 per country, ordered by relevance; each checked on its stills (no AI or CGI footage) and embeddable.
@@ -823,5 +835,13 @@ const DRONES = {
     {"title": "Puerto Rico", "video": "KgM-KWs9K8c", "start": 5, "by": "Kevin Eassa", "light": "day"},
     {"title": "Puerto Rico's coasts", "video": "CuZqSLPBbS0", "start": 15, "by": "MrUniqueOnTour", "light": "day"},
     {"title": "Ponce and the south", "video": "VmCu0SstV3U", "start": 10, "by": "Aerial Videos Photos", "light": "day"},
+  ],
+  serbia: [
+    {"title": "Belgrade by night", "video": "MlZZ_O4Nd18", "start": 10, "by": "Dejan Vezmar", "light": "night"},
+    {"title": "Belgrade", "video": "D8GSPZ5HG1U", "start": 8, "by": "Drone Shot", "light": "day"},
+    {"title": "Novi Sad", "video": "8U8B4KEKL30", "start": 45, "by": "Polychronis Film", "light": "day"},
+    {"title": "Golubac on the Danube", "video": "Y29tAYXHRHA", "start": 20, "by": "Drone Spots", "light": "day"},
+    {"title": "Lake Perućac and the Drina", "video": "FV8CHWrFwlE", "start": 15, "by": "air224", "light": "day"},
+    {"title": "Uvac meanders", "video": "vkoAfkl1_Uw", "start": 40, "by": "nennadstojanovic", "light": "day"},
   ],
 };
