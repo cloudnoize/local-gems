@@ -1,5 +1,6 @@
 // Addresses: "#" is the globe, "#greece" opens Greece's radio over it, "#greece-rock" opens it with that station on,
 // "#greece-mix" plays from all of Greece's stations at random, "#mix" from every country (the world mix).
+// A shared link adds what was on: "#greece-rock?song=<video>&drive=<video>&t=<seconds>" opens that song first, with that drive in the window from that moment.
 // A country with a city in CITIES opens as a drive inside the radio, in place of its small scene; a button makes it the full-screen drive.
 {
   const $ = s => document.querySelector(s);
@@ -21,6 +22,7 @@
   let tour = false, queue = [], fails = 0; // tour: the world mix is on. queue: what a mix has played, and the next one
   let drive = null, car = false, ride = false, big = false, trip = 0; const veil = $("#veil");
   let dial = 0, aim = 0, turning = null, spot = null, shown = 0; const bands = new Float32Array(48);
+  let want = null, arrived = null; // want: what a shared link asks for, until the radio has it
 
   // ---- globe ------------------------------------------------------------------
   tags.innerHTML = countries.map(c => `<div class="tag" data-id="${c.id}" style="--c:${c.color}"><b>${esc(c.name)}</b><span dir="auto">${c.native === c.name ? "" : esc(c.native)}</span></div>`).join("");
@@ -83,7 +85,8 @@
       <div class="wave"><span id="gone">0:00</span><canvas id="wave" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas><span id="left">0:00</span></div></div>
     <div class="keys"><label class="vol">${ICON.loud}<input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></label>
       <div class="move"><button id="back" type="button" aria-label="Previous">${ICON.back}</button><button id="play" type="button" aria-label="Play">${ICON.play}</button><button id="next" type="button" aria-label="Next">${ICON.next}</button></div>
-      <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story" title="Story"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Story</span></button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list" title="Playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Playlist</span></button></div></div>
+      <div class="tabs"><button class="pill" type="button" data-tab="story" aria-expanded="false" aria-controls="story" title="Story"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Story</span></button><button class="pill" type="button" data-tab="list" aria-expanded="false" aria-controls="list" title="Playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Playlist</span></button><button class="pill" type="button" id="share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.5 8 12 3.5 16.5 8M7 11.5H5.5v9h13v-9H17"/></svg><span>Share</span></button></div></div>
+    <p id="note" role="status" aria-live="polite" hidden></p>
     <div id="band" role="radiogroup" aria-label="Station"></div>`;
   const ring = deck.querySelector(".dial"), list = () => genre === "mix" ? queue : stations[here + "-" + genre] || [];
   const chips = ring, kids = () => [...ring.children]; // the ring's buttons are made again for every country
@@ -148,7 +151,7 @@
   function dress(id) {
     const c = wear(id); station.querySelector("span").textContent = "Stations"; deck.classList.remove("tuned"); mark(-1); menu.hidden = true; station.setAttribute("aria-expanded", "false");
     $(".now").className = "now"; $(".now").innerHTML = `<p class="n"></p><div><p class="a">${wheels(id) || films(id) ? "Pick a station" : "Turn the ring"}</p><p class="b">${wheels(id) ? "The music sets the speed" : "or pick a station to start the music"}</p></div>`;
-    $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab]")) b.disabled = true; shape = null; aim = 0; if (drive) drive.say(""); face();
+    $(".after").hidden = $("#video").hidden = true; tab(""); for (const b of deck.querySelectorAll("#back, #next, [data-tab], #share")) b.disabled = true; shape = null; aim = 0; if (drive) drive.say(""); face();
   }
   // the station buttons under the video (the user, 2026-12-22: "I want the stations to be radio buttons below the video"): one is always on
   const band = $("#band"), mark = i => [...band.children].forEach((b, j) => { b.setAttribute("aria-checked", j === i); b.tabIndex = j === (i < 0 ? 0 : i) ? 0 : -1; });
@@ -163,19 +166,28 @@
     genre = g; index = 0; aim = genres.findIndex(x => x.id === g); const name = genres[aim].name, c = country(here);
     station.querySelector("span").textContent = tour ? "World mix" : name; [...menu.children].forEach((li, i) => li.setAttribute("aria-selected", i === aim && !tour)); mark(aim); deck.classList.add("tuned");
     for (const b of deck.querySelectorAll("button:disabled")) b.disabled = false;
-    if (g === "mix") { if (!tour) queue = []; } else lines(g === "local" ? "Local music from " + c.name : name + " from " + c.name, list(), t => t.idea ? "<i>Suggested</i>" : "");
-    hush(); SOUND.tuning(); index = 0; go(0, 620);
+    if (g === "mix") { if (!tour) { queue = []; const f = want && want.song && found(want.song, here); if (f) queue.push(seed(f)); } } else lines(g === "local" ? "Local music from " + c.name : name + " from " + c.name, list(), t => t.idea ? "<i>Suggested</i>" : "");
+    // a shared link: its song first, in the station it was heard on
+    const w = g !== "mix" && want && want.song, n = w ? list().findIndex(t => t.songs && t.songs.some(s => s[0] === w)) : -1;
+    hush(); SOUND.tuning(); index = 0; if (n >= 0) go(n, 620, list()[n].songs.findIndex(s => s[0] === w)); else go(0, 620);
   }
   const lines = (title, L, note) => { $("#list").innerHTML = `<h3>${esc(title)}</h3><ol>${L.map((t, i) => `<li><button type="button" data-n="${i}"><em>${i + 1}</em><span><b dir="auto">${esc(t.latin || t.name)}</b><small dir="auto">${esc(t.songs ? t.songs[t.first || 0][1] : t.songLatin || t.song)}</small></span>${note(t)}${ICON.eq}</button></li>`).join("")}</ol>`; };
 
   // ---- the mixes: a random genre, then a random artist who has not been on yet, then any of their songs ----------
   const any = a => a[Math.random() * a.length | 0], who = t => t.latin || t.name, kind = t => kinds.find(k => k.id === t.kind).name, fresh = {}; let unseen = [];
+  const pool = c => kinds.flatMap(k => (stations[c + "-" + k.id] || []).filter(t => t.songs).map(t => ({ t, k: k.id })));
   function deal(c) {
-    const last = queue[queue.length - 1], all = () => kinds.flatMap(k => (stations[c + "-" + k.id] || []).filter(t => t.songs).map(t => ({ t, k: k.id })));
-    if (!(fresh[c] || []).length) { fresh[c] = all(); if (last && fresh[c].length > 1) fresh[c] = fresh[c].filter(x => who(x.t) !== who(last)); }
+    const last = queue[queue.length - 1];
+    if (!(fresh[c] || []).length) { fresh[c] = pool(c); if (last && fresh[c].length > 1) fresh[c] = fresh[c].filter(x => who(x.t) !== who(last)); }
     const k = any([...new Set(fresh[c].map(x => x.k))]), { t } = any(fresh[c].filter(x => x.k === k)); fresh[c] = fresh[c].filter(x => who(x.t) !== who(t));
     return { ...t, kind: k, country: c, first: Math.random() * t.songs.length | 0 };
   }
+  // a shared song: where it is (in one country, or anywhere), and the mix's first entry made of it; the mix then deals the others
+  function found(id, only) {
+    for (const c of only ? [only] : countries.map(c => c.id)) for (const { t, k } of pool(c)) { const n = t.songs.findIndex(s => s[0] === id); if (n >= 0) return { t, k, c, n }; }
+    return null;
+  }
+  const seed = f => { fresh[f.c] = (fresh[f.c] && fresh[f.c].length ? fresh[f.c] : pool(f.c)).filter(x => who(x.t) !== who(f.t)); return { ...f.t, kind: f.k, country: f.c, first: f.n }; };
   // the world mix visits every country once, in random order, before any comes round again
   const abroad = () => { const last = queue.length ? queue[queue.length - 1].country : null; if (!unseen.length) unseen = countries.map(c => c.id); const c = any(unseen.length > 1 ? unseen.filter(c => c !== last) : unseen); unseen = unseen.filter(x => x !== c); return c; };
   const fill = n => { while (queue.length <= n) queue.push(deal(tour ? abroad() : here)); };
@@ -217,9 +229,9 @@
   function sing(n, from = n < song ? "-40px" : "40px") { ticket++; song = n; tell(from); choice(); $("#oops").hidden = true; TUBE.load(songs()[n][0], touched()); face(); }
   $("#story").addEventListener("click", e => { const b = e.target.closest("[data-song]"); if (b) { stay = +b.dataset.song > 0; sing(+b.dataset.song); } });
 
-  async function go(i, wait = 0) {
+  async function go(i, wait = 0, start) {
     const mix = genre === "mix"; if (mix) { if (i < 0) return S.seek(0); fill(i + 1); }
-    const L = list(); if (!L.length) return; const n = (i + L.length) % L.length, t = L[n], mine = ++ticket, from = i < index ? "-40px" : "40px"; index = n; song = t.first || 0; stay = false;
+    const L = list(); if (!L.length) return; const n = (i + L.length) % L.length, t = L[n], mine = ++ticket, from = i < index ? "-40px" : "40px"; index = n; song = start >= 0 ? start : t.first || 0; stay = false;
     if (tour && t.country !== here) { here = t.country; wear(here); aim = 0; lit(here); if (globe) globe.dock(here, deck.classList.contains("open") ? null : () => rise(null)); }
     if (mix) lines(tour ? "World mix" : "Mix from " + country(here).name, L.slice(0, Math.max(n + 1, L.length - 1)), t => `<i>${esc(tour ? country(t.country).name : kind(t))}</i>`); if (drive) drive.say(mix ? kind(t) : genres.find(g => g.id === genre).name);
     hush(); S = t.songs ? TUBE : SOUND; shape = null; $("#oops").hidden = true; tell(from); story(); choice(); face();
@@ -310,12 +322,15 @@
   // a real driving video in the window (proof of concept): YouTube's own player, muted, nothing on top of it; the song's screen stays on the dashboard under it
   const real = { on: false, yt: null, v: null, was: null }, films = id => typeof VIDEOS !== "undefined" && !!(VIDEOS[id] && VIDEOS[id].length), skies = id => typeof DRONES !== "undefined" && !!(DRONES[id] && DRONES[id].length);
   // a country with videos and no 3D drive: the pop-up's window is its first video
-  function filmIn(id) { rideOut(); deck.classList.add("ride"); realIn(VIDEOS[id][0]); }
-  async function realIn(v, kind = "video") {
-    const at = here; try { await TUBE.ready(); } catch { return; } if (here !== at || !deck.classList.contains("ride") || car) return;
+  function filmIn(id) { rideOut(); deck.classList.add("ride"); const w = filmed(want && want.drive); if (w) realIn(w.v, w.kind, want.t); else realIn(VIDEOS[id][0]); }
+  // a drive asked for by a link: a driving video or a drone film of any country (the world mix moves on while the window stays)
+  const filmed = id => { if (!id) return null; for (const [all, kind] of [[VIDEOS, "video"], [typeof DRONES !== "undefined" ? DRONES : {}, "drone"]]) for (const list of Object.values(all)) { const v = list.find(v => v.video === id); if (v) return { v, kind }; } return null; };
+  async function realIn(v, kind = "video", from) {
+    const at = here, mine = real.n = (real.n || 0) + 1; try { await TUBE.ready(); } catch { return; } if (here !== at || mine !== real.n || !deck.classList.contains("ride") || car) return; // a later choice wins
     real.on = true; real.v = v; real.was = null; deck.classList.add("real"); $("#real").hidden = false; bar.hidden = false; barShow(0, 0, 0); where.querySelector("span").textContent = v.title + " · " + kind;
-    if (!real.yt) { const box = document.createElement("div"); $("#realtube").replaceChildren(box); real.yt = new YT.Player(box, { width: "100%", height: "100%", videoId: v.video, playerVars: { playsinline: 1, rel: 0, controls: 0, iv_load_policy: 3, mute: 1, start: v.start, origin: location.origin }, events: { onReady: e => { e.target.mute(); real.was = null; } } }); }
-    else real.yt.loadVideoById({ videoId: v.video, startSeconds: v.start });
+    if (!real.yt) { const box = document.createElement("div"); $("#realtube").replaceChildren(box); real.yt = new YT.Player(box, { width: "100%", height: "100%", videoId: v.video, playerVars: { playsinline: 1, rel: 0, controls: 0, iv_load_policy: 3, mute: 1, start: from > 0 ? from : v.start, origin: location.origin }, events: { onReady: e => { e.target.mute(); real.was = null; const p = real.pend; real.pend = null; if (p) p(); } } }); }
+    // with no song playing the drive waits at its start; pausing a video that is still loading would lose that start
+    else { const y = real.yt, go = { videoId: v.video, startSeconds: from > 0 ? from : v.start }, put = () => { if (S.playing) y.loadVideoById(go); else { y.cueVideoById(go); real.was = false; } }; if (y.cueVideoById) put(); else real.pend = put; } // a player not ready yet takes it when it is
   }
   // the time bar under the window: where the video is, click or drag to move, arrow keys jump 30 s; it sits under the player, never on it
   const bar = $("#realbar"), hms = t => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
@@ -349,14 +364,34 @@
     setTimeout(() => { if (!here) deck.hidden = true; }, calm ? 0 : 460); if (deck.contains(document.activeElement)) document.activeElement.blur(); return was;
   }
   function route() {
-    if (location.hash === "#mix") { if (tour) return; tour = true; queue = []; unseen = []; fill(0); enter(queue[0].country); tune("mix"); return; }
-    const been = tour; tour = false; const h = decodeURIComponent(location.hash.slice(1)), c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && offer(c.id).find(g => h === c.id + "-" + g.id);
+    // a shared link: remember what it asks for, and keep only the station in the address
+    const raw = location.hash.slice(1), q = raw.indexOf("?"), h = decodeURIComponent(q < 0 ? raw : raw.slice(0, q)), ask = new URLSearchParams(q < 0 ? "" : raw.slice(q + 1));
+    want = ask.get("song") || ask.get("drive") ? { song: ask.get("song"), drive: ask.get("drive"), t: Math.max(0, +ask.get("t") || 0) } : null; if (want) { arrived = arrived || want; history.replaceState(null, "", "#" + h); }
+    try { routeTo(h); } finally { want = null; }
+  }
+  function routeTo(h) {
+    if (h === "mix") { if (tour && !want) return; tour = true; queue = []; unseen = []; const f = want && want.song && found(want.song); if (f) { queue.push(seed(f)); unseen = countries.map(c => c.id).filter(c => c !== f.c); } else fill(0); enter(queue[0].country); tune("mix"); return; }
+    const been = tour; tour = false; const c = countries.find(c => h === c.id || h.startsWith(c.id + "-")), g = c && offer(c.id).find(g => h === c.id + "-" + g.id);
     if (!c) { if (here) leave(); return; }
-    if (here !== c.id || been) enter(c.id);
+    if (here !== c.id || been || want) enter(c.id);
     // a country opens on its mix and plays at once (the user, 2026-12-22); the address says so without a new step in the history
     if (!g) { history.replaceState(null, "", "#" + c.id + "-mix"); if (genre !== "mix") tune("mix"); return; }
     if (genre !== g.id) tune(g.id);
   }
+  // sharing what is on: the song, its station and the drive in the window, from where the drive is now
+  const note = (text, ms = 2600) => { const p = $("#note"); p.textContent = text; p.hidden = false; p.classList.remove("on"); void p.offsetWidth; p.classList.add("on"); clearTimeout(note.t); note.t = setTimeout(() => { p.classList.remove("on"); p.hidden = true; }, ms); };
+  function shareLink() {
+    const t = list()[index], s = t && t.songs && t.songs[song]; if (!s) return null;
+    const q = new URLSearchParams({ song: s[0] }); if (real.on && real.v) { q.set("drive", real.v.video); let at = 0; try { at = real.yt.getCurrentTime() || 0; } catch {} if (at > 1) q.set("t", Math.floor(at)); }
+    const url = location.origin + location.pathname + "#" + (tour ? "mix" : here + "-" + genre) + "?" + q;
+    const text = `${short(t)}, “${s[1]}”` + " from " + country(t.country || here).name + (real.on && real.v ? ", on the road: " + real.v.title : "") + ". Found on Other Countries";
+    return { url, text, song: s[0] };
+  }
+  $("#share").onclick = async () => {
+    const l = shareLink(); if (!l) return; dispatchEvent(new CustomEvent("shared", { detail: l.song }));
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: "Other Countries", text: l.text, url: l.url }); } catch {} return; }
+    try { await navigator.clipboard.writeText(l.url); note("Link copied: send it to a friend"); } catch { note(l.url, 12000); }
+  };
   addEventListener("hashchange", route);
   addEventListener("keydown", e => {
     if (!here || e.metaKey || e.ctrlKey || e.altKey) return; const el = document.activeElement;
@@ -373,5 +408,5 @@
   deck.addEventListener("pointerup", e => { if (car && e.target.closest("#wave, input")) document.activeElement.blur(); });
   if (globe) globe.start();
   route();
-  window.GEMS = { get drive() { return drive; }, get realPlayer() { return real.yt; }, realSync(on) { real.hold = on; }, get real() { try { return real.on && real.yt && real.yt.getPlayerState ? { state: real.yt.getPlayerState(), time: real.yt.getCurrentTime(), muted: real.yt.isMuted(), quality: real.yt.getPlaybackQuality() } : null; } catch { return null; } }, get state() { return { car, tour, queue: queue.map(t => [t.country, t.kind, who(t), t.first]), here, genre, index, song, stay, video: TUBE.id, playing: S.playing, time: S.time, length: S.length, dial, aim }; }, globe, stage };
+  window.GEMS = { get arrived() { return arrived; }, get link() { return shareLink(); }, get drive() { return drive; }, get realPlayer() { return real.yt; }, realSync(on) { real.hold = on; }, get real() { try { return real.on && real.yt && real.yt.getPlayerState ? { state: real.yt.getPlayerState(), time: real.yt.getCurrentTime(), muted: real.yt.isMuted(), quality: real.yt.getPlaybackQuality() } : null; } catch { return null; } }, get state() { return { car, tour, queue: queue.map(t => [t.country, t.kind, who(t), t.first]), here, genre, index, song, stay, video: TUBE.id, playing: S.playing, time: S.time, length: S.length, dial, aim }; }, globe, stage };
 }
